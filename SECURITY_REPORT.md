@@ -43,4 +43,4 @@ Self-review by the builder of this code, then a second review by a separate AI r
 - Rate limits are per API process. Behind a proxy, set `FORWARDED_ALLOW_IPS` to the proxy's address, or all visitors count as one.
 - There is no email sending, so no self-service password recovery. An operator runs `python -m chaosfactory reset-password <email>`.
 - Dependencies have version ranges in Python and a lockfile in Node. There is no automated vulnerability scan in CI yet.
-- Dockerfiles were not built in the development environment (no Docker there).
+- The containers are built, started and used for one render in CI. They have not run in a real deployment.
