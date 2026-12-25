@@ -5,7 +5,7 @@ export function stage(b: Blueprint, p: Pick): Storyboard {
   const r = rng(p.seed + b.id), D = new Director(p.env, r); D.music(b.mood); const short = (k: string) => CHARACTERS[k].name;
   const x: Ctx = { c: p.cast, env: p.env, s: p.slots ?? {}, r, D, n: k => short(p.cast[k]), o: k => pretty((p.slots ?? {})[k] ?? k) }; b.build(x);
   const title = p.title ?? b.titles[p.seed % b.titles.length], id = p.id ?? `${b.id.replace(/_/g, '-')}-${p.seed.toString(36)}`;
-  return D.end({ id, title, premise: b.premise(x), category: b.category, structure: b.structure, duration: b.dur, seed: p.seed, loop: b.loop, blueprint: b.id, aspect: p.aspect });
+  return D.end({ id, title, premise: b.premise(x).replace(/\b([Aa]) (?=[aeiou])/g, '$1n '), category: b.category, structure: b.structure, duration: b.dur, seed: p.seed, loop: b.loop, blueprint: b.id, aspect: p.aspect });
 }
 export function launchSet() { return BLUEPRINTS.filter(b => b.launch).map((b, i) => ({ group: b.launch!.group, blueprint: b.id, storyboard: stage(b, { cast: b.launch!.cast, env: b.launch!.env, slots: b.launch!.slots, seed: b.launch!.seed ?? 101 + i, title: b.titles[0], id: b.id.replace(/_/g, '-') }) })); }
 const SYN: Record<string, string[]> = { captain_crumb: ['crumb', 'biscuit', 'cookie', 'captain'], sir_meow: ['sir meow', 'cat', 'kitty', 'meow'], boo: ['ghost'], mr_waddle: ['waddle', 'penguin', 'boss', 'manager'], zuzu: ['alien'], professor_puddle: ['puddle', 'professor', 'scientist', 'octopus'], potato_pete: ['pete', 'potato', 'inventor'], noodle: ['noodle', 'late'], madam_tick: ['tick', 'clock', 'time', 'punctual'], bobo: ['worker', 'monster'],

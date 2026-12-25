@@ -18,5 +18,6 @@ test('providers: structured reply, one repair, retry, budget, refusal and missin
 test('a prompt that names someone and something gets them', async () => {
   const { direct } = await import('../../engine/core/studio.ts');
   for (const [prompt, prop, who] of [['Pete fixes the kettle', 'kettle', 'potato_pete'], ['Zuzu finds an umbrella', 'umbrella', 'zuzu'], ['a quiet cup of tea', 'teacup', '']]) { const top = direct({ prompt, seed: 5, count: 8 }).candidates[0]; assert.ok(top.storyboard.props.some(p => p.asset === prop), `${prompt}: ${top.storyboard.premise}`); if (who) assert.ok(top.storyboard.cast.some(c => c.character === who), `${prompt}: ${top.storyboard.premise}`); assert.ok(top.match >= 2); }
+  for (const p of ['umbrella', 'apple', 'ice cream']) for (const c of direct({ prompt: p, seed: 2, count: 6 }).candidates) assert.doesNotMatch(c.storyboard.premise, /\ba [aeiou]/i);
   assert.ok(direct({ prompt: 'quantum tax return', seed: 5, count: 8 }).candidates.every(c => c.match === 0));
 });

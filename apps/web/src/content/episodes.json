@@ -59,5 +59,26 @@
   "bytes": 2802194,
   "group": "intro",
   "order": 2
+ },
+ {
+  "id": "how-do-you-do",
+  "title": "How Do You Do",
+  "premise": "Zuzu sees two people shake hands and concludes that everything on Earth expects one. The cactus turns out to have better manners than anyone.",
+  "category": "Social misunderstandings",
+  "structure": "absurd_logic",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "mr_waddle",
+   "potato_pete",
+   "zuzu"
+  ],
+  "environment": "alien_planet",
+  "width": 720,
+  "height": 900,
+  "bytes": 2577504,
+  "group": "intro",
+  "order": 3
  }
 ]
