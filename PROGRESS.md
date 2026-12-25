@@ -8,15 +8,11 @@
 - Security self-audit with fixes. Turntables, reference sheets, logo, social art, launch copy.
 - Independent audit: 15 findings, all fixed (docs/AUDIT.md). CI also runs PostgreSQL tests and renders a clip through the containers.
 - Simulation of 40 production days at 12 a day: 480 of 480, nothing stalled.
+- 30 launch episodes, trailer, behind-the-scenes and showcase films, benchmarks and all reports.
 - Speech files are generated for English, Hindi and Gujarati. Nobody has listened to them yet.
 
 ## In progress
-- 720p launch episodes: `var/episodes/`, log `var/launch.log`.
-- 18 of 30 episodes looked at, all fine. Action showcase finished.
+Nothing.
 
 ## Next action
-0. When all 30 exist: `python scripts/remix.py` once (the running render still uses the old sound mix).
-1. Look at every finished episode's `contact.jpg`; fix weak ones.
-2. `scripts/trailer.py` with chosen cuts and `scripts/behind.py`, both into `var/launch/`.
-3. `python benchmarks/run.py` on an idle machine, then PERFORMANCE_REPORT.md, TEST_REPORT.md, RELEASE_CHECKLIST.md, BLOCKERS.md, docs/RELEASE_REPORT.md.
-4. `scripts/publish_site.sh` after each batch.
+Everything left needs a person, a Mac or a decision: see BLOCKERS.md. New videos live in `var/`, which is not in the repository; the published copies are on the `gh-pages` branch.

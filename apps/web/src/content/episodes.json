@@ -258,7 +258,7 @@
   "environment": "wedding_venue",
   "width": 720,
   "height": 900,
-  "bytes": 2949560,
+  "bytes": 2949839,
   "group": "ensemble",
   "order": 12
  },
@@ -278,7 +278,7 @@
   "environment": "haunted_house",
   "width": 720,
   "height": 900,
-  "bytes": 2589638,
+  "bytes": 2589071,
   "group": "ensemble",
   "order": 13
  },
@@ -299,7 +299,7 @@
   "environment": "restaurant",
   "width": 720,
   "height": 900,
-  "bytes": 2913603,
+  "bytes": 2914634,
   "group": "ensemble",
   "order": 14
  },
@@ -319,8 +319,287 @@
   "environment": "park",
   "width": 720,
   "height": 900,
-  "bytes": 2786873,
+  "bytes": 2786622,
   "group": "ensemble",
   "order": 15
+ },
+ {
+  "id": "natural-enemy",
+  "title": "Natural Enemy",
+  "premise": "Madam Tick buys a robot vacuum. Captain Crumb is made entirely of crumbs. The vacuum has fallen in love.",
+  "category": "Object comedy",
+  "structure": "object_rebellion",
+  "loop": false,
+  "duration": 12.5,
+  "aspect": "4:5",
+  "cast": [
+   "captain_crumb",
+   "madam_tick"
+  ],
+  "environment": "indian_home",
+  "width": 720,
+  "height": 900,
+  "bytes": 3074780,
+  "group": "ensemble",
+  "order": 16
+ },
+ {
+  "id": "statues",
+  "title": "Definitely a Statue",
+  "premise": "Madam Tick guards a ice cream. Every time Madam Tick turns round, the same suspicious statue is slightly closer.",
+  "category": "Character rivalry",
+  "structure": "dramatic_irony",
+  "loop": false,
+  "duration": 14,
+  "aspect": "4:5",
+  "cast": [
+   "madam_tick",
+   "noodle"
+  ],
+  "environment": "amusement_park",
+  "width": 720,
+  "height": 900,
+  "bytes": 4905152,
+  "group": "ensemble",
+  "order": 17
+ },
+ {
+  "id": "wrong-floor",
+  "title": "Wrong Floor",
+  "premise": "All Mr. Waddle wants is a quiet lift. The doors keep opening on a party. Eventually the lift makes the decision.",
+  "category": "Workplace comedy",
+  "structure": "rule_of_three",
+  "loop": false,
+  "duration": 14.5,
+  "aspect": "4:5",
+  "cast": [
+   "mr_waddle",
+   "zuzu",
+   "potato_pete"
+  ],
+  "environment": "office",
+  "width": 720,
+  "height": 900,
+  "bytes": 2883091,
+  "group": "ensemble",
+  "order": 18
+ },
+ {
+  "id": "unshakeable",
+  "title": "Unshakeable",
+  "premise": "Boo gives three of his most frightening performances. Sir Meow yawns through all of them. Then a rubber duck squeaks.",
+  "category": "Animal-inspired comedy",
+  "structure": "expectation_reversal",
+  "loop": false,
+  "duration": 14,
+  "aspect": "4:5",
+  "cast": [
+   "sir_meow",
+   "boo"
+  ],
+  "environment": "haunted_house",
+  "width": 720,
+  "height": 900,
+  "bytes": 2949938,
+  "group": "ensemble",
+  "order": 19
+ },
+ {
+  "id": "five-more-minutes",
+  "title": "Five More Minutes",
+  "premise": "Potato Pete throws the alarm clock out of the room. It comes back. It has told the others.",
+  "category": "Relatable everyday comedy",
+  "structure": "escalating_misunderstanding",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "potato_pete"
+  ],
+  "environment": "bedroom",
+  "width": 720,
+  "height": 900,
+  "bytes": 3229671,
+  "group": "everyday",
+  "order": 20
+ },
+ {
+  "id": "one-trip",
+  "title": "One Trip",
+  "premise": "Noodle refuses to make two trips. Everything goes on the pile. Boo adds one flower.",
+  "category": "Travel comedy",
+  "structure": "overconfidence",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "noodle",
+   "boo"
+  ],
+  "environment": "airport",
+  "width": 720,
+  "height": 900,
+  "bytes": 2464719,
+  "group": "everyday",
+  "order": 21
+ },
+ {
+  "id": "midnight-fridge",
+  "title": "Midnight Snack",
+  "premise": "Mr. Waddle creeps to the fridge at midnight. Sir Meow has had the same idea, for considerably longer.",
+  "category": "Food comedy",
+  "structure": "expectation_reversal",
+  "loop": false,
+  "duration": 12.5,
+  "aspect": "4:5",
+  "cast": [
+   "mr_waddle",
+   "sir_meow"
+  ],
+  "environment": "kitchen",
+  "width": 720,
+  "height": 900,
+  "bytes": 2633107,
+  "group": "everyday",
+  "order": 22
+ },
+ {
+  "id": "three-whistles",
+  "title": "Three Whistles",
+  "premise": "One instruction: turn the cooker off after three whistles. Bobo and Madam Tick have never concentrated so hard in their lives.",
+  "category": "Indian family comedy",
+  "structure": "delayed_reaction",
+  "loop": false,
+  "duration": 14,
+  "aspect": "4:5",
+  "cast": [
+   "bobo",
+   "madam_tick"
+  ],
+  "environment": "indian_home",
+  "width": 720,
+  "height": 900,
+  "bytes": 3315178,
+  "group": "everyday",
+  "order": 23
+ },
+ {
+  "id": "on-your-head",
+  "title": "Have You Seen My…",
+  "premise": "Professor Puddle turns the room upside down looking for the remote. Everybody watching knows exactly where it is.",
+  "category": "Relatable everyday comedy",
+  "structure": "dramatic_irony",
+  "loop": false,
+  "duration": 13.5,
+  "aspect": "4:5",
+  "cast": [
+   "professor_puddle",
+   "noodle"
+  ],
+  "environment": "living_room",
+  "width": 720,
+  "height": 900,
+  "bytes": 3356700,
+  "group": "everyday",
+  "order": 24
+ },
+ {
+  "id": "treadmill-snack",
+  "title": "Cardio",
+  "premise": "Captain Crumb has found the perfect fitness plan: chase a cupcake forever.",
+  "category": "Loop-based comedy",
+  "structure": "seamless_loop",
+  "loop": true,
+  "duration": 8,
+  "aspect": "4:5",
+  "cast": [
+   "captain_crumb"
+  ],
+  "environment": "gym",
+  "width": 720,
+  "height": 900,
+  "bytes": 1345801,
+  "group": "loop",
+  "order": 25
+ },
+ {
+  "id": "regift",
+  "title": "Regift",
+  "premise": "Mr. Waddle gives Zuzu a cactus. Zuzu gives it to Sir Meow. You can see where this is going, and so can the cactus.",
+  "category": "Loop-based comedy",
+  "structure": "seamless_loop",
+  "loop": true,
+  "duration": 9,
+  "aspect": "4:5",
+  "cast": [
+   "mr_waddle",
+   "zuzu",
+   "sir_meow"
+  ],
+  "environment": "railway_station",
+  "width": 720,
+  "height": 900,
+  "bytes": 1854331,
+  "group": "loop",
+  "order": 26
+ },
+ {
+  "id": "seesaw-politics",
+  "title": "Balance",
+  "premise": "On this seesaw only one of them can be happy at a time. Madam Tick and Noodle have made their peace with it. Every two seconds.",
+  "category": "Loop-based comedy",
+  "structure": "seamless_loop",
+  "loop": true,
+  "duration": 8,
+  "aspect": "4:5",
+  "cast": [
+   "madam_tick",
+   "noodle"
+  ],
+  "environment": "amusement_park",
+  "width": 720,
+  "height": 900,
+  "bytes": 2388112,
+  "group": "loop",
+  "order": 27
+ },
+ {
+  "id": "sweeping-up",
+  "title": "Spotless",
+  "premise": "Mr. Waddle finally has a spotless floor. Noodle is late again.",
+  "category": "Loop-based comedy",
+  "structure": "seamless_loop",
+  "loop": true,
+  "duration": 8,
+  "aspect": "4:5",
+  "cast": [
+   "mr_waddle",
+   "noodle"
+  ],
+  "environment": "classroom",
+  "width": 720,
+  "height": 900,
+  "bytes": 1416162,
+  "group": "loop",
+  "order": 28
+ },
+ {
+  "id": "do-not-press",
+  "title": "Do Not Press",
+  "premise": "There is a button. There is a sign. Zuzu has definitely never pressed it before.",
+  "category": "Loop-based comedy",
+  "structure": "seamless_loop",
+  "loop": true,
+  "duration": 8,
+  "aspect": "4:5",
+  "cast": [
+   "zuzu"
+  ],
+  "environment": "space_station",
+  "width": 720,
+  "height": 900,
+  "bytes": 1148426,
+  "group": "loop",
+  "order": 29
  }
 ]

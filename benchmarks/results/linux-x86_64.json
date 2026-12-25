@@ -1,0 +1,108 @@
+{
+ "generate_20_ideas_s": 1.155,
+ "validate_s": 0.098,
+ "scenes": {
+  "single_character": {
+   "blueprint": "runaway_invention",
+   "frames": 150,
+   "triangles": 53124,
+   "compile_and_sound_s": 0.26,
+   "draft": {
+    "seconds_per_frame": 0.17,
+    "scene_setup_s": 0.67
+   },
+   "720p": {
+    "seconds_per_frame": 1.76,
+    "scene_setup_s": 1.15
+   },
+   "1080p": {
+    "seconds_per_frame": 8.01,
+    "scene_setup_s": 1.12
+   }
+  },
+  "two_characters": {
+   "blueprint": "after_you",
+   "frames": 156,
+   "triangles": 82276,
+   "compile_and_sound_s": 0.27,
+   "draft": {
+    "seconds_per_frame": 0.22,
+    "scene_setup_s": 0.74
+   },
+   "720p": {
+    "seconds_per_frame": 2.34,
+    "scene_setup_s": 0.3
+   },
+   "1080p": {
+    "seconds_per_frame": 7.64,
+    "scene_setup_s": 0.87
+   }
+  },
+  "physics": {
+   "blueprint": "one_trip",
+   "frames": 156,
+   "triangles": 68548,
+   "compile_and_sound_s": 0.24,
+   "draft": {
+    "seconds_per_frame": 0.15,
+    "scene_setup_s": 0.71
+   },
+   "720p": {
+    "seconds_per_frame": 1.46,
+    "scene_setup_s": 0.71
+   },
+   "1080p": {
+    "seconds_per_frame": 6.44,
+    "scene_setup_s": 0.63
+   }
+  },
+  "busy_place": {
+   "blueprint": "gifts_for_everyone",
+   "frames": 156,
+   "triangles": 186524,
+   "compile_and_sound_s": 0.27,
+   "draft": {
+    "seconds_per_frame": 0.27,
+    "scene_setup_s": 0.8
+   },
+   "720p": {
+    "seconds_per_frame": 2.65,
+    "scene_setup_s": 0.82
+   },
+   "1080p": {
+    "seconds_per_frame": 11.25,
+    "scene_setup_s": 1.24
+   }
+  },
+  "seamless_loop": {
+   "blueprint": "revolving_shortcut",
+   "frames": 96,
+   "triangles": 69876,
+   "compile_and_sound_s": 0.21,
+   "draft": {
+    "seconds_per_frame": 0.21,
+    "scene_setup_s": 0.74
+   },
+   "720p": {
+    "seconds_per_frame": 2.44,
+    "scene_setup_s": 0.58
+   },
+   "1080p": {
+    "seconds_per_frame": 11.63,
+    "scene_setup_s": -0.95
+   }
+  }
+ },
+ "encode_s": {
+  "libx264": 3.35,
+  "libvpx_vp9": 8.52,
+  "h264_videotoolbox": "not available"
+ },
+ "system": {
+  "os": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cpus": 4,
+  "device": "CPU",
+  "load_at_end": "3.75 (caused by the benchmark itself)"
+ }
+}

@@ -12,3 +12,4 @@ apps/web/public/models/
 .env
 .pytest_cache/
 test-results/
+*.tsbuildinfo

@@ -11,5 +11,7 @@ for (const id of existsSync(store) ? readdirSync(store) : []) {
   list.push({ id, title: m.title, premise: m.premise, category: m.category, structure: m.structure, loop: m.loop, duration: m.duration, aspect: m.aspect, cast: m.cast, environment: m.environment, width: m.media.width, height: m.media.height, bytes: statSync(path.join(d, 'video.mp4')).size, ...group.get(id) });
 }
 list.sort((a, b) => a.order - b.order); mkdirSync(path.join(web, 'src/content'), { recursive: true }); writeFileSync(path.join(web, 'src/content/episodes.json'), JSON.stringify(list, null, 1));
-for (const n of ['trailer.mp4', 'behind-the-scenes.mp4', 'trailer.jpg']) { const f = path.join(root, 'var/launch', n); if (existsSync(f)) copyFileSync(f, path.join(media, n)); }
+const films = ['trailer', 'behind-the-scenes', 'action-showcase'].filter(n => existsSync(path.join(root, 'var/launch', `${n}.mp4`)) && existsSync(path.join(root, 'var/launch', `${n}.jpg`)));
+for (const n of films) for (const x of ['mp4', 'jpg']) copyFileSync(path.join(root, 'var/launch', `${n}.${x}`), path.join(media, `${n}.${x}`));
+writeFileSync(path.join(web, 'src/content/films.json'), JSON.stringify(films));
 console.log(`${list.length} episodes ready for the site`);
