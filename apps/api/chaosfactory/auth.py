@@ -38,15 +38,16 @@ def close_session(s, r):
     t = token_of(r); x = t and s.get(Session, _h(t))
     if x: s.delete(x)
 _L, _lk = {}, threading.Lock()
-def limit(name, n, per):
-    """Sliding window per client address. Process-local: put a shared limiter in front when running several API processes."""
-    def d(r: Request):
-        k = (name, r.client.host if r.client else '?'); t = time.time()
-        with _lk:
-            q = [x for x in _L.get(k, []) if x > t-per]
-            if len(q) >= n: raise HTTPException(429, 'Too many requests. Wait a moment and try again.', {'Retry-After': str(int(per-(t-q[0]))+1)})
-            q.append(t); _L[k] = q
-            if len(_L) > 20000: _L.clear()
+def hit(name, who, n, per):
+    """Sliding window. Process-local: put a shared limiter in front when running several API processes."""
+    k = (name, who); t = time.time()
+    with _lk:
+        q = [x for x in _L.get(k, []) if x > t-per]
+        if len(q) >= n: raise HTTPException(429, 'Too many requests. Wait a moment and try again.', {'Retry-After': str(int(per-(t-q[0]))+1)})
+        q.append(t); _L.pop(k, None); _L[k] = q
+        while len(_L) > 20000: _L.pop(next(iter(_L)))  # drop the least recently used, never everyone
+def limit(name, n, per): 
+    def d(r: Request): hit(name, r.client.host if r.client else '?', n, per)
     return d
 def quota(s, u, quality, seconds):
     T = TIERS.get(u.tier, TIERS['free'])

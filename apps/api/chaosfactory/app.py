@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy import select, func, text, update
 from . import auth, config as C, jobs, producer
-from .core import core, registry, CoreError
+from .core import core, registry, provider_env, CoreError, CoreBusy
 from .db import *
 from .db import Report as ReportRow
 from .media import PRESETS
@@ -21,20 +21,43 @@ log = logging.getLogger('cf.api'); SLUG = re.compile(r'^[a-z0-9][a-z0-9_-]{0,88}
 async def life(app):
     if C.ENV == 'production' and len(C.SECRET) < 32: raise RuntimeError('CF_SECRET must be at least 32 characters in production')
     migrate(); yield
+class BodyLimit:
+    """Counts bytes as they arrive, so chunked requests without a length header are limited too."""
+    def __init__(self, app, size=1_000_000): self.app, self.size = app, size
+    async def __call__(self, scope, receive, send):
+        if scope['type'] != 'http': return await self.app(scope, receive, send)
+        h = dict(scope['headers']).get(b'content-length', b'0'); body, n, more = [], 0, True
+        async def no(code, m): await JSONResponse({'detail': m}, code)(scope, receive, send)
+        if not h.isdigit(): return await no(400, 'The request length is not valid.')
+        if int(h) > self.size: return await no(413, 'That request is too large.')
+        if scope['method'] in ('GET', 'HEAD', 'OPTIONS'): return await self.app(scope, receive, send)
+        while more:
+            m = await receive()
+            if m['type'] == 'http.disconnect': return
+            n += len(m.get('body', b'')); body.append(m.get('body', b'')); more = m.get('more_body', False)
+            if n > self.size: return await no(413, 'That request is too large.')
+        sent = False
+        async def replay():
+            nonlocal sent
+            if sent: return await receive()
+            sent = True; return {'type': 'http.request', 'body': b''.join(body), 'more_body': False}
+        await self.app(scope, replay, send)
 app = FastAPI(title='ChaosFactory', version='1.0.0', lifespan=life, docs_url='/api/docs', openapi_url='/api/openapi.json', redoc_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=C.CORS, allow_credentials=True, allow_methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE'], allow_headers=['content-type', 'authorization'])
 @app.middleware('http')
 async def guard(r: Request, nxt):
     rid = secrets.token_hex(6); t = time.time()
-    if int(r.headers.get('content-length') or 0) > 1_000_000: return JSONResponse({'detail': 'That request is too large.'}, 413)
     o = r.headers.get('origin')  # cookie sessions only accept writes from known origins
     if r.method not in ('GET', 'HEAD', 'OPTIONS') and o and o not in C.CORS and o != f'{r.url.scheme}://{r.headers.get("host")}': return JSONResponse({'detail': 'This origin is not allowed.'}, 403)
     x = await nxt(r); x.headers.update({'X-Request-Id': rid, 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'same-origin', 'X-Frame-Options': 'DENY', 'Cross-Origin-Resource-Policy': 'cross-origin' if r.url.path.startswith('/api/media/') else 'same-site'})
     log.info(json.dumps(dict(rid=rid, m=r.method, p=r.url.path, s=x.status_code, ms=round((time.time()-t)*1000)))); return x
+app.add_middleware(BodyLimit)
 @app.exception_handler(RequestValidationError)
 async def bad(r, e): return JSONResponse({'detail': 'Some fields are not valid.', 'issues': [{'path': '.'.join(map(str, i['loc'][1:])), 'message': i['msg'], 'level': 'error'} for i in e.errors()[:20]]}, 422)
 @app.exception_handler(CoreError)
-async def broken(r, e): log.error('core: %s', e); return JSONResponse({'detail': 'The comedy engine could not finish that request.'}, 502)
+async def broken(r, e):
+    if isinstance(e, CoreBusy): return JSONResponse({'detail': 'The writers are busy. Try again in a moment.'}, 503, {'Retry-After': '5'})
+    log.error('core: %s', e); return JSONResponse({'detail': 'The comedy engine could not finish that request.'}, 502)
 class B(BaseModel): model_config = ConfigDict(extra='forbid')
 class Login(B): email: str = Field(max_length=254); password: str = Field(max_length=200)
 class Register(Login): name: str = Field('', max_length=60)
@@ -71,8 +94,7 @@ def ready():
 def reg(): return registry()
 @app.get('/api/providers')
 def providers(u=Depends(auth.user)):
-    import os
-    return core('providers', env={k: v for k, v in os.environ.items() if k.startswith('CF_')})
+    return core('providers', env=provider_env())
 # ---- accounts
 @app.post('/api/auth/register', status_code=201, dependencies=[Depends(auth.limit('register', 5, 3600))])
 def reg_user(b: Register, r: Request, x: Response):
@@ -81,6 +103,7 @@ def reg_user(b: Register, r: Request, x: Response):
 def _cookie(x, t, r): x.set_cookie(auth.COOKIE, t, max_age=30*86400, httponly=True, samesite='lax', secure=r.url.scheme == 'https' or C.ENV == 'production', path='/')
 @app.post('/api/auth/login', dependencies=[Depends(auth.limit('login', 10, 300))])
 def login(b: Login, r: Request, x: Response):
+    auth.hit('login-account', b.email.strip().lower(), 20, 900)
     with tx() as s:
         u = s.scalar(select(User).where(User.email == b.email.strip().lower())); ok = auth.check_pw(b.password, u.password if u else auth.DUMMY)
         if not u or not ok or u.disabled: raise HTTPException(401, 'The email or password is not right.')
@@ -116,8 +139,8 @@ def generate(b: Gen, u=Depends(auth.current)):
         if not r['candidates']: raise HTTPException(422, 'Nothing in the comedy library fits that combination. Remove one filter.')
     else:
         if not u or not (auth.TIERS[u.tier]['live'] or u.role == 'admin'): raise HTTPException(403, 'AI writing is not included in your tier.')
-        import os
-        try: r = core('live', dict(provider=b.provider, prompt=b.prompt or 'surprise me', seed=seed, count=min(3, b.count), aspect=b.aspect, history=hist), timeout=400, env={k: v for k, v in os.environ.items() if k.startswith('CF_')})
+        try: r = core('live', dict(provider=b.provider, prompt=b.prompt or 'surprise me', seed=seed, count=min(3, b.count), aspect=b.aspect, history=hist), timeout=400, env=provider_env())
+        except CoreBusy: raise
         except CoreError as e: raise HTTPException(503, f'{b.provider} is not available on this server.') from e
         for c in r['candidates']: _screen(c['storyboard']['title'], c['storyboard']['premise'], *[e.get('text', '') for e in c['storyboard']['events']])
     if u: 

@@ -28,6 +28,8 @@ Create an administrator: `docker compose exec api python -m chaosfactory admin y
 
 **Scale:** add workers, not API processes. The rate limiter counts per API process; use a shared limiter in the proxy if you run several.
 
+Set `FORWARDED_ALLOW_IPS` on the API to the proxy's address so that per-visitor limits work.
+
 **Health:** `/api/health` (process), `/api/ready` (database, core, assets, FFmpeg, disk). An API container without the 3D library reports `assets: false`; that check matters on workers.
 
 **Back up:** `pg_dump` and the `episodes` folder in the data volume, daily. Everything else can be rebuilt. **Restore:** load both and start; unfinished jobs return to the queue by themselves.

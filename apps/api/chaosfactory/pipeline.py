@@ -7,7 +7,7 @@ class Cancelled(Exception): pass
 class RenderError(RuntimeError): pass
 def python_with_bpy(): return C.BLENDER_PY or sys.executable
 def _limits():
-    os.setsid(); resource.setrlimit(resource.RLIMIT_CORE, (0, 0)); resource.setrlimit(resource.RLIMIT_FSIZE, (2 << 30, 2 << 30))
+    os.setsid(); resource.setrlimit(resource.RLIMIT_CORE, (0, 0)); resource.setrlimit(resource.RLIMIT_CPU, (C.RENDER_TIMEOUT*(os.cpu_count() or 4),)*2); resource.setrlimit(resource.RLIMIT_FSIZE, (2 << 30, 2 << 30))
     if sys.platform == 'linux': resource.setrlimit(resource.RLIMIT_DATA, (C.MEM_MB << 20, C.MEM_MB << 20))
     try: os.nice(5)
     except OSError: pass
