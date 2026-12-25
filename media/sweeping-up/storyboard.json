@@ -1,0 +1,436 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "sweeping-up",
+ "title": "Spotless",
+ "premise": "Mr. Waddle finally has a spotless floor. Noodle is late again.",
+ "category": "Loop-based comedy",
+ "structure": "seamless_loop",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 8
+ },
+ "seed": 129,
+ "loop": true,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "classroom",
+   "palette": 1,
+   "variant": 2
+  }
+ ],
+ "cast": [
+  {
+   "id": "mr_waddle",
+   "character": "mr_waddle",
+   "at": [
+    0.35,
+    0.1
+   ],
+   "facing": -30,
+   "expression": "determined"
+  },
+  {
+   "id": "noodle",
+   "character": "noodle",
+   "at": "off_left",
+   "facing": 38,
+   "expression": "excited"
+  }
+ ],
+ "props": [
+  {
+   "id": "br",
+   "asset": "broom",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "heldBy": "mr_waddle",
+   "hand": "R",
+   "scale": 0.8
+  },
+  {
+   "id": "m0",
+   "asset": "banana_peel",
+   "at": [
+    -0.75,
+    -0.35,
+    0
+   ],
+   "hidden": true,
+   "scale": 1.1
+  },
+  {
+   "id": "m1",
+   "asset": "paper_stack",
+   "at": [
+    -0.25,
+    -0.6,
+    0
+   ],
+   "hidden": true,
+   "scale": 1.1
+  },
+  {
+   "id": "m2",
+   "asset": "apple",
+   "at": [
+    0.3,
+    -0.5,
+    0
+   ],
+   "hidden": true,
+   "scale": 1.1
+  },
+  {
+   "id": "m3",
+   "asset": "banana_peel",
+   "at": [
+    0.85,
+    -0.4,
+    0
+   ],
+   "hidden": true,
+   "scale": 1.1
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 8,
+   "camera": "static",
+   "focus": [
+    "mr_waddle"
+   ],
+   "zoom": 0.72
+  }
+ ],
+ "events": [
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "victory_pose",
+   "dur": 1.2
+  },
+  {
+   "t": 0.1,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "proud"
+  },
+  {
+   "t": 0.3,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": [
+    0,
+    -0.4,
+    0
+   ]
+  },
+  {
+   "t": 1.4,
+   "kind": "act",
+   "who": "noodle",
+   "action": "sprint",
+   "to": "off_right",
+   "dur": 1.5
+  },
+  {
+   "t": 1.4,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "excited"
+  },
+  {
+   "t": 1.4,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.8
+  },
+  {
+   "t": 1.7,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    -0.6,
+    -0.1,
+    0
+   ]
+  },
+  {
+   "t": 1.75,
+   "kind": "show",
+   "id": "m0"
+  },
+  {
+   "t": 1.75,
+   "kind": "prop",
+   "prop": "m0",
+   "motion": "bounce",
+   "dur": 0.7
+  },
+  {
+   "t": 1.8,
+   "kind": "sfx",
+   "sound": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 1.9,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "spin",
+   "dur": 1
+  },
+  {
+   "t": 1.9,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "shocked"
+  },
+  {
+   "t": 2,
+   "kind": "show",
+   "id": "m1"
+  },
+  {
+   "t": 2,
+   "kind": "prop",
+   "prop": "m1",
+   "motion": "bounce",
+   "dur": 0.7
+  },
+  {
+   "t": 2.05,
+   "kind": "sfx",
+   "sound": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 2.2,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    0.6,
+    -0.1,
+    0
+   ]
+  },
+  {
+   "t": 2.25,
+   "kind": "show",
+   "id": "m2"
+  },
+  {
+   "t": 2.25,
+   "kind": "prop",
+   "prop": "m2",
+   "motion": "bounce",
+   "dur": 0.7
+  },
+  {
+   "t": 2.3,
+   "kind": "sfx",
+   "sound": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 2.5,
+   "kind": "show",
+   "id": "m3"
+  },
+  {
+   "t": 2.5,
+   "kind": "prop",
+   "prop": "m3",
+   "motion": "bounce",
+   "dur": 0.7
+  },
+  {
+   "t": 2.55,
+   "kind": "sfx",
+   "sound": "pop",
+   "gain": 0.4
+  },
+  {
+   "t": 3,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "freeze",
+   "dur": 0.8
+  },
+  {
+   "t": 3.2,
+   "kind": "place",
+   "id": "noodle",
+   "at": "off_left",
+   "facing": 38
+  },
+  {
+   "t": 3.3,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "camera"
+  },
+  {
+   "t": 3.4,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 4,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "march",
+   "to": [
+    -0.75,
+    0.05
+   ],
+   "dur": 0.7
+  },
+  {
+   "t": 4,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "determined"
+  },
+  {
+   "t": 4.7,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "shuffle",
+   "to": [
+    0.35,
+    0.1
+   ],
+   "dur": 1.9
+  },
+  {
+   "t": 4.8,
+   "kind": "prop",
+   "prop": "m0",
+   "motion": "pop"
+  },
+  {
+   "t": 4.8,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    -0.75,
+    -0.35,
+    0
+   ],
+   "amount": 0.5
+  },
+  {
+   "t": 5.2,
+   "kind": "prop",
+   "prop": "m1",
+   "motion": "pop"
+  },
+  {
+   "t": 5.2,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    -0.25,
+    -0.6,
+    0
+   ],
+   "amount": 0.5
+  },
+  {
+   "t": 5.6,
+   "kind": "prop",
+   "prop": "m2",
+   "motion": "pop"
+  },
+  {
+   "t": 5.6,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    0.3,
+    -0.5,
+    0
+   ],
+   "amount": 0.5
+  },
+  {
+   "t": 6,
+   "kind": "prop",
+   "prop": "m3",
+   "motion": "pop"
+  },
+  {
+   "t": 6,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    0.85,
+    -0.4,
+    0
+   ],
+   "amount": 0.5
+  },
+  {
+   "t": 6.8,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "sigh",
+   "dur": 0.9,
+   "face": -30
+  },
+  {
+   "t": 6.8,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "front"
+  },
+  {
+   "t": 7,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "determined"
+  },
+  {
+   "t": 7.6,
+   "kind": "hide",
+   "id": "m0"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 1.4,
+   "name": "escalation"
+  },
+  {
+   "t": 3,
+   "name": "punchline"
+  },
+  {
+   "t": 7.4,
+   "name": "loop"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "sweeping_up"
+ }
+}

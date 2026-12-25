@@ -1,0 +1,31 @@
+1:"$Sreact.fragment"
+2:"/chaosfactory/_next/static/chunks/0ivfm_e59mjxc.js"
+3:I[91861,["$2"],"Top"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[22016,["$2"],""]
+7:I[91861,["$2"],"End"]
+b:"/chaosfactory/_next/static/chunks/0hxvrm-fcm580.js"
+c:"/chaosfactory/_next/static/chunks/05sxm9vhrzq3e.js"
+d:"/chaosfactory/_next/static/chunks/1-owg-v_kwv-3.js"
+e:I[5174,["$2","$b","$c","$d"],"Library"]
+f:I[97367,["$2"],"OutletBoundary"]
+10:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+15:"MetadataBoundary"
+16:I[97367,["$2"],"$15"]
+18:I[68027,["$2"],"default",1]
+:HL["/chaosfactory/_next/static/chunks/3io61_kondaxx.css","style"]
+:HL["/chaosfactory/_next/static/media/Baloo2-s.p.2isy8ls8u6yn5.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/chaosfactory/_next/static/media/Figtree-s.p.3e65tsgzgjzt6.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/chaosfactory/cast/boo.webp","image"]
+9:X
+a:[["children",{"s":"__PAGE__","h":512,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"band","children":["$","div",null,{"className":"in","children":[["$","div",null,{"className":"head","children":["$","h1",null,{"children":"Watch"}]}],["$","$Le",null,{}]]}]}],[["$","script","script-0",{"src":"/chaosfactory/_next/static/chunks/0hxvrm-fcm580.js","async":true,"nonce":"$undefined"}],["$","script","script-1",{"src":"/chaosfactory/_next/static/chunks/05sxm9vhrzq3e.js","async":true,"nonce":"$undefined"}],["$","script","script-2",{"src":"/chaosfactory/_next/static/chunks/1-owg-v_kwv-3.js","async":true,"nonce":"$undefined"}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":false,"v":null}}]]
+8:[["children",{"s":"watch","h":512,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":"$undefined","forbidden":"$undefined","unauthorized":"$undefined"}]]}],"p":false,"v":"$9"},"c":"$Qa"}]]
+0:{"P":null,"c":["","watch",""],"q":"","i":false,"t":{"t":{"s":"","h":528,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/chaosfactory/_next/static/chunks/3io61_kondaxx.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}],["$","script","script-0",{"src":"/chaosfactory/_next/static/chunks/0ivfm_e59mjxc.js","async":true,"nonce":"$undefined"}]],["$","html",null,{"lang":"en","className":"wrcjgW_variable prdpFq_variable","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L3",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","error":"$undefined","errorStyles":"$undefined","errorScripts":"$undefined","template":["$","$L5",null,{}],"templateStyles":"$undefined","templateScripts":"$undefined","notFound":[["$","section",null,{"className":"band sun","children":["$","div",null,{"className":"in row","children":[["$","img",null,{"src":"/chaosfactory/cast/boo.webp","alt":"","width":220}],["$","div",null,{"children":[["$","h1",null,{"children":"Boo looked. There is nothing here."}],["$","p",null,{"children":"The page has moved, or never existed. Boo would rather not check again."}],["$","$L6",null,{"className":"btn","href":"/watch","children":"Watch something instead"}]]}]]}]}],[]],"forbidden":"$undefined","unauthorized":"$undefined"}]}],["$","$L7",null,{}]]}]}]]}],"p":false,"v":null},"c":"$Q8"},"h":{"r":["$","$1","h",{"children":[null,["$","$L13",null,{"children":"$L14"}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":"$L17"}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":false,"v":null}},"m":"$undefined","G":["$18",[["$","link","0",{"rel":"stylesheet","href":"/chaosfactory/_next/static/chunks/3io61_kondaxx.css","precedence":"next","crossOrigin":"$undefined","nonce":"$undefined"}]]],"S":true,"r":"$undefined","s":"$undefined","a":"$undefined","p":"$undefined","d":"$undefined","b":"k8se_7Ckxnf7Zp9xuE0Mf"}
+9:C
+14:[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffd23f"}]]
+19:I[27201,["$2"],"IconMark"]
+11:null
+17:[["$","title","0",{"children":"Watch | ChaosFactory"}],["$","meta","1",{"name":"description","content":"Short 3D animated comedies. Normal situations. Ridiculously unexpected endings."}],["$","meta","2",{"property":"og:title","content":"ChaosFactory by Krisvik"}],["$","meta","3",{"property":"og:description","content":"Short 3D animated comedies. Normal situations. Ridiculously unexpected endings."}],["$","meta","4",{"property":"og:site_name","content":"ChaosFactory"}],["$","meta","5",{"property":"og:image","content":"https://jigar48.github.io/chaosfactory/brand/og.jpg"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"ChaosFactory by Krisvik"}],["$","meta","9",{"name":"twitter:description","content":"Short 3D animated comedies. Normal situations. Ridiculously unexpected endings."}],["$","meta","10",{"name":"twitter:image","content":"https://jigar48.github.io/chaosfactory/brand/og.jpg"}],["$","link","11",{"rel":"icon","href":"/chaosfactory/brand/favicon.svg"}],["$","$L19","12",{}]]

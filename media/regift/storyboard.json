@@ -1,0 +1,487 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "regift",
+ "title": "Regift",
+ "premise": "Mr. Waddle gives Zuzu a cactus. Zuzu gives it to Sir Meow. You can see where this is going, and so can the cactus.",
+ "category": "Loop-based comedy",
+ "structure": "seamless_loop",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 9
+ },
+ "seed": 127,
+ "loop": true,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "railway_station",
+   "palette": 1,
+   "variant": 1
+  }
+ ],
+ "cast": [
+  {
+   "id": "mr_waddle",
+   "character": "mr_waddle",
+   "at": [
+    -0.92,
+    -0.05
+   ],
+   "facing": 38,
+   "expression": "happy"
+  },
+  {
+   "id": "zuzu",
+   "character": "zuzu",
+   "at": [
+    0,
+    0.4
+   ],
+   "facing": 0,
+   "expression": "neutral"
+  },
+  {
+   "id": "sir_meow",
+   "character": "sir_meow",
+   "at": [
+    0.92,
+    -0.05
+   ],
+   "facing": -38,
+   "expression": "neutral"
+  }
+ ],
+ "props": [
+  {
+   "id": "g",
+   "asset": "cactus",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "heldBy": "mr_waddle",
+   "hand": "both",
+   "scale": 1.25
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 9,
+   "camera": "static",
+   "focus": [
+    "mr_waddle",
+    "zuzu",
+    "sir_meow"
+   ],
+   "zoom": 1.12
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "g"
+  },
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "g"
+  },
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "g"
+  },
+  {
+   "t": 0.1,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "happy"
+  },
+  {
+   "t": 0.15,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "offer_object",
+   "prop": "g",
+   "target": "zuzu",
+   "dur": 0.9
+  },
+  {
+   "t": 0.5,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "surprised"
+  },
+  {
+   "t": 1.05,
+   "kind": "prop",
+   "prop": "g",
+   "motion": "fly",
+   "to": [
+    0,
+    -0.019999999999999962,
+    0.42
+   ],
+   "dur": 0.4,
+   "height": 0.35
+  },
+  {
+   "t": 1.05,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 1.1,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "clap",
+   "dur": 1
+  },
+  {
+   "t": 1.45,
+   "kind": "attach",
+   "prop": "g",
+   "who": "zuzu",
+   "hand": "both"
+  },
+  {
+   "t": 1.55,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "zuzu"
+  },
+  {
+   "t": 1.6,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "adoring"
+  },
+  {
+   "t": 2,
+   "kind": "place",
+   "id": "mr_waddle",
+   "at": [
+    -0.92,
+    -0.05
+   ],
+   "facing": 38,
+   "dur": 0.7
+  },
+  {
+   "t": 2.3,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 2.3,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "camera"
+  },
+  {
+   "t": 2.4,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "neutral"
+  },
+  {
+   "t": 3,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "g"
+  },
+  {
+   "t": 3,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "g"
+  },
+  {
+   "t": 3,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "g"
+  },
+  {
+   "t": 3.1,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "happy"
+  },
+  {
+   "t": 3.15,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "offer_object",
+   "prop": "g",
+   "target": "sir_meow",
+   "dur": 0.9
+  },
+  {
+   "t": 3.5,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "surprised"
+  },
+  {
+   "t": 4.05,
+   "kind": "prop",
+   "prop": "g",
+   "motion": "fly",
+   "to": [
+    0.6624,
+    -0.47,
+    0.42
+   ],
+   "dur": 0.4,
+   "height": 0.35
+  },
+  {
+   "t": 4.05,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 4.1,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "clap",
+   "dur": 1
+  },
+  {
+   "t": 4.45,
+   "kind": "attach",
+   "prop": "g",
+   "who": "sir_meow",
+   "hand": "both"
+  },
+  {
+   "t": 4.55,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "sir_meow"
+  },
+  {
+   "t": 4.6,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "adoring"
+  },
+  {
+   "t": 5,
+   "kind": "place",
+   "id": "zuzu",
+   "at": [
+    0,
+    0.4
+   ],
+   "facing": 0,
+   "dur": 0.7
+  },
+  {
+   "t": 5.3,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 5.3,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "camera"
+  },
+  {
+   "t": 5.4,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "neutral"
+  },
+  {
+   "t": 6,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "g"
+  },
+  {
+   "t": 6,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "g"
+  },
+  {
+   "t": 6,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "g"
+  },
+  {
+   "t": 6.1,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "happy"
+  },
+  {
+   "t": 6.15,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "offer_object",
+   "prop": "g",
+   "target": "mr_waddle",
+   "dur": 0.9
+  },
+  {
+   "t": 6.5,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "surprised"
+  },
+  {
+   "t": 7.05,
+   "kind": "prop",
+   "prop": "g",
+   "motion": "fly",
+   "to": [
+    -0.6624,
+    -0.47,
+    0.42
+   ],
+   "dur": 0.4,
+   "height": 0.35
+  },
+  {
+   "t": 7.05,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 7.1,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "clap",
+   "dur": 1
+  },
+  {
+   "t": 7.45,
+   "kind": "attach",
+   "prop": "g",
+   "who": "mr_waddle",
+   "hand": "both"
+  },
+  {
+   "t": 7.55,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "mr_waddle"
+  },
+  {
+   "t": 7.6,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "adoring"
+  },
+  {
+   "t": 8,
+   "kind": "place",
+   "id": "sir_meow",
+   "at": [
+    0.92,
+    -0.05
+   ],
+   "facing": -38,
+   "dur": 0.7
+  },
+  {
+   "t": 8.3,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 8.3,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "camera"
+  },
+  {
+   "t": 8.4,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "neutral"
+  },
+  {
+   "t": 8.7,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "neutral"
+  },
+  {
+   "t": 8.7,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "neutral"
+  },
+  {
+   "t": 8.7,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "g"
+  },
+  {
+   "t": 8.7,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "g"
+  },
+  {
+   "t": 8.7,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "g"
+  },
+  {
+   "t": 8.75,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "happy"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 3,
+   "name": "escalation"
+  },
+  {
+   "t": 7,
+   "name": "punchline"
+  },
+  {
+   "t": 8.6,
+   "name": "loop"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "regift"
+ }
+}

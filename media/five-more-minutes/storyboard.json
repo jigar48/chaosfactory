@@ -1,0 +1,479 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "five-more-minutes",
+ "title": "Five More Minutes",
+ "premise": "Potato Pete throws the alarm clock out of the room. It comes back. It has told the others.",
+ "category": "Relatable everyday comedy",
+ "structure": "escalating_misunderstanding",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13
+ },
+ "seed": 121,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "bedroom",
+   "palette": 2,
+   "variant": 3
+  }
+ ],
+ "cast": [
+  {
+   "id": "potato_pete",
+   "character": "potato_pete",
+   "at": [
+    -0.2,
+    0.15
+   ],
+   "facing": 0,
+   "expression": "asleep"
+  }
+ ],
+ "props": [
+  {
+   "id": "pl",
+   "asset": "pillow",
+   "at": [
+    -0.2,
+    0.5,
+    0.3
+   ],
+   "scale": 1.2
+  },
+  {
+   "id": "k1",
+   "asset": "alarm_clock",
+   "at": [
+    0.55,
+    -0.1,
+    0
+   ],
+   "scale": 1.5
+  },
+  {
+   "id": "k2",
+   "asset": "alarm_clock",
+   "at": [
+    3,
+    -0.3,
+    0
+   ],
+   "scale": 1.3
+  },
+  {
+   "id": "k3",
+   "asset": "alarm_clock",
+   "at": [
+    -3,
+    -0.3,
+    0
+   ],
+   "scale": 1.3
+  },
+  {
+   "id": "k4",
+   "asset": "alarm_clock",
+   "at": [
+    3,
+    -0.6,
+    0
+   ],
+   "scale": 1.6
+  },
+  {
+   "id": "k5",
+   "asset": "alarm_clock",
+   "at": [
+    -3,
+    -0.6,
+    0
+   ],
+   "scale": 1.6
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 5.1,
+   "camera": "medium",
+   "focus": [
+    "potato_pete",
+    "k1"
+   ]
+  },
+  {
+   "start": 5.1,
+   "dur": 1.5,
+   "camera": "close_up",
+   "focus": [
+    "potato_pete"
+   ]
+  },
+  {
+   "start": 6.6,
+   "dur": 4.3,
+   "camera": "wide",
+   "focus": [
+    "potato_pete",
+    "k1"
+   ]
+  },
+  {
+   "start": 10.9,
+   "dur": 2.1,
+   "camera": "static",
+   "focus": [
+    "potato_pete",
+    "k4",
+    "k5"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "sleep"
+  },
+  {
+   "t": 0.1,
+   "kind": "fx",
+   "fx": "zzz",
+   "at": "potato_pete"
+  },
+  {
+   "t": 1.3,
+   "kind": "prop",
+   "prop": "k1",
+   "motion": "shake",
+   "dur": 1.2,
+   "amount": 2
+  },
+  {
+   "t": 1.3,
+   "kind": "sfx",
+   "sound": "alarm",
+   "gain": 0.8
+  },
+  {
+   "t": 1.4,
+   "kind": "fx",
+   "fx": "surprise_lines",
+   "at": "k1"
+  },
+  {
+   "t": 1.8,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "wake_up"
+  },
+  {
+   "t": 1.8,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "shocked"
+  },
+  {
+   "t": 2.8,
+   "kind": "look",
+   "who": "potato_pete",
+   "at": "k1"
+  },
+  {
+   "t": 2.9,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "angry"
+  },
+  {
+   "t": 3,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "pick_up",
+   "prop": "k1",
+   "hand": "R",
+   "dur": 0.8
+  },
+  {
+   "t": 3.9,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "throw",
+   "prop": "k1",
+   "to": [
+    3,
+    0,
+    0.4
+   ],
+   "dur": 0.8
+  },
+  {
+   "t": 4.9,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "proud"
+  },
+  {
+   "t": 5,
+   "kind": "sfx",
+   "sound": "object_drop",
+   "gain": 0.6
+  },
+  {
+   "t": 5.2,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "sleep"
+  },
+  {
+   "t": 5.4,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "asleep"
+  },
+  {
+   "t": 5.4,
+   "kind": "fx",
+   "fx": "zzz",
+   "at": "potato_pete"
+  },
+  {
+   "t": 6.3,
+   "kind": "prop",
+   "prop": "k1",
+   "motion": "hop",
+   "to": [
+    0.75,
+    0,
+    0
+   ],
+   "dur": 1.3
+  },
+  {
+   "t": 6.9,
+   "kind": "prop",
+   "prop": "k2",
+   "motion": "hop",
+   "to": [
+    0.42,
+    -0.6,
+    0
+   ],
+   "dur": 1.4
+  },
+  {
+   "t": 6.9,
+   "kind": "prop",
+   "prop": "k3",
+   "motion": "hop",
+   "to": [
+    -0.85,
+    -0.45,
+    0
+   ],
+   "dur": 1.4
+  },
+  {
+   "t": 7.2,
+   "kind": "prop",
+   "prop": "k4",
+   "motion": "hop",
+   "to": [
+    1.05,
+    -0.55,
+    0
+   ],
+   "dur": 1.2
+  },
+  {
+   "t": 7.2,
+   "kind": "prop",
+   "prop": "k5",
+   "motion": "hop",
+   "to": [
+    -1.15,
+    0,
+    0
+   ],
+   "dur": 1.2
+  },
+  {
+   "t": 8.6,
+   "kind": "sfx",
+   "sound": "alarm",
+   "gain": 1
+  },
+  {
+   "t": 8.6,
+   "kind": "prop",
+   "prop": "k1",
+   "motion": "shake",
+   "dur": 1.3,
+   "amount": 2
+  },
+  {
+   "t": 8.6,
+   "kind": "prop",
+   "prop": "k2",
+   "motion": "shake",
+   "dur": 1.3,
+   "amount": 2
+  },
+  {
+   "t": 8.6,
+   "kind": "prop",
+   "prop": "k3",
+   "motion": "shake",
+   "dur": 1.3,
+   "amount": 2
+  },
+  {
+   "t": 8.6,
+   "kind": "prop",
+   "prop": "k4",
+   "motion": "shake",
+   "dur": 1.3,
+   "amount": 2
+  },
+  {
+   "t": 8.6,
+   "kind": "prop",
+   "prop": "k5",
+   "motion": "shake",
+   "dur": 1.3,
+   "amount": 2
+  },
+  {
+   "t": 8.7,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 8.7,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "scared"
+  },
+  {
+   "t": 9,
+   "kind": "sfx",
+   "sound": "alarm",
+   "gain": 0.8
+  },
+  {
+   "t": 9.9,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "plead",
+   "dur": 1
+  },
+  {
+   "t": 10,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "sleepy"
+  },
+  {
+   "t": 11,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "sleep"
+  },
+  {
+   "t": 11,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "asleep"
+  },
+  {
+   "t": 11,
+   "kind": "prop",
+   "prop": "k1",
+   "motion": "topple",
+   "amount": 0.8
+  },
+  {
+   "t": 11.12,
+   "kind": "prop",
+   "prop": "k2",
+   "motion": "topple",
+   "amount": -0.8
+  },
+  {
+   "t": 11.2,
+   "kind": "fx",
+   "fx": "zzz",
+   "at": "potato_pete"
+  },
+  {
+   "t": 11.24,
+   "kind": "prop",
+   "prop": "k3",
+   "motion": "topple",
+   "amount": 0.8
+  },
+  {
+   "t": 11.36,
+   "kind": "prop",
+   "prop": "k4",
+   "motion": "topple",
+   "amount": -0.8
+  },
+  {
+   "t": 11.48,
+   "kind": "prop",
+   "prop": "k5",
+   "motion": "topple",
+   "amount": 0.8
+  },
+  {
+   "t": 11.5,
+   "kind": "fx",
+   "fx": "zzz",
+   "at": "k5"
+  },
+  {
+   "t": 11.7,
+   "kind": "fx",
+   "fx": "zzz",
+   "at": "k4"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 2.9,
+   "name": "setup"
+  },
+  {
+   "t": 6.6,
+   "name": "escalation"
+  },
+  {
+   "t": 10,
+   "name": "silence"
+  },
+  {
+   "t": 11,
+   "name": "punchline"
+  }
+ ],
+ "music": {
+  "mood": "calm"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "five_more_minutes"
+ }
+}

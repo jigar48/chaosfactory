@@ -1,0 +1,438 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "accidental-genius",
+ "title": "Employee of the Month",
+ "premise": "Bobo works furiously. Sir Meow naps on the keyboard and produces the best report in company history.",
+ "category": "Office comedy",
+ "structure": "unexpected_competence",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 14
+ },
+ "seed": 112,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "office",
+   "palette": 0,
+   "variant": 1
+  }
+ ],
+ "cast": [
+  {
+   "id": "bobo",
+   "character": "bobo",
+   "at": [
+    -0.85,
+    0.38
+   ],
+   "facing": 0,
+   "expression": "determined"
+  },
+  {
+   "id": "sir_meow",
+   "character": "sir_meow",
+   "at": [
+    0.78,
+    0.42
+   ],
+   "facing": 0,
+   "expression": "sleepy"
+  },
+  {
+   "id": "mr_waddle",
+   "character": "mr_waddle",
+   "at": "off_left",
+   "facing": 38,
+   "expression": "neutral"
+  }
+ ],
+ "props": [
+  {
+   "id": "d1",
+   "asset": "desk",
+   "at": [
+    -0.85,
+    -0.2
+   ],
+   "scale": 0.74
+  },
+  {
+   "id": "d2",
+   "asset": "desk",
+   "at": [
+    0.78,
+    -0.2
+   ],
+   "scale": 0.74
+  },
+  {
+   "id": "l1",
+   "asset": "laptop",
+   "on": "d1",
+   "rot": 180,
+   "scale": 0.95
+  },
+  {
+   "id": "k",
+   "asset": "keyboard",
+   "on": "d2"
+  },
+  {
+   "id": "ch",
+   "asset": "chart_board",
+   "at": [
+    0.02,
+    0.75,
+    0
+   ],
+   "hidden": true,
+   "scale": 1.1
+  },
+  {
+   "id": "cr",
+   "asset": "crown",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "hidden": true,
+   "scale": 1.25
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 2.5,
+   "camera": "static",
+   "focus": [
+    "bobo",
+    "sir_meow"
+   ],
+   "zoom": 1.04
+  },
+  {
+   "start": 2.5,
+   "dur": 1.7,
+   "camera": "close_up",
+   "focus": [
+    "sir_meow"
+   ]
+  },
+  {
+   "start": 4.2,
+   "dur": 2.2,
+   "camera": "static",
+   "focus": [
+    "bobo",
+    "sir_meow",
+    "ch"
+   ]
+  },
+  {
+   "start": 6.4,
+   "dur": 2.4,
+   "camera": "medium",
+   "focus": [
+    "mr_waddle",
+    "ch",
+    "sir_meow"
+   ]
+  },
+  {
+   "start": 8.8,
+   "dur": 1.7,
+   "camera": "medium",
+   "focus": [
+    "mr_waddle",
+    "sir_meow"
+   ]
+  },
+  {
+   "start": 10.5,
+   "dur": 1.5,
+   "camera": "close_up",
+   "focus": [
+    "sir_meow"
+   ]
+  },
+  {
+   "start": 12,
+   "dur": 2,
+   "camera": "close_up",
+   "focus": [
+    "bobo"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "act",
+   "who": "bobo",
+   "action": "type",
+   "target": "l1",
+   "dur": 4
+  },
+  {
+   "t": 0.1,
+   "kind": "sfx",
+   "sound": "type",
+   "gain": 0.7
+  },
+  {
+   "t": 0.5,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "stretch"
+  },
+  {
+   "t": 0.8,
+   "kind": "fx",
+   "fx": "sweat",
+   "at": "bobo"
+  },
+  {
+   "t": 0.9,
+   "kind": "sfx",
+   "sound": "type",
+   "gain": 0.7
+  },
+  {
+   "t": 1.7,
+   "kind": "sfx",
+   "sound": "type",
+   "gain": 0.7
+  },
+  {
+   "t": 2.4,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "sleep"
+  },
+  {
+   "t": 2.8,
+   "kind": "fx",
+   "fx": "zzz",
+   "at": "sir_meow"
+  },
+  {
+   "t": 2.9,
+   "kind": "sfx",
+   "sound": "glitch",
+   "gain": 0.35
+  },
+  {
+   "t": 4.6,
+   "kind": "show",
+   "id": "ch"
+  },
+  {
+   "t": 4.6,
+   "kind": "prop",
+   "prop": "ch",
+   "motion": "appear",
+   "dur": 0.4
+  },
+  {
+   "t": 4.6,
+   "kind": "sfx",
+   "sound": "reveal",
+   "gain": 0.7
+  },
+  {
+   "t": 4.6,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "ch"
+  },
+  {
+   "t": 4.8,
+   "kind": "look",
+   "who": "bobo",
+   "at": "ch"
+  },
+  {
+   "t": 4.9,
+   "kind": "act",
+   "who": "bobo",
+   "action": "double_take"
+  },
+  {
+   "t": 4.9,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "shocked"
+  },
+  {
+   "t": 6.3,
+   "kind": "place",
+   "id": "mr_waddle",
+   "at": [
+    -0.1,
+    0.1
+   ],
+   "facing": 20
+  },
+  {
+   "t": 6.4,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 6.4,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "adoring"
+  },
+  {
+   "t": 6.4,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "ch"
+  },
+  {
+   "t": 7.5,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "clap",
+   "dur": 1.3
+  },
+  {
+   "t": 8.7,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "walk",
+   "to": [
+    0.18,
+    0.2
+   ],
+   "dur": 0.5
+  },
+  {
+   "t": 9.2,
+   "kind": "show",
+   "id": "cr"
+  },
+  {
+   "t": 9.2,
+   "kind": "attach",
+   "prop": "cr",
+   "who": "sir_meow",
+   "hand": "head"
+  },
+  {
+   "t": 9.2,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "sir_meow"
+  },
+  {
+   "t": 9.2,
+   "kind": "sfx",
+   "sound": "celebrate",
+   "gain": 0.7
+  },
+  {
+   "t": 9.3,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "bow"
+  },
+  {
+   "t": 10.5,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "wake_up"
+  },
+  {
+   "t": 10.8,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "smug"
+  },
+  {
+   "t": 10.9,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "camera"
+  },
+  {
+   "t": 12,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 12,
+   "kind": "look",
+   "who": "bobo",
+   "at": "camera"
+  },
+  {
+   "t": 12,
+   "kind": "act",
+   "who": "bobo",
+   "action": "fourth_wall_stare",
+   "dur": 1
+  },
+  {
+   "t": 12.9,
+   "kind": "act",
+   "who": "bobo",
+   "action": "sleep"
+  },
+  {
+   "t": 13,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "asleep"
+  },
+  {
+   "t": 13.2,
+   "kind": "sfx",
+   "sound": "glitch",
+   "gain": 0.3
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 2.4,
+   "name": "setup"
+  },
+  {
+   "t": 4.4,
+   "name": "reveal"
+  },
+  {
+   "t": 6.2,
+   "name": "escalation"
+  },
+  {
+   "t": 10.4,
+   "name": "punchline"
+  },
+  {
+   "t": 12,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "sneaky"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "accidental_genius"
+ }
+}

@@ -1,0 +1,516 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "three-whistles",
+ "title": "Three Whistles",
+ "premise": "One instruction: turn the cooker off after three whistles. Bobo and Madam Tick have never concentrated so hard in their lives.",
+ "category": "Indian family comedy",
+ "structure": "delayed_reaction",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 14
+ },
+ "seed": 124,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "indian_home",
+   "palette": 0,
+   "variant": 2
+  }
+ ],
+ "cast": [
+  {
+   "id": "bobo",
+   "character": "bobo",
+   "at": [
+    -1,
+    0
+   ],
+   "facing": 38,
+   "expression": "determined"
+  },
+  {
+   "id": "madam_tick",
+   "character": "madam_tick",
+   "at": [
+    1,
+    0
+   ],
+   "facing": -38,
+   "expression": "determined"
+  }
+ ],
+ "props": [
+  {
+   "id": "tb",
+   "asset": "small_table",
+   "at": [
+    0,
+    0.05
+   ]
+  },
+  {
+   "id": "pc",
+   "asset": "pressure_cooker",
+   "on": "tb",
+   "scale": 1.25
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 4.6,
+   "camera": "static",
+   "focus": [
+    "bobo",
+    "madam_tick",
+    "pc"
+   ]
+  },
+  {
+   "start": 4.6,
+   "dur": 1.2,
+   "camera": "close_up",
+   "focus": [
+    "bobo"
+   ]
+  },
+  {
+   "start": 5.8,
+   "dur": 1.2,
+   "camera": "close_up",
+   "focus": [
+    "madam_tick"
+   ]
+  },
+  {
+   "start": 7,
+   "dur": 1.4,
+   "camera": "close_up",
+   "focus": [
+    "pc"
+   ],
+   "zoom": 0.8
+  },
+  {
+   "start": 8.4,
+   "dur": 5.6,
+   "camera": "static",
+   "focus": [
+    "bobo",
+    "madam_tick",
+    "pc"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "bobo",
+   "at": "pc"
+  },
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "pc"
+  },
+  {
+   "t": 0.7,
+   "kind": "prop",
+   "prop": "pc",
+   "motion": "open",
+   "dur": 0.1
+  },
+  {
+   "t": 0.7,
+   "kind": "prop",
+   "prop": "pc",
+   "motion": "shake",
+   "dur": 0.8
+  },
+  {
+   "t": 0.7,
+   "kind": "sfx",
+   "sound": "whistle",
+   "gain": 1
+  },
+  {
+   "t": 0.7,
+   "kind": "fx",
+   "fx": "smoke",
+   "at": "pc",
+   "dur": 1
+  },
+  {
+   "t": 0.8,
+   "kind": "act",
+   "who": "bobo",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 0.85,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 1.5,
+   "kind": "prop",
+   "prop": "pc",
+   "motion": "close",
+   "dur": 0.15
+  },
+  {
+   "t": 1.8,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "determined"
+  },
+  {
+   "t": 1.8,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "determined"
+  },
+  {
+   "t": 1.9,
+   "kind": "act",
+   "who": "bobo",
+   "action": "nod"
+  },
+  {
+   "t": 1.9,
+   "kind": "look",
+   "who": "bobo",
+   "at": "madam_tick"
+  },
+  {
+   "t": 1.9,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "bobo"
+  },
+  {
+   "t": 2,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "nod"
+  },
+  {
+   "t": 2.8,
+   "kind": "look",
+   "who": "bobo",
+   "at": "pc"
+  },
+  {
+   "t": 2.8,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "pc"
+  },
+  {
+   "t": 3.2,
+   "kind": "prop",
+   "prop": "pc",
+   "motion": "open",
+   "dur": 0.1
+  },
+  {
+   "t": 3.2,
+   "kind": "prop",
+   "prop": "pc",
+   "motion": "shake",
+   "dur": 0.8
+  },
+  {
+   "t": 3.2,
+   "kind": "sfx",
+   "sound": "whistle",
+   "gain": 1
+  },
+  {
+   "t": 3.2,
+   "kind": "fx",
+   "fx": "smoke",
+   "at": "pc",
+   "dur": 1
+  },
+  {
+   "t": 3.3,
+   "kind": "act",
+   "who": "bobo",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 3.35,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 4,
+   "kind": "prop",
+   "prop": "pc",
+   "motion": "close",
+   "dur": 0.15
+  },
+  {
+   "t": 4.3,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "nervous"
+  },
+  {
+   "t": 4.3,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "nervous"
+  },
+  {
+   "t": 4.6,
+   "kind": "act",
+   "who": "bobo",
+   "action": "suspense_hold"
+  },
+  {
+   "t": 4.6,
+   "kind": "look",
+   "who": "bobo",
+   "at": "pc"
+  },
+  {
+   "t": 4.7,
+   "kind": "fx",
+   "fx": "sweat",
+   "at": "bobo"
+  },
+  {
+   "t": 5.8,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "suspense_hold"
+  },
+  {
+   "t": 5.8,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "pc"
+  },
+  {
+   "t": 5.9,
+   "kind": "fx",
+   "fx": "sweat",
+   "at": "madam_tick"
+  },
+  {
+   "t": 7.1,
+   "kind": "sfx",
+   "sound": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 7.6,
+   "kind": "sfx",
+   "sound": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 8.1,
+   "kind": "sfx",
+   "sound": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 8.4,
+   "kind": "act",
+   "who": "bobo",
+   "action": "inspect",
+   "target": "pc",
+   "dur": 2
+  },
+  {
+   "t": 8.4,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "inspect",
+   "target": "pc",
+   "dur": 2
+  },
+  {
+   "t": 8.4,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "curious"
+  },
+  {
+   "t": 8.4,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "curious"
+  },
+  {
+   "t": 10.7,
+   "kind": "prop",
+   "prop": "pc",
+   "motion": "open",
+   "dur": 0.1
+  },
+  {
+   "t": 10.7,
+   "kind": "prop",
+   "prop": "pc",
+   "motion": "shake",
+   "dur": 0.8
+  },
+  {
+   "t": 10.7,
+   "kind": "sfx",
+   "sound": "whistle",
+   "gain": 1
+  },
+  {
+   "t": 10.7,
+   "kind": "fx",
+   "fx": "smoke",
+   "at": "pc",
+   "dur": 1
+  },
+  {
+   "t": 10.7,
+   "kind": "prop",
+   "prop": "pc",
+   "motion": "spring",
+   "height": 0.35
+  },
+  {
+   "t": 10.75,
+   "kind": "act",
+   "who": "bobo",
+   "action": "slip",
+   "dur": 1
+  },
+  {
+   "t": 10.75,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "slip",
+   "dur": 1
+  },
+  {
+   "t": 10.75,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "shocked"
+  },
+  {
+   "t": 10.75,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "shocked"
+  },
+  {
+   "t": 10.8,
+   "kind": "fx",
+   "fx": "impact",
+   "at": "pc",
+   "amount": 0.7
+  },
+  {
+   "t": 11.5,
+   "kind": "prop",
+   "prop": "pc",
+   "motion": "close",
+   "dur": 0.15
+  },
+  {
+   "t": 11.9,
+   "kind": "act",
+   "who": "bobo",
+   "action": "comedic_recovery",
+   "dur": 1
+  },
+  {
+   "t": 12,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "comedic_recovery",
+   "dur": 1
+  },
+  {
+   "t": 12.6,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 12.6,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 12.7,
+   "kind": "look",
+   "who": "bobo",
+   "at": "camera"
+  },
+  {
+   "t": 12.7,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "camera"
+  },
+  {
+   "t": 12.8,
+   "kind": "fx",
+   "fx": "confusion",
+   "at": "pc"
+  },
+  {
+   "t": 12.9,
+   "kind": "sfx",
+   "sound": "hmm",
+   "gain": 0.7
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 2.6,
+   "name": "setup"
+  },
+  {
+   "t": 4.6,
+   "name": "escalation"
+  },
+  {
+   "t": 8.2,
+   "name": "silence"
+  },
+  {
+   "t": 10.7,
+   "name": "punchline"
+  },
+  {
+   "t": 12.1,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "tense"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "three_whistles"
+ }
+}

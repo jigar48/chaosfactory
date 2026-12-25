@@ -1,0 +1,276 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "do-not-press",
+ "title": "Do Not Press",
+ "premise": "There is a button. There is a sign. Zuzu has definitely never pressed it before.",
+ "category": "Loop-based comedy",
+ "structure": "seamless_loop",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 8
+ },
+ "seed": 130,
+ "loop": true,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "space_station",
+   "palette": 1,
+   "variant": 1
+  }
+ ],
+ "cast": [
+  {
+   "id": "zuzu",
+   "character": "zuzu",
+   "at": [
+    -0.72,
+    0
+   ],
+   "facing": 38,
+   "expression": "curious"
+  }
+ ],
+ "props": [
+  {
+   "id": "tb",
+   "asset": "small_table",
+   "at": [
+    0.5,
+    0.05
+   ],
+   "scale": 0.8
+  },
+  {
+   "id": "b",
+   "asset": "big_button",
+   "on": "tb",
+   "scale": 1.15
+  },
+  {
+   "id": "s",
+   "asset": "sign_no",
+   "at": [
+    1.08,
+    0.55,
+    0
+   ],
+   "scale": 1.35
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 8,
+   "camera": "static",
+   "focus": [
+    "zuzu",
+    "b",
+    "s"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "b"
+  },
+  {
+   "t": 0.2,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "look_around",
+   "dur": 1.3
+  },
+  {
+   "t": 0.4,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "suspicious"
+  },
+  {
+   "t": 1.6,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "tiptoe",
+   "to": [
+    -0.2,
+    0
+   ],
+   "dur": 0.9
+  },
+  {
+   "t": 1.6,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "b"
+  },
+  {
+   "t": 2.4,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "excited"
+  },
+  {
+   "t": 2.7,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "inspect",
+   "target": "b",
+   "dur": 1.1
+  },
+  {
+   "t": 3.9,
+   "kind": "prop",
+   "prop": "b",
+   "motion": "open",
+   "part": "cap",
+   "dur": 0.1
+  },
+  {
+   "t": 3.9,
+   "kind": "sfx",
+   "sound": "buzzer",
+   "gain": 0.7
+  },
+  {
+   "t": 3.9,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "cartoon_stretch",
+   "dur": 0.7
+  },
+  {
+   "t": 3.9,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "shocked"
+  },
+  {
+   "t": 4.4,
+   "kind": "fx",
+   "fx": "magic",
+   "at": "zuzu"
+  },
+  {
+   "t": 4.6,
+   "kind": "hide",
+   "id": "zuzu"
+  },
+  {
+   "t": 4.7,
+   "kind": "prop",
+   "prop": "b",
+   "motion": "close",
+   "part": "cap",
+   "dur": 0.3
+  },
+  {
+   "t": 5.4,
+   "kind": "fx",
+   "fx": "magic",
+   "at": [
+    -0.72,
+    0,
+    0.1
+   ]
+  },
+  {
+   "t": 5.5,
+   "kind": "place",
+   "id": "zuzu",
+   "at": [
+    -0.72,
+    0
+   ],
+   "facing": 38
+  },
+  {
+   "t": 5.5,
+   "kind": "hide",
+   "id": "zuzu"
+  },
+  {
+   "t": 5.65,
+   "kind": "show",
+   "id": "zuzu"
+  },
+  {
+   "t": 5.7,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "comedic_recovery",
+   "dur": 0.1
+  },
+  {
+   "t": 5.7,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "confused"
+  },
+  {
+   "t": 5.8,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "head_shake",
+   "dur": 0.8
+  },
+  {
+   "t": 6.1,
+   "kind": "fx",
+   "fx": "confusion",
+   "at": "zuzu"
+  },
+  {
+   "t": 7,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "b"
+  },
+  {
+   "t": 7,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "curious"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 1.6,
+   "name": "setup"
+  },
+  {
+   "t": 2.6,
+   "name": "silence"
+  },
+  {
+   "t": 3.9,
+   "name": "punchline"
+  },
+  {
+   "t": 4.8,
+   "name": "escalation"
+  },
+  {
+   "t": 7.3,
+   "name": "loop"
+  }
+ ],
+ "music": {
+  "mood": "tense"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "do_not_press"
+ }
+}

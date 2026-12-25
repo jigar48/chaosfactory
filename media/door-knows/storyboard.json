@@ -1,0 +1,434 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "door-knows",
+ "title": "The Door Knows",
+ "premise": "Bobo tries to catch an automatic door off guard. The door is always one step ahead, right up to the moment Bobo trusts it.",
+ "category": "Technology comedy",
+ "structure": "rule_of_three",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 15
+ },
+ "seed": 111,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "supermarket",
+   "palette": 0,
+   "variant": 3
+  }
+ ],
+ "cast": [
+  {
+   "id": "bobo",
+   "character": "bobo",
+   "at": [
+    -0.95,
+    -0.5
+   ],
+   "facing": 38,
+   "expression": "curious"
+  },
+  {
+   "id": "madam_tick",
+   "character": "madam_tick",
+   "at": "off_right",
+   "facing": -38,
+   "expression": "neutral"
+  }
+ ],
+ "props": [
+  {
+   "id": "d",
+   "asset": "sliding_door",
+   "at": [
+    0.1,
+    1.25
+   ],
+   "scale": 0.86
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 5.9,
+   "camera": "static",
+   "focus": [
+    "bobo",
+    "d"
+   ],
+   "zoom": 1.08
+  },
+  {
+   "start": 5.9,
+   "dur": 1.5,
+   "camera": "close_up",
+   "focus": [
+    "bobo"
+   ]
+  },
+  {
+   "start": 7.4,
+   "dur": 2.8,
+   "camera": "static",
+   "focus": [
+    "bobo",
+    "d"
+   ],
+   "zoom": 1.08
+  },
+  {
+   "start": 10.2,
+   "dur": 1.2,
+   "camera": "medium",
+   "focus": [
+    "bobo"
+   ]
+  },
+  {
+   "start": 11.4,
+   "dur": 3.6,
+   "camera": "static",
+   "focus": [
+    "bobo",
+    "d",
+    "madam_tick"
+   ],
+   "zoom": 1.02
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "bobo",
+   "at": "d"
+  },
+  {
+   "t": 0.2,
+   "kind": "act",
+   "who": "bobo",
+   "action": "walk",
+   "to": [
+    -0.15,
+    0.1
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 0.9,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "open"
+  },
+  {
+   "t": 0.9,
+   "kind": "sfx",
+   "sound": "ding",
+   "gain": 0.4
+  },
+  {
+   "t": 1.5,
+   "kind": "act",
+   "who": "bobo",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 1.6,
+   "kind": "fx",
+   "fx": "exclaim",
+   "at": "bobo"
+  },
+  {
+   "t": 2.4,
+   "kind": "act",
+   "who": "bobo",
+   "action": "backward_walk",
+   "to": [
+    -0.95,
+    -0.4
+   ],
+   "dur": 1
+  },
+  {
+   "t": 2.4,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "suspicious"
+  },
+  {
+   "t": 2.5,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "close"
+  },
+  {
+   "t": 3.5,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "suspicious"
+  },
+  {
+   "t": 3.6,
+   "kind": "act",
+   "who": "bobo",
+   "action": "tiptoe",
+   "to": [
+    -0.2,
+    0.1
+   ],
+   "dur": 1.5
+  },
+  {
+   "t": 4.9,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "open"
+  },
+  {
+   "t": 4.9,
+   "kind": "sfx",
+   "sound": "ding",
+   "gain": 0.4
+  },
+  {
+   "t": 5,
+   "kind": "act",
+   "who": "bobo",
+   "action": "freeze",
+   "dur": 0.8
+  },
+  {
+   "t": 5,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "shocked"
+  },
+  {
+   "t": 6,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "close"
+  },
+  {
+   "t": 6,
+   "kind": "act",
+   "who": "bobo",
+   "action": "scratch_head"
+  },
+  {
+   "t": 6,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "confused"
+  },
+  {
+   "t": 6.1,
+   "kind": "fx",
+   "fx": "confusion",
+   "at": "bobo"
+  },
+  {
+   "t": 7.4,
+   "kind": "place",
+   "id": "bobo",
+   "at": [
+    0.95,
+    -0.4
+   ],
+   "facing": 150
+  },
+  {
+   "t": 7.5,
+   "kind": "act",
+   "who": "bobo",
+   "action": "sneak",
+   "to": [
+    0.25,
+    0.15
+   ],
+   "dur": 1.5
+  },
+  {
+   "t": 8.9,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "open"
+  },
+  {
+   "t": 8.9,
+   "kind": "sfx",
+   "sound": "ding",
+   "gain": 0.4
+  },
+  {
+   "t": 9,
+   "kind": "act",
+   "who": "bobo",
+   "action": "false_victory",
+   "dur": 1.2
+  },
+  {
+   "t": 9,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "frustrated"
+  },
+  {
+   "t": 10.1,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "close"
+  },
+  {
+   "t": 10.2,
+   "kind": "look",
+   "who": "bobo",
+   "at": "camera"
+  },
+  {
+   "t": 10.3,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "happy"
+  },
+  {
+   "t": 10.3,
+   "kind": "act",
+   "who": "bobo",
+   "action": "shrug"
+  },
+  {
+   "t": 11.4,
+   "kind": "place",
+   "id": "bobo",
+   "at": [
+    -0.9,
+    -0.3
+   ],
+   "facing": 40
+  },
+  {
+   "t": 11.4,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "proud"
+  },
+  {
+   "t": 11.5,
+   "kind": "act",
+   "who": "bobo",
+   "action": "proud_walk",
+   "to": [
+    -0.05,
+    0.72
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 12.6,
+   "kind": "sfx",
+   "sound": "soft_impact",
+   "gain": 1
+  },
+  {
+   "t": 12.6,
+   "kind": "fx",
+   "fx": "impact",
+   "at": "bobo"
+  },
+  {
+   "t": 12.6,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "shake",
+   "dur": 0.4
+  },
+  {
+   "t": 12.62,
+   "kind": "act",
+   "who": "bobo",
+   "action": "collision"
+  },
+  {
+   "t": 12.7,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "shocked"
+  },
+  {
+   "t": 13.1,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "walk",
+   "to": [
+    0.75,
+    0.5
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 13.4,
+   "kind": "act",
+   "who": "bobo",
+   "action": "fall_backward",
+   "dur": 0.8
+  },
+  {
+   "t": 13.8,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "bobo"
+  },
+  {
+   "t": 14,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "open"
+  },
+  {
+   "t": 14,
+   "kind": "sfx",
+   "sound": "ding",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 3.4,
+   "name": "setup"
+  },
+  {
+   "t": 7.4,
+   "name": "escalation"
+  },
+  {
+   "t": 11.4,
+   "name": "silence"
+  },
+  {
+   "t": 12.6,
+   "name": "punchline"
+  },
+  {
+   "t": 13.8,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "sneaky"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "door_knows"
+ }
+}

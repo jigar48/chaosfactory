@@ -1,0 +1,30 @@
+1:"$Sreact.fragment"
+2:"/chaosfactory/_next/static/chunks/0ivfm_e59mjxc.js"
+3:I[91861,["$2"],"Top"]
+4:I[39756,["$2"],"default"]
+5:I[37457,["$2"],"default"]
+6:I[22016,["$2"],""]
+7:I[91861,["$2"],"End"]
+e:I[97367,["$2"],"OutletBoundary"]
+f:"$Sreact.suspense"
+12:"ViewportBoundary"
+13:I[97367,["$2"],"$12"]
+14:"MetadataBoundary"
+15:I[97367,["$2"],"$14"]
+16:I[27201,["$2"],"IconMark"]
+:HL["/chaosfactory/_next/static/chunks/3io61_kondaxx.css","style"]
+:HL["/chaosfactory/cast/boo.webp","image"]
+9:X
+c:X
+c:C
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$1","c",{"children":[["$","section",null,{"className":"band sun","children":["$","div",null,{"className":"in row","children":[["$","img",null,{"src":"/chaosfactory/cast/boo.webp","alt":"","width":220}],["$","div",null,{"children":[["$","h1",null,{"children":"Boo looked. There is nothing here."}],["$","p",null,{"children":"The page has moved, or never existed. Boo would rather not check again."}],["$","$L6",null,{"className":"btn","href":"/watch","children":"Watch something instead"}]]}]]}]}],null,["$","$Le",null,{"children":["$","$f",null,{"name":"Next.MetadataOutlet","children":"$@10"}]}]]}],"p":"$@11","v":null,"s":"$9"}}]]
+a:[["children",{"s":"/_not-found","h":96,"d":{"r":["$","$1","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@b","v":"$c","s":"$9"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":80,"d":{"r":["$","$1","c",{"children":[[["$","link","0",{"rel":"stylesheet","href":"/chaosfactory/_next/static/chunks/3io61_kondaxx.css","precedence":"next"}],["$","script","script-0",{"src":"/chaosfactory/_next/static/chunks/0ivfm_e59mjxc.js","async":true}]],["$","html",null,{"lang":"en","className":"wrcjgW_variable prdpFq_variable","children":["$","body",null,{"children":[["$","a",null,{"className":"skip","href":"#main","children":"Skip to content"}],["$","$L3",null,{}],["$","main",null,{"id":"main","children":["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}],"notFound":[["$","section",null,{"className":"band sun","children":["$","div",null,{"className":"in row","children":[["$","img",null,{"src":"/chaosfactory/cast/boo.webp","alt":"","width":220}],["$","div",null,{"children":[["$","h1",null,{"children":"Boo looked. There is nothing here."}],["$","p",null,{"children":"The page has moved, or never existed. Boo would rather not check again."}],["$","$L6",null,{"className":"btn","href":"/watch","children":"Watch something instead"}]]}]]}]}],[]]}]}],["$","$L7",null,{}]]}]}]]}],"p":"$@8","v":null,"s":"$9"},"c":"$Qa"},"h":{"r":["$","$1","h",{"children":[["$","meta",null,{"name":"robots","content":"noindex"}],["$","$L13",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#ffd23f"}]]}],["$","$L15",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$f",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"ChaosFactory by Krisvik"}],["$","meta","1",{"name":"description","content":"Short 3D animated comedies. Normal situations. Ridiculously unexpected endings."}],["$","meta","2",{"property":"og:title","content":"ChaosFactory by Krisvik"}],["$","meta","3",{"property":"og:description","content":"Short 3D animated comedies. Normal situations. Ridiculously unexpected endings."}],["$","meta","4",{"property":"og:site_name","content":"ChaosFactory"}],["$","meta","5",{"property":"og:image","content":"https://jigar48.github.io/chaosfactory/brand/og.jpg"}],["$","meta","6",{"property":"og:type","content":"website"}],["$","meta","7",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","8",{"name":"twitter:title","content":"ChaosFactory by Krisvik"}],["$","meta","9",{"name":"twitter:description","content":"Short 3D animated comedies. Normal situations. Ridiculously unexpected endings."}],["$","meta","10",{"name":"twitter:image","content":"https://jigar48.github.io/chaosfactory/brand/og.jpg"}],["$","link","11",{"rel":"icon","href":"/chaosfactory/brand/favicon.svg"}],["$","$L16","12",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@17","v":null,"s":"$9"}},"u":"$@18","b":"k8se_7Ckxnf7Zp9xuE0Mf"}
+10:null
+9:300
+18:true
+9:C
+b:"$undefined"
+8:"$undefined"
+17:"$undefined"
+11:"$undefined"

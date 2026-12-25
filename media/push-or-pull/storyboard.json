@@ -1,0 +1,395 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "push-or-pull",
+ "title": "Push",
+ "premise": "Captain Crumb takes on a door with heroic force. Boo tries the handle.",
+ "category": "Relatable everyday comedy",
+ "structure": "overconfidence",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13
+ },
+ "seed": 114,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "haunted_house",
+   "palette": 1,
+   "variant": 3
+  }
+ ],
+ "cast": [
+  {
+   "id": "captain_crumb",
+   "character": "captain_crumb",
+   "at": [
+    -0.75,
+    0
+   ],
+   "facing": 38,
+   "expression": "determined"
+  },
+  {
+   "id": "boo",
+   "character": "boo",
+   "at": "off_left",
+   "facing": 38,
+   "expression": "neutral"
+  }
+ ],
+ "props": [
+  {
+   "id": "d",
+   "asset": "door",
+   "at": [
+    0.35,
+    0.8
+   ],
+   "scale": 0.92
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 3.1,
+   "camera": "static",
+   "focus": [
+    "captain_crumb",
+    "d"
+   ],
+   "zoom": 1.12
+  },
+  {
+   "start": 3.1,
+   "dur": 1.1,
+   "camera": "close_up",
+   "focus": [
+    "captain_crumb"
+   ]
+  },
+  {
+   "start": 4.2,
+   "dur": 3.2,
+   "camera": "static",
+   "focus": [
+    "captain_crumb",
+    "d"
+   ],
+   "zoom": 1.02
+  },
+  {
+   "start": 7.4,
+   "dur": 3.65,
+   "camera": "static",
+   "focus": [
+    "captain_crumb",
+    "boo",
+    "d"
+   ],
+   "zoom": 1.02
+  },
+  {
+   "start": 11.05,
+   "dur": 1.95,
+   "camera": "static",
+   "focus": [
+    "captain_crumb",
+    "boo"
+   ],
+   "zoom": 1.08
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "fist_pump"
+  },
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "d"
+  },
+  {
+   "t": 1.1,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "push",
+   "prop": "d",
+   "dur": 1.9
+  },
+  {
+   "t": 1.2,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "determined"
+  },
+  {
+   "t": 1.6,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "shake",
+   "dur": 1.2
+  },
+  {
+   "t": 1.7,
+   "kind": "sfx",
+   "sound": "rattle",
+   "gain": 0.5
+  },
+  {
+   "t": 1.9,
+   "kind": "fx",
+   "fx": "sweat",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 3.1,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "frustrated"
+  },
+  {
+   "t": 3.1,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "wind_up",
+   "dur": 1
+  },
+  {
+   "t": 4.2,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -1.25,
+    -0.3
+   ],
+   "facing": 40
+  },
+  {
+   "t": 4.4,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "sprint",
+   "to": [
+    0.05,
+    0.25
+   ],
+   "dur": 0.6
+  },
+  {
+   "t": 4.4,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    -1.25,
+    -0.3,
+    0
+   ]
+  },
+  {
+   "t": 5,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "collision"
+  },
+  {
+   "t": 5,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "shake",
+   "dur": 0.7,
+   "amount": 2
+  },
+  {
+   "t": 5,
+   "kind": "fx",
+   "fx": "impact",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 5,
+   "kind": "sfx",
+   "sound": "soft_impact",
+   "gain": 1
+  },
+  {
+   "t": 5,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "shocked"
+  },
+  {
+   "t": 5.9,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "slip",
+   "dur": 1
+  },
+  {
+   "t": 6.4,
+   "kind": "fx",
+   "fx": "dust",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 7.1,
+   "kind": "act",
+   "who": "boo",
+   "action": "walk",
+   "to": [
+    0.02,
+    0.15
+   ],
+   "dur": 1.6
+  },
+  {
+   "t": 7.2,
+   "kind": "look",
+   "who": "boo",
+   "at": "d"
+  },
+  {
+   "t": 7.2,
+   "kind": "express",
+   "who": "boo",
+   "expression": "happy"
+  },
+  {
+   "t": 9,
+   "kind": "act",
+   "who": "boo",
+   "action": "open_door",
+   "prop": "d",
+   "dur": 1.1
+  },
+  {
+   "t": 9.4,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "open"
+  },
+  {
+   "t": 9.6,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "d"
+  },
+  {
+   "t": 9.8,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "shocked"
+  },
+  {
+   "t": 9.9,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "comedic_recovery",
+   "dur": 1.1
+  },
+  {
+   "t": 10,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "d"
+  },
+  {
+   "t": 11.05,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -0.62,
+    0
+   ],
+   "facing": 18
+  },
+  {
+   "t": 11.05,
+   "kind": "place",
+   "id": "boo",
+   "at": [
+    0.42,
+    0
+   ],
+   "facing": -18
+  },
+  {
+   "t": 11.1,
+   "kind": "act",
+   "who": "boo",
+   "action": "shrug",
+   "face": -18
+  },
+  {
+   "t": 11.2,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "camera"
+  },
+  {
+   "t": 11.2,
+   "kind": "look",
+   "who": "boo",
+   "at": "camera"
+  },
+  {
+   "t": 11.2,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "smug"
+  },
+  {
+   "t": 11.3,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "victory_pose"
+  },
+  {
+   "t": 11.6,
+   "kind": "express",
+   "who": "boo",
+   "expression": "unimpressed"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 3,
+   "name": "setup"
+  },
+  {
+   "t": 4.2,
+   "name": "escalation"
+  },
+  {
+   "t": 7.2,
+   "name": "silence"
+  },
+  {
+   "t": 9.4,
+   "name": "punchline"
+  },
+  {
+   "t": 11,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "grand"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "push_or_pull"
+ }
+}

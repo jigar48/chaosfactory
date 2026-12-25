@@ -1,0 +1,345 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "seesaw-politics",
+ "title": "Balance",
+ "premise": "On this seesaw only one of them can be happy at a time. Madam Tick and Noodle have made their peace with it. Every two seconds.",
+ "category": "Loop-based comedy",
+ "structure": "seamless_loop",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 8
+ },
+ "seed": 128,
+ "loop": true,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "amusement_park",
+   "palette": 2,
+   "variant": 3
+  }
+ ],
+ "cast": [
+  {
+   "id": "madam_tick",
+   "character": "madam_tick",
+   "at": [
+    -0.86,
+    0,
+    0.55
+   ],
+   "facing": 14,
+   "expression": "excited"
+  },
+  {
+   "id": "noodle",
+   "character": "noodle",
+   "at": [
+    0.86,
+    0,
+    0.23
+   ],
+   "facing": -14,
+   "expression": "disappointed"
+  }
+ ],
+ "props": [
+  {
+   "id": "s",
+   "asset": "seesaw",
+   "at": [
+    0,
+    0.05,
+    0
+   ],
+   "scale": 0.95
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 8,
+   "camera": "static",
+   "focus": [
+    "madam_tick",
+    "noodle"
+   ],
+   "zoom": 1.02
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "sit"
+  },
+  {
+   "t": 0,
+   "kind": "act",
+   "who": "noodle",
+   "action": "sit"
+  },
+  {
+   "t": 0,
+   "kind": "prop",
+   "prop": "s",
+   "motion": "open",
+   "dur": 0.05,
+   "amount": 0.9
+  },
+  {
+   "t": 0.5,
+   "kind": "place",
+   "id": "madam_tick",
+   "at": [
+    -0.86,
+    0,
+    0.23
+   ],
+   "facing": 14,
+   "dur": 0.95
+  },
+  {
+   "t": 0.5,
+   "kind": "place",
+   "id": "noodle",
+   "at": [
+    0.86,
+    0,
+    0.55
+   ],
+   "facing": -14,
+   "dur": 0.95
+  },
+  {
+   "t": 0.5,
+   "kind": "prop",
+   "prop": "s",
+   "motion": "open",
+   "dur": 0.95,
+   "amount": -0.9
+  },
+  {
+   "t": 0.9,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "disappointed"
+  },
+  {
+   "t": 0.9,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "excited"
+  },
+  {
+   "t": 1,
+   "kind": "sfx",
+   "sound": "squeak",
+   "gain": 0.5
+  },
+  {
+   "t": 1.25,
+   "kind": "sfx",
+   "sound": "spring",
+   "gain": 0.3
+  },
+  {
+   "t": 2.5,
+   "kind": "place",
+   "id": "madam_tick",
+   "at": [
+    -0.86,
+    0,
+    0.55
+   ],
+   "facing": 14,
+   "dur": 0.95
+  },
+  {
+   "t": 2.5,
+   "kind": "place",
+   "id": "noodle",
+   "at": [
+    0.86,
+    0,
+    0.23
+   ],
+   "facing": -14,
+   "dur": 0.95
+  },
+  {
+   "t": 2.5,
+   "kind": "prop",
+   "prop": "s",
+   "motion": "open",
+   "dur": 0.95,
+   "amount": 0.9
+  },
+  {
+   "t": 2.9,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "excited"
+  },
+  {
+   "t": 2.9,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "disappointed"
+  },
+  {
+   "t": 3,
+   "kind": "sfx",
+   "sound": "squeak",
+   "gain": 0.5
+  },
+  {
+   "t": 3.25,
+   "kind": "sfx",
+   "sound": "slip",
+   "gain": 0.3
+  },
+  {
+   "t": 4.5,
+   "kind": "place",
+   "id": "madam_tick",
+   "at": [
+    -0.86,
+    0,
+    0.23
+   ],
+   "facing": 14,
+   "dur": 0.95
+  },
+  {
+   "t": 4.5,
+   "kind": "place",
+   "id": "noodle",
+   "at": [
+    0.86,
+    0,
+    0.55
+   ],
+   "facing": -14,
+   "dur": 0.95
+  },
+  {
+   "t": 4.5,
+   "kind": "prop",
+   "prop": "s",
+   "motion": "open",
+   "dur": 0.95,
+   "amount": -0.9
+  },
+  {
+   "t": 4.9,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "disappointed"
+  },
+  {
+   "t": 4.9,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "excited"
+  },
+  {
+   "t": 5,
+   "kind": "sfx",
+   "sound": "squeak",
+   "gain": 0.5
+  },
+  {
+   "t": 5.25,
+   "kind": "sfx",
+   "sound": "spring",
+   "gain": 0.3
+  },
+  {
+   "t": 6.5,
+   "kind": "place",
+   "id": "madam_tick",
+   "at": [
+    -0.86,
+    0,
+    0.55
+   ],
+   "facing": 14,
+   "dur": 0.95
+  },
+  {
+   "t": 6.5,
+   "kind": "place",
+   "id": "noodle",
+   "at": [
+    0.86,
+    0,
+    0.23
+   ],
+   "facing": -14,
+   "dur": 0.95
+  },
+  {
+   "t": 6.5,
+   "kind": "prop",
+   "prop": "s",
+   "motion": "open",
+   "dur": 0.95,
+   "amount": 0.9
+  },
+  {
+   "t": 6.9,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "excited"
+  },
+  {
+   "t": 6.9,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "disappointed"
+  },
+  {
+   "t": 7,
+   "kind": "sfx",
+   "sound": "squeak",
+   "gain": 0.5
+  },
+  {
+   "t": 7.25,
+   "kind": "sfx",
+   "sound": "slip",
+   "gain": 0.3
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 3,
+   "name": "escalation"
+  },
+  {
+   "t": 5,
+   "name": "punchline"
+  },
+  {
+   "t": 7.5,
+   "name": "loop"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "seesaw_politics"
+ }
+}

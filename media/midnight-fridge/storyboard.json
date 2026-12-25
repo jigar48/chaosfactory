@@ -1,0 +1,375 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "midnight-fridge",
+ "title": "Midnight Snack",
+ "premise": "Mr. Waddle creeps to the fridge at midnight. Sir Meow has had the same idea, for considerably longer.",
+ "category": "Food comedy",
+ "structure": "expectation_reversal",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 12.5
+ },
+ "seed": 123,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "kitchen",
+   "palette": 2,
+   "variant": 1,
+   "lighting": "night"
+  }
+ ],
+ "cast": [
+  {
+   "id": "mr_waddle",
+   "character": "mr_waddle",
+   "at": [
+    2.05,
+    -0.3
+   ],
+   "facing": -38,
+   "expression": "suspicious"
+  },
+  {
+   "id": "sir_meow",
+   "character": "sir_meow",
+   "at": [
+    0.55,
+    0.52,
+    0.06
+   ],
+   "facing": 0,
+   "expression": "neutral",
+   "hidden": true,
+   "scale": 0.8
+  }
+ ],
+ "props": [
+  {
+   "id": "fr",
+   "asset": "fridge",
+   "at": [
+    0.55,
+    0.82
+   ],
+   "scale": 0.95
+  },
+  {
+   "id": "sn",
+   "asset": "sandwich_tower",
+   "at": [
+    0.95,
+    -0.05,
+    0
+   ],
+   "hidden": true
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 2.9,
+   "camera": "static",
+   "focus": [
+    "mr_waddle",
+    "fr"
+   ]
+  },
+  {
+   "start": 2.9,
+   "dur": 1.4,
+   "camera": "close_up",
+   "focus": [
+    "mr_waddle"
+   ]
+  },
+  {
+   "start": 4.3,
+   "dur": 2.3,
+   "camera": "static",
+   "focus": [
+    "mr_waddle",
+    "fr"
+   ]
+  },
+  {
+   "start": 6.6,
+   "dur": 1.4,
+   "camera": "medium",
+   "focus": [
+    "mr_waddle",
+    "sir_meow"
+   ]
+  },
+  {
+   "start": 8,
+   "dur": 1.2,
+   "camera": "close_up",
+   "focus": [
+    "sir_meow"
+   ]
+  },
+  {
+   "start": 9.2,
+   "dur": 1.7,
+   "camera": "static",
+   "focus": [
+    "mr_waddle",
+    "fr"
+   ]
+  },
+  {
+   "start": 10.9,
+   "dur": 1.6,
+   "camera": "close_up",
+   "focus": [
+    "mr_waddle"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "fr"
+  },
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "tiptoe",
+   "to": [
+    1.65,
+    -0.2
+   ],
+   "dur": 1.8
+  },
+  {
+   "t": 1.9,
+   "kind": "sfx",
+   "sound": "squeak",
+   "gain": 0.5
+  },
+  {
+   "t": 1.95,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "freeze",
+   "dur": 0.9
+  },
+  {
+   "t": 1.95,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "nervous"
+  },
+  {
+   "t": 2.9,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "look_around",
+   "dur": 1.4
+  },
+  {
+   "t": 4.3,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "excited"
+  },
+  {
+   "t": 4.3,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "tiptoe",
+   "to": [
+    1.46,
+    -0.12
+   ],
+   "dur": 0.8
+  },
+  {
+   "t": 4.3,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "fr"
+  },
+  {
+   "t": 5.2,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "open_door",
+   "prop": "fr",
+   "dur": 1
+  },
+  {
+   "t": 5.3,
+   "kind": "show",
+   "id": "sir_meow"
+  },
+  {
+   "t": 5.4,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "sit"
+  },
+  {
+   "t": 5.4,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 5.4,
+   "kind": "attach",
+   "prop": "sn",
+   "who": "sir_meow",
+   "hand": "R"
+  },
+  {
+   "t": 5.6,
+   "kind": "prop",
+   "prop": "fr",
+   "motion": "open",
+   "dur": 0.6
+  },
+  {
+   "t": 5.8,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "eat",
+   "prop": "sn",
+   "dur": 1.1
+  },
+  {
+   "t": 6.4,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "sir_meow"
+  },
+  {
+   "t": 6.4,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "shocked"
+  },
+  {
+   "t": 6.4,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "freeze",
+   "dur": 1.6
+  },
+  {
+   "t": 7,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "mr_waddle"
+  },
+  {
+   "t": 7,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 8,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "camera"
+  },
+  {
+   "t": 8,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 9.4,
+   "kind": "prop",
+   "prop": "fr",
+   "motion": "close",
+   "dur": 0.7
+  },
+  {
+   "t": 9.9,
+   "kind": "sfx",
+   "sound": "door",
+   "gain": 0.7
+  },
+  {
+   "t": 10,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "confused"
+  },
+  {
+   "t": 10,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "slow_turn_camera",
+   "dur": 1
+  },
+  {
+   "t": 10.1,
+   "kind": "hide",
+   "id": "sn"
+  },
+  {
+   "t": 10.1,
+   "kind": "hide",
+   "id": "sir_meow"
+  },
+  {
+   "t": 11,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 11.4,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "sigh",
+   "dur": 1
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 2.9,
+   "name": "setup"
+  },
+  {
+   "t": 5.5,
+   "name": "reveal"
+  },
+  {
+   "t": 6.2,
+   "name": "silence"
+  },
+  {
+   "t": 9.1,
+   "name": "punchline"
+  },
+  {
+   "t": 10.6,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "sneaky"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "midnight_fridge"
+ }
+}

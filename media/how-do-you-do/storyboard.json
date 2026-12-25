@@ -1,0 +1,359 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "how-do-you-do",
+ "title": "How Do You Do",
+ "premise": "Zuzu sees two people shake hands and concludes that everything on Earth expects one. The cactus turns out to have better manners than anyone.",
+ "category": "Social misunderstandings",
+ "structure": "absurd_logic",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13
+ },
+ "seed": 104,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "alien_planet",
+   "palette": 2,
+   "variant": 3
+  }
+ ],
+ "cast": [
+  {
+   "id": "mr_waddle",
+   "character": "mr_waddle",
+   "at": [
+    -0.1,
+    0.1
+   ],
+   "facing": 38,
+   "expression": "happy"
+  },
+  {
+   "id": "potato_pete",
+   "character": "potato_pete",
+   "at": [
+    0.95,
+    0.1
+   ],
+   "facing": -38,
+   "expression": "happy"
+  },
+  {
+   "id": "zuzu",
+   "character": "zuzu",
+   "at": [
+    -1.15,
+    -0.1
+   ],
+   "facing": 38,
+   "expression": "curious"
+  }
+ ],
+ "props": [
+  {
+   "id": "tb",
+   "asset": "small_table",
+   "at": [
+    0.62,
+    0
+   ],
+   "hidden": true,
+   "scale": 0.8
+  },
+  {
+   "id": "obj",
+   "asset": "cactus",
+   "at": [
+    0.62,
+    0,
+    0.4
+   ],
+   "hidden": true,
+   "scale": 1.25
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 2,
+   "camera": "static",
+   "focus": [
+    "zuzu",
+    "mr_waddle",
+    "potato_pete"
+   ]
+  },
+  {
+   "start": 2,
+   "dur": 1.1,
+   "camera": "close_up",
+   "focus": [
+    "zuzu"
+   ]
+  },
+  {
+   "start": 3.1,
+   "dur": 4.8,
+   "camera": "medium",
+   "focus": [
+    "zuzu",
+    "obj"
+   ]
+  },
+  {
+   "start": 7.9,
+   "dur": 1.1,
+   "camera": "extreme_close_up",
+   "focus": [
+    "zuzu"
+   ]
+  },
+  {
+   "start": 9,
+   "dur": 4,
+   "camera": "medium",
+   "focus": [
+    "zuzu",
+    "obj"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "mr_waddle"
+  },
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "handshake",
+   "target": "potato_pete",
+   "dur": 1.7
+  },
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "handshake",
+   "target": "mr_waddle",
+   "dur": 1.7
+  },
+  {
+   "t": 1,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "excited"
+  },
+  {
+   "t": 1.1,
+   "kind": "fx",
+   "fx": "idea",
+   "at": "zuzu"
+  },
+  {
+   "t": 2,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "clap",
+   "dur": 1
+  },
+  {
+   "t": 2,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "excited"
+  },
+  {
+   "t": 2,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "camera"
+  },
+  {
+   "t": 3.1,
+   "kind": "place",
+   "id": "mr_waddle",
+   "at": "off_left"
+  },
+  {
+   "t": 3.1,
+   "kind": "place",
+   "id": "potato_pete",
+   "at": "off_right"
+  },
+  {
+   "t": 3.1,
+   "kind": "place",
+   "id": "zuzu",
+   "at": [
+    -0.5,
+    -0.05
+   ],
+   "facing": 38
+  },
+  {
+   "t": 3.1,
+   "kind": "show",
+   "id": "tb"
+  },
+  {
+   "t": 3.1,
+   "kind": "show",
+   "id": "obj"
+  },
+  {
+   "t": 3.1,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "obj"
+  },
+  {
+   "t": 3.4,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "bow"
+  },
+  {
+   "t": 3.4,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "happy"
+  },
+  {
+   "t": 5,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "wave"
+  },
+  {
+   "t": 6.4,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "offer_object",
+   "target": "obj",
+   "dur": 1.6
+  },
+  {
+   "t": 6.4,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "happy"
+  },
+  {
+   "t": 7.4,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "confused"
+  },
+  {
+   "t": 7.9,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "disappointed"
+  },
+  {
+   "t": 7.9,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "down"
+  },
+  {
+   "t": 9.4,
+   "kind": "prop",
+   "prop": "obj",
+   "motion": "topple",
+   "amount": -0.32,
+   "dur": 0.7
+  },
+  {
+   "t": 9.5,
+   "kind": "sfx",
+   "sound": "squeak",
+   "gain": 0.6
+  },
+  {
+   "t": 9.8,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "obj"
+  },
+  {
+   "t": 10.1,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "shocked"
+  },
+  {
+   "t": 10.1,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "double_take"
+  },
+  {
+   "t": 11,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "adoring"
+  },
+  {
+   "t": 11,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "cheer"
+  },
+  {
+   "t": 11,
+   "kind": "fx",
+   "fx": "hearts",
+   "at": "zuzu"
+  },
+  {
+   "t": 11.4,
+   "kind": "prop",
+   "prop": "obj",
+   "motion": "wobble"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 3.1,
+   "name": "setup"
+  },
+  {
+   "t": 5,
+   "name": "escalation"
+  },
+  {
+   "t": 6.3,
+   "name": "silence"
+  },
+  {
+   "t": 9,
+   "name": "punchline"
+  },
+  {
+   "t": 11,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "how_do_you_do"
+ }
+}

@@ -1,0 +1,416 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "overengineered",
+ "title": "The Optimal Breakfast",
+ "premise": "Professor Puddle builds a machine to calculate the perfect moment to eat a toast. Captain Crumb has an alternative method.",
+ "category": "Science comedy",
+ "structure": "unnecessary_complexity",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13.5
+ },
+ "seed": 108,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "laboratory",
+   "palette": 1,
+   "variant": 3
+  }
+ ],
+ "cast": [
+  {
+   "id": "professor_puddle",
+   "character": "professor_puddle",
+   "at": [
+    -1,
+    -0.1
+   ],
+   "facing": 25,
+   "expression": "curious"
+  },
+  {
+   "id": "captain_crumb",
+   "character": "captain_crumb",
+   "at": "off_right",
+   "facing": -38,
+   "expression": "neutral"
+  }
+ ],
+ "props": [
+  {
+   "id": "m",
+   "asset": "contraption",
+   "at": [
+    -0.12,
+    0.45
+   ],
+   "scale": 0.95
+  },
+  {
+   "id": "tb",
+   "asset": "small_table",
+   "at": [
+    0.72,
+    0.1
+   ]
+  },
+  {
+   "id": "o",
+   "asset": "toast",
+   "on": "tb",
+   "scale": 1.7
+  },
+  {
+   "id": "cb",
+   "asset": "clipboard",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "heldBy": "professor_puddle",
+   "hand": "R",
+   "scale": 0.9
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 2,
+   "camera": "static",
+   "focus": [
+    "professor_puddle",
+    "m",
+    "o"
+   ]
+  },
+  {
+   "start": 2,
+   "dur": 1.3,
+   "camera": "close_up",
+   "focus": [
+    "professor_puddle"
+   ]
+  },
+  {
+   "start": 3.3,
+   "dur": 2.9,
+   "camera": "low_angle",
+   "focus": [
+    "m",
+    "professor_puddle"
+   ]
+  },
+  {
+   "start": 6.2,
+   "dur": 2.2,
+   "camera": "static",
+   "focus": [
+    "professor_puddle",
+    "captain_crumb",
+    "o"
+   ]
+  },
+  {
+   "start": 8.4,
+   "dur": 2.2,
+   "camera": "medium",
+   "focus": [
+    "captain_crumb"
+   ]
+  },
+  {
+   "start": 10.6,
+   "dur": 2.9,
+   "camera": "medium",
+   "focus": [
+    "professor_puddle"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "prop",
+   "prop": "m",
+   "motion": "run",
+   "part": "gear",
+   "amount": 1.1
+  },
+  {
+   "t": 0.1,
+   "kind": "prop",
+   "prop": "m",
+   "motion": "shake",
+   "dur": 2
+  },
+  {
+   "t": 0.1,
+   "kind": "sfx",
+   "sound": "mechanical",
+   "gain": 0.7
+  },
+  {
+   "t": 0.3,
+   "kind": "act",
+   "who": "professor_puddle",
+   "action": "point",
+   "target": "o",
+   "dur": 1.5
+  },
+  {
+   "t": 0.8,
+   "kind": "sfx",
+   "sound": "mechanical",
+   "gain": 0.5
+  },
+  {
+   "t": 2,
+   "kind": "act",
+   "who": "professor_puddle",
+   "action": "nod"
+  },
+  {
+   "t": 2,
+   "kind": "express",
+   "who": "professor_puddle",
+   "expression": "determined"
+  },
+  {
+   "t": 2,
+   "kind": "look",
+   "who": "professor_puddle",
+   "at": "m"
+  },
+  {
+   "t": 2.4,
+   "kind": "fx",
+   "fx": "idea",
+   "at": "professor_puddle"
+  },
+  {
+   "t": 3.3,
+   "kind": "prop",
+   "prop": "m",
+   "motion": "run",
+   "part": "gear",
+   "amount": 3
+  },
+  {
+   "t": 3.3,
+   "kind": "prop",
+   "prop": "m",
+   "motion": "shake",
+   "dur": 3.2,
+   "amount": 1.8
+  },
+  {
+   "t": 3.4,
+   "kind": "sfx",
+   "sound": "rattle",
+   "gain": 0.6
+  },
+  {
+   "t": 4,
+   "kind": "fx",
+   "fx": "smoke",
+   "at": "m"
+  },
+  {
+   "t": 4,
+   "kind": "express",
+   "who": "professor_puddle",
+   "expression": "excited"
+  },
+  {
+   "t": 4.2,
+   "kind": "sfx",
+   "sound": "mechanical",
+   "gain": 0.8
+  },
+  {
+   "t": 4.6,
+   "kind": "act",
+   "who": "professor_puddle",
+   "action": "cheer",
+   "dur": 1.5
+  },
+  {
+   "t": 5,
+   "kind": "fx",
+   "fx": "smoke",
+   "at": "m"
+  },
+  {
+   "t": 5.7,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "walk",
+   "to": [
+    1.28,
+    0
+   ],
+   "dur": 1.2
+  },
+  {
+   "t": 6,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "o"
+  },
+  {
+   "t": 7,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "pick_up",
+   "prop": "o",
+   "hand": "R",
+   "dur": 0.9
+  },
+  {
+   "t": 7.6,
+   "kind": "look",
+   "who": "professor_puddle",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 7.8,
+   "kind": "express",
+   "who": "professor_puddle",
+   "expression": "shocked"
+  },
+  {
+   "t": 7.8,
+   "kind": "prop",
+   "prop": "m",
+   "motion": "stop"
+  },
+  {
+   "t": 7.8,
+   "kind": "sfx",
+   "sound": "power_down",
+   "gain": 0.6
+  },
+  {
+   "t": 8.3,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "eat",
+   "prop": "o",
+   "dur": 1.7
+  },
+  {
+   "t": 8.3,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "happy"
+  },
+  {
+   "t": 9.9,
+   "kind": "hide",
+   "id": "o"
+  },
+  {
+   "t": 9.9,
+   "kind": "sfx",
+   "sound": "gulp",
+   "gain": 0.7
+  },
+  {
+   "t": 10,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "proud"
+  },
+  {
+   "t": 10,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "nod"
+  },
+  {
+   "t": 10.6,
+   "kind": "act",
+   "who": "professor_puddle",
+   "action": "freeze",
+   "dur": 0.9
+  },
+  {
+   "t": 10.6,
+   "kind": "express",
+   "who": "professor_puddle",
+   "expression": "shocked"
+  },
+  {
+   "t": 11.5,
+   "kind": "express",
+   "who": "professor_puddle",
+   "expression": "determined"
+  },
+  {
+   "t": 11.6,
+   "kind": "act",
+   "who": "professor_puddle",
+   "action": "read",
+   "prop": "cb",
+   "dur": 1.9
+  },
+  {
+   "t": 11.9,
+   "kind": "sfx",
+   "sound": "stamp",
+   "gain": 0.7
+  },
+  {
+   "t": 12,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "professor_puddle"
+  },
+  {
+   "t": 12.5,
+   "kind": "act",
+   "who": "professor_puddle",
+   "action": "nod"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 2,
+   "name": "setup"
+  },
+  {
+   "t": 3.2,
+   "name": "escalation"
+  },
+  {
+   "t": 7.6,
+   "name": "silence"
+  },
+  {
+   "t": 8.2,
+   "name": "punchline"
+  },
+  {
+   "t": 11.5,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "overengineered"
+ }
+}

@@ -1,0 +1,6 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /account
+
+Sitemap: https://jigar48.github.io/chaosfactory/sitemap.xml

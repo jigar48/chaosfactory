@@ -1,0 +1,415 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "scheduled-surprise",
+ "title": "Surprise, 3:00 Sharp",
+ "premise": "Madam Tick has scheduled her own surprise party for three o'clock sharp. It is 3:01.",
+ "category": "Relatable everyday comedy",
+ "structure": "delayed_reaction",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 14
+ },
+ "seed": 110,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "classroom",
+   "palette": 1,
+   "variant": 1
+  }
+ ],
+ "cast": [
+  {
+   "id": "madam_tick",
+   "character": "madam_tick",
+   "at": [
+    -0.5,
+    -0.1
+   ],
+   "facing": 20,
+   "expression": "determined"
+  },
+  {
+   "id": "noodle",
+   "character": "noodle",
+   "at": [
+    0.75,
+    0.55
+   ],
+   "facing": -10,
+   "expression": "excited",
+   "hidden": true
+  },
+  {
+   "id": "boo",
+   "character": "boo",
+   "at": [
+    1.25,
+    0.1
+   ],
+   "facing": -20,
+   "expression": "excited",
+   "hidden": true
+  }
+ ],
+ "props": [
+  {
+   "id": "bx",
+   "asset": "box_big",
+   "at": [
+    0.72,
+    0.3
+   ],
+   "scale": 1.1
+  },
+  {
+   "id": "cb",
+   "asset": "clipboard",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "heldBy": "madam_tick",
+   "hand": "R"
+  },
+  {
+   "id": "ck",
+   "asset": "wall_clock",
+   "at": [
+    -0.45,
+    2.35,
+    1.75
+   ],
+   "scale": 1.7
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 2.8,
+   "camera": "medium",
+   "focus": [
+    "madam_tick",
+    "bx"
+   ]
+  },
+  {
+   "start": 2.8,
+   "dur": 1.7,
+   "camera": "close_up",
+   "focus": [
+    "madam_tick"
+   ]
+  },
+  {
+   "start": 4.5,
+   "dur": 2,
+   "camera": "static",
+   "focus": [
+    "madam_tick",
+    "bx"
+   ]
+  },
+  {
+   "start": 6.5,
+   "dur": 1.4,
+   "camera": "close_up",
+   "focus": [
+    "madam_tick"
+   ]
+  },
+  {
+   "start": 7.9,
+   "dur": 3.5,
+   "camera": "static",
+   "focus": [
+    "madam_tick",
+    "bx"
+   ]
+  },
+  {
+   "start": 11.4,
+   "dur": 2.6,
+   "camera": "close_up",
+   "focus": [
+    "madam_tick"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "prop",
+   "prop": "ck",
+   "motion": "run",
+   "part": "minute",
+   "amount": 0.12
+  },
+  {
+   "t": 0.2,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "read",
+   "prop": "cb",
+   "dur": 1.5
+  },
+  {
+   "t": 1.8,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "camera"
+  },
+  {
+   "t": 1.8,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "nod"
+  },
+  {
+   "t": 1.8,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "proud"
+  },
+  {
+   "t": 2.8,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "surprised"
+  },
+  {
+   "t": 2.9,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "suspense_hold",
+   "dur": 1.5
+  },
+  {
+   "t": 2.9,
+   "kind": "sfx",
+   "sound": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 3.4,
+   "kind": "sfx",
+   "sound": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 3.9,
+   "kind": "sfx",
+   "sound": "tick",
+   "gain": 0.7
+  },
+  {
+   "t": 4.5,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 4.5,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "foot_tap",
+   "dur": 2
+  },
+  {
+   "t": 5,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "bx"
+  },
+  {
+   "t": 6.5,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "frustrated"
+  },
+  {
+   "t": 6.6,
+   "kind": "fx",
+   "fx": "anger",
+   "at": "madam_tick"
+  },
+  {
+   "t": 6.6,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "tremble",
+   "dur": 1.2
+  },
+  {
+   "t": 6.7,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "angry"
+  },
+  {
+   "t": 7.9,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "sigh",
+   "face": -38
+  },
+  {
+   "t": 8,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "disappointed"
+  },
+  {
+   "t": 8.9,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "walk",
+   "to": [
+    -0.75,
+    -0.1
+   ],
+   "dur": 0.5
+  },
+  {
+   "t": 9.6,
+   "kind": "show",
+   "id": "noodle"
+  },
+  {
+   "t": 9.6,
+   "kind": "show",
+   "id": "boo"
+  },
+  {
+   "t": 9.6,
+   "kind": "act",
+   "who": "noodle",
+   "action": "happy_jump"
+  },
+  {
+   "t": 9.6,
+   "kind": "act",
+   "who": "boo",
+   "action": "cheer",
+   "dur": 1.6
+  },
+  {
+   "t": 9.6,
+   "kind": "sfx",
+   "sound": "celebrate",
+   "gain": 0.7
+  },
+  {
+   "t": 9.6,
+   "kind": "fx",
+   "fx": "confetti",
+   "at": [
+    0.6,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 9.7,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 9.7,
+   "kind": "fx",
+   "fx": "surprise_lines",
+   "at": "madam_tick"
+  },
+  {
+   "t": 9.7,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "shocked"
+  },
+  {
+   "t": 9.8,
+   "kind": "sfx",
+   "sound": "alarm",
+   "gain": 0.5
+  },
+  {
+   "t": 11.3,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "camera"
+  },
+  {
+   "t": 11.4,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 11.6,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "read",
+   "prop": "cb",
+   "dur": 1.6
+  },
+  {
+   "t": 12.1,
+   "kind": "sfx",
+   "sound": "stamp",
+   "gain": 0.9
+  },
+  {
+   "t": 12.6,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "smug"
+  },
+  {
+   "t": 13.2,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "nod",
+   "dur": 0.7
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 2.8,
+   "name": "setup"
+  },
+  {
+   "t": 4.4,
+   "name": "escalation"
+  },
+  {
+   "t": 7.8,
+   "name": "silence"
+  },
+  {
+   "t": 9.6,
+   "name": "punchline"
+  },
+  {
+   "t": 11,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "sneaky"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "scheduled_surprise"
+ }
+}

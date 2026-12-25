@@ -1,0 +1,313 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "epic-reveal",
+ "title": "The Summit",
+ "premise": "Captain Crumb conquers a deadly peak. The camera pulls back. It is a stool. Getting down is the hard part.",
+ "category": "Absurd comedy",
+ "structure": "visual_contradiction",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13
+ },
+ "seed": 107,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "living_room",
+   "palette": 1,
+   "variant": 1,
+   "lighting": "dramatic_spotlight"
+  }
+ ],
+ "cast": [
+  {
+   "id": "captain_crumb",
+   "character": "captain_crumb",
+   "at": [
+    0,
+    0,
+    0.34
+   ],
+   "facing": 20,
+   "expression": "determined"
+  },
+  {
+   "id": "boo",
+   "character": "boo",
+   "at": "off_right",
+   "facing": -38,
+   "expression": "neutral"
+  }
+ ],
+ "props": [
+  {
+   "id": "st",
+   "asset": "stool",
+   "at": [
+    0,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 2,
+   "camera": "low_angle",
+   "focus": [
+    "captain_crumb"
+   ],
+   "zoom": 1.35
+  },
+  {
+   "start": 2,
+   "dur": 1.5,
+   "camera": "close_up",
+   "focus": [
+    "captain_crumb"
+   ]
+  },
+  {
+   "start": 3.5,
+   "dur": 1.6,
+   "camera": "low_angle",
+   "focus": [
+    "captain_crumb"
+   ],
+   "zoom": 1.2,
+   "azimuth": 28
+  },
+  {
+   "start": 5.1,
+   "dur": 1.9,
+   "camera": "dolly_out",
+   "focus": [
+    "captain_crumb",
+    "st"
+   ],
+   "zoom": 1.15
+  },
+  {
+   "start": 7,
+   "dur": 1.8,
+   "camera": "medium",
+   "focus": [
+    "captain_crumb",
+    "st"
+   ]
+  },
+  {
+   "start": 8.8,
+   "dur": 4.2,
+   "camera": "static",
+   "focus": [
+    "captain_crumb",
+    "boo",
+    "st"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "up"
+  },
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "punchline_pose"
+  },
+  {
+   "t": 0.1,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 2,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "determined"
+  },
+  {
+   "t": 2.1,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "look_around",
+   "dur": 1.4
+  },
+  {
+   "t": 3.5,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "victory_pose"
+  },
+  {
+   "t": 3.5,
+   "kind": "sfx",
+   "sound": "reveal",
+   "gain": 0.7
+  },
+  {
+   "t": 5.6,
+   "kind": "sfx",
+   "sound": "trombone",
+   "gain": 0.55
+  },
+  {
+   "t": 7,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "down"
+  },
+  {
+   "t": 7,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "nervous"
+  },
+  {
+   "t": 7.1,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "tremble",
+   "dur": 1.7
+  },
+  {
+   "t": 7.3,
+   "kind": "fx",
+   "fx": "sweat",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 8.6,
+   "kind": "act",
+   "who": "boo",
+   "action": "walk",
+   "to": [
+    0.82,
+    0
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 8.6,
+   "kind": "look",
+   "who": "boo",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 9.9,
+   "kind": "act",
+   "who": "boo",
+   "action": "help",
+   "target": "captain_crumb",
+   "dur": 1.2
+  },
+  {
+   "t": 10.2,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "hop",
+   "to": [
+    -0.72,
+    -0.05
+   ],
+   "dur": 0.8
+  },
+  {
+   "t": 11,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -0.72,
+    -0.05,
+    0
+   ],
+   "facing": 0
+  },
+  {
+   "t": 11,
+   "kind": "sfx",
+   "sound": "soft_impact",
+   "gain": 0.7
+  },
+  {
+   "t": 11,
+   "kind": "fx",
+   "fx": "dust",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 11.1,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "victory_pose"
+  },
+  {
+   "t": 11.1,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "proud"
+  },
+  {
+   "t": 11.3,
+   "kind": "express",
+   "who": "boo",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 11.4,
+   "kind": "look",
+   "who": "boo",
+   "at": "camera"
+  },
+  {
+   "t": 11.4,
+   "kind": "act",
+   "who": "boo",
+   "action": "fourth_wall_stare"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 3.4,
+   "name": "setup"
+  },
+  {
+   "t": 5.1,
+   "name": "reveal"
+  },
+  {
+   "t": 6.9,
+   "name": "escalation"
+  },
+  {
+   "t": 8.6,
+   "name": "punchline"
+  },
+  {
+   "t": 11.3,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "grand"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "epic_reveal"
+ }
+}

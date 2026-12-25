@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,4378,a=>{"use strict";var b=a.i(67312);let c=new Proxy({},{get(a,c){if("symbol"!=typeof c)throw new b.v(`\`path.${c}\` is not available in this environment; it needs a Node.js-compatible runtime`)}});a.s(["path",0,c])}]);

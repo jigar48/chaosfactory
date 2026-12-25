@@ -1,0 +1,433 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "natural-enemy",
+ "title": "Natural Enemy",
+ "premise": "Madam Tick buys a robot vacuum. Captain Crumb is made entirely of crumbs. The vacuum has fallen in love.",
+ "category": "Object comedy",
+ "structure": "object_rebellion",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 12.5
+ },
+ "seed": 117,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "indian_home",
+   "palette": 0,
+   "variant": 2
+  }
+ ],
+ "cast": [
+  {
+   "id": "captain_crumb",
+   "character": "captain_crumb",
+   "at": [
+    -0.6,
+    0
+   ],
+   "facing": 25,
+   "expression": "proud"
+  },
+  {
+   "id": "madam_tick",
+   "character": "madam_tick",
+   "at": [
+    1.12,
+    0.3
+   ],
+   "facing": -30,
+   "expression": "happy"
+  }
+ ],
+ "props": [
+  {
+   "id": "v",
+   "asset": "robot_vacuum",
+   "at": [
+    0.35,
+    -0.15,
+    0
+   ],
+   "scale": 1.35
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 1.7,
+   "camera": "static",
+   "focus": [
+    "captain_crumb",
+    "madam_tick",
+    "v"
+   ]
+  },
+  {
+   "start": 1.7,
+   "dur": 1.1,
+   "camera": "close_up",
+   "focus": [
+    "v"
+   ],
+   "zoom": 0.8
+  },
+  {
+   "start": 2.8,
+   "dur": 1.3,
+   "camera": "close_up",
+   "focus": [
+    "captain_crumb"
+   ]
+  },
+  {
+   "start": 4.1,
+   "dur": 3.9,
+   "camera": "static",
+   "focus": [
+    "madam_tick",
+    "captain_crumb",
+    "v"
+   ],
+   "zoom": 1
+  },
+  {
+   "start": 8,
+   "dur": 2.8,
+   "camera": "medium",
+   "focus": [
+    "captain_crumb",
+    "v"
+   ]
+  },
+  {
+   "start": 10.8,
+   "dur": 1.7,
+   "camera": "static",
+   "focus": [
+    "captain_crumb",
+    "v",
+    "madam_tick"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "point",
+   "target": "v",
+   "dur": 1.2
+  },
+  {
+   "t": 0.1,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "v"
+  },
+  {
+   "t": 0.5,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "bow",
+   "dur": 1.1
+  },
+  {
+   "t": 1.9,
+   "kind": "prop",
+   "prop": "v",
+   "motion": "wobble"
+  },
+  {
+   "t": 1.9,
+   "kind": "sfx",
+   "sound": "robot_beep",
+   "gain": 0.6
+  },
+  {
+   "t": 2,
+   "kind": "fx",
+   "fx": "exclaim",
+   "at": "v"
+  },
+  {
+   "t": 2.8,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "nervous"
+  },
+  {
+   "t": 2.8,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "v"
+  },
+  {
+   "t": 3,
+   "kind": "fx",
+   "fx": "sweat",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 3,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "avoid",
+   "target": "v"
+  },
+  {
+   "t": 4.1,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "run",
+   "to": [
+    -2.4,
+    0
+   ],
+   "dur": 0.7
+  },
+  {
+   "t": 4.1,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "scared"
+  },
+  {
+   "t": 4.2,
+   "kind": "sfx",
+   "sound": "mechanical",
+   "gain": 0.7
+  },
+  {
+   "t": 4.25,
+   "kind": "prop",
+   "prop": "v",
+   "motion": "slide",
+   "to": [
+    -3,
+    0,
+    0
+   ],
+   "dur": 0.9
+  },
+  {
+   "t": 4.95,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -2.1,
+    -0.55
+   ],
+   "facing": 38
+  },
+  {
+   "t": 4.95,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 5,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "sprint",
+   "to": [
+    2.4,
+    -0.55
+   ],
+   "dur": 2.1
+  },
+  {
+   "t": 5,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "confused"
+  },
+  {
+   "t": 5.2,
+   "kind": "prop",
+   "prop": "v",
+   "motion": "slide",
+   "to": [
+    -2.6,
+    -0.6,
+    0
+   ],
+   "dur": 0.05
+  },
+  {
+   "t": 5.3,
+   "kind": "prop",
+   "prop": "v",
+   "motion": "slide",
+   "to": [
+    2.6,
+    -0.6,
+    0
+   ],
+   "dur": 2.1
+  },
+  {
+   "t": 5.4,
+   "kind": "sfx",
+   "sound": "mechanical",
+   "gain": 0.7
+  },
+  {
+   "t": 7.25,
+   "kind": "prop",
+   "prop": "v",
+   "motion": "slide",
+   "to": [
+    2.6,
+    0,
+    0
+   ],
+   "dur": 0.02
+  },
+  {
+   "t": 7.3,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -0.45,
+    0
+   ],
+   "facing": 30
+  },
+  {
+   "t": 7.3,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "freeze",
+   "dur": 1
+  },
+  {
+   "t": 7.6,
+   "kind": "prop",
+   "prop": "v",
+   "motion": "slide",
+   "to": [
+    0.32,
+    -0.1,
+    0
+   ],
+   "dur": 1
+  },
+  {
+   "t": 8,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "scared"
+  },
+  {
+   "t": 8.3,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "tremble",
+   "dur": 1
+  },
+  {
+   "t": 9.4,
+   "kind": "prop",
+   "prop": "v",
+   "motion": "spin",
+   "dur": 0.8
+  },
+  {
+   "t": 9.4,
+   "kind": "fx",
+   "fx": "hearts",
+   "at": "v"
+  },
+  {
+   "t": 9.4,
+   "kind": "sfx",
+   "sound": "robot_beep",
+   "gain": 0.7
+  },
+  {
+   "t": 9.8,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "confused"
+  },
+  {
+   "t": 9.8,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "scratch_head",
+   "dur": 1
+  },
+  {
+   "t": 10.8,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "adoring"
+  },
+  {
+   "t": 10.8,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "proud_walk",
+   "to": [
+    -1.05,
+    -0.1
+   ],
+   "dur": 1.5
+  },
+  {
+   "t": 10.9,
+   "kind": "prop",
+   "prop": "v",
+   "motion": "follow",
+   "who": "captain_crumb",
+   "dur": 1.6
+  },
+  {
+   "t": 11,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "happy"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 1.7,
+   "name": "setup"
+  },
+  {
+   "t": 4.1,
+   "name": "escalation"
+  },
+  {
+   "t": 7.2,
+   "name": "silence"
+  },
+  {
+   "t": 9.4,
+   "name": "punchline"
+  },
+  {
+   "t": 10.8,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "tense"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "natural_enemy"
+ }
+}

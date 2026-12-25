@@ -1,0 +1,454 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "one-trip",
+ "title": "One Trip",
+ "premise": "Noodle refuses to make two trips. Everything goes on the pile. Boo adds one flower.",
+ "category": "Travel comedy",
+ "structure": "overconfidence",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13
+ },
+ "seed": 122,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "airport",
+   "palette": 1,
+   "variant": 2
+  }
+ ],
+ "cast": [
+  {
+   "id": "noodle",
+   "character": "noodle",
+   "at": [
+    -0.35,
+    0
+   ],
+   "facing": 10,
+   "expression": "determined"
+  },
+  {
+   "id": "boo",
+   "character": "boo",
+   "at": [
+    1.12,
+    0.05
+   ],
+   "facing": -38,
+   "expression": "curious"
+  }
+ ],
+ "props": [
+  {
+   "id": "a",
+   "asset": "suitcase",
+   "at": [
+    -1.1,
+    -0.2,
+    0
+   ],
+   "scale": 0.95
+  },
+  {
+   "id": "b",
+   "asset": "suitcase",
+   "at": [
+    -1.35,
+    0.35,
+    0
+   ],
+   "scale": 0.95
+  },
+  {
+   "id": "d",
+   "asset": "box",
+   "at": [
+    -0.95,
+    0.5,
+    0
+   ],
+   "scale": 1.1
+  },
+  {
+   "id": "f",
+   "asset": "flower",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "heldBy": "boo",
+   "hand": "R",
+   "scale": 1.1
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 5.7,
+   "camera": "static",
+   "focus": [
+    "noodle",
+    "boo",
+    "a",
+    "b"
+   ]
+  },
+  {
+   "start": 5.7,
+   "dur": 1.3,
+   "camera": "low_angle",
+   "focus": [
+    "noodle",
+    "a",
+    "d"
+   ]
+  },
+  {
+   "start": 7,
+   "dur": 1.1,
+   "camera": "close_up",
+   "focus": [
+    "noodle"
+   ]
+  },
+  {
+   "start": 8.1,
+   "dur": 3.5,
+   "camera": "static",
+   "focus": [
+    "noodle",
+    "boo",
+    "a",
+    "d"
+   ]
+  },
+  {
+   "start": 11.6,
+   "dur": 1.4,
+   "camera": "medium",
+   "focus": [
+    "boo",
+    "noodle"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "noodle",
+   "at": "camera"
+  },
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "noodle",
+   "action": "fist_pump"
+  },
+  {
+   "t": 1.2,
+   "kind": "act",
+   "who": "noodle",
+   "action": "anticipation",
+   "dur": 0.5
+  },
+  {
+   "t": 1.8,
+   "kind": "attach",
+   "prop": "a",
+   "who": "noodle",
+   "hand": "over"
+  },
+  {
+   "t": 1.8,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 1.8,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "proud"
+  },
+  {
+   "t": 2.8,
+   "kind": "prop",
+   "prop": "b",
+   "motion": "fly",
+   "to": [
+    -0.35,
+    0,
+    2.3745000000000003
+   ],
+   "dur": 0.5,
+   "height": 0.5
+  },
+  {
+   "t": 3.3,
+   "kind": "sfx",
+   "sound": "soft_impact",
+   "gain": 0.7
+  },
+  {
+   "t": 3.3,
+   "kind": "act",
+   "who": "noodle",
+   "action": "cartoon_squash",
+   "amp": 0.35,
+   "dur": 0.7
+  },
+  {
+   "t": 4,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "fly",
+   "to": [
+    -0.35,
+    0,
+    3.0561000000000003
+   ],
+   "dur": 0.5,
+   "height": 0.5
+  },
+  {
+   "t": 4,
+   "kind": "express",
+   "who": "boo",
+   "expression": "shocked"
+  },
+  {
+   "t": 4.5,
+   "kind": "sfx",
+   "sound": "soft_impact",
+   "gain": 0.7
+  },
+  {
+   "t": 4.5,
+   "kind": "act",
+   "who": "noodle",
+   "action": "tremble",
+   "dur": 1.8
+  },
+  {
+   "t": 4.5,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "determined"
+  },
+  {
+   "t": 4.7,
+   "kind": "fx",
+   "fx": "sweat",
+   "at": "noodle"
+  },
+  {
+   "t": 5.8,
+   "kind": "sfx",
+   "sound": "drumroll",
+   "gain": 0.5
+  },
+  {
+   "t": 7,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "proud"
+  },
+  {
+   "t": 7,
+   "kind": "look",
+   "who": "noodle",
+   "at": "camera"
+  },
+  {
+   "t": 7,
+   "kind": "act",
+   "who": "noodle",
+   "action": "freeze",
+   "dur": 1
+  },
+  {
+   "t": 8,
+   "kind": "act",
+   "who": "boo",
+   "action": "tiptoe",
+   "to": [
+    0.5,
+    0
+   ],
+   "dur": 0.8
+  },
+  {
+   "t": 8.9,
+   "kind": "prop",
+   "prop": "f",
+   "motion": "fly",
+   "to": [
+    -0.32,
+    -0.05,
+    3.4161
+   ],
+   "dur": 0.8,
+   "height": 0.2
+  },
+  {
+   "t": 8.9,
+   "kind": "look",
+   "who": "noodle",
+   "at": "up"
+  },
+  {
+   "t": 9.2,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "nervous"
+  },
+  {
+   "t": 10,
+   "kind": "prop",
+   "prop": "b",
+   "motion": "drop",
+   "to": [
+    -0.3,
+    -0.75,
+    0
+   ],
+   "dur": 0.8
+  },
+  {
+   "t": 10,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "drop",
+   "to": [
+    0.42,
+    -0.6,
+    0
+   ],
+   "dur": 0.9
+  },
+  {
+   "t": 10,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "shocked"
+  },
+  {
+   "t": 10.05,
+   "kind": "detach",
+   "prop": "a"
+  },
+  {
+   "t": 10.05,
+   "kind": "prop",
+   "prop": "a",
+   "motion": "drop",
+   "to": [
+    -1,
+    -0.2,
+    0
+   ],
+   "dur": 0.7
+  },
+  {
+   "t": 10.05,
+   "kind": "act",
+   "who": "noodle",
+   "action": "fall_backward",
+   "dur": 0.8
+  },
+  {
+   "t": 10.1,
+   "kind": "prop",
+   "prop": "f",
+   "motion": "drop",
+   "to": [
+    -0.35,
+    -0.2,
+    0.28
+   ],
+   "dur": 1.3
+  },
+  {
+   "t": 10.2,
+   "kind": "act",
+   "who": "boo",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 10.4,
+   "kind": "sfx",
+   "sound": "object_drop",
+   "gain": 0.7
+  },
+  {
+   "t": 10.5,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    -0.35,
+    -0.3,
+    0
+   ]
+  },
+  {
+   "t": 11.5,
+   "kind": "express",
+   "who": "boo",
+   "expression": "guilty"
+  },
+  {
+   "t": 11.5,
+   "kind": "look",
+   "who": "boo",
+   "at": "camera"
+  },
+  {
+   "t": 11.6,
+   "kind": "act",
+   "who": "boo",
+   "action": "shrug"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 1.8,
+   "name": "setup"
+  },
+  {
+   "t": 5.6,
+   "name": "escalation"
+  },
+  {
+   "t": 8,
+   "name": "silence"
+  },
+  {
+   "t": 10,
+   "name": "punchline"
+  },
+  {
+   "t": 11.4,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "grand"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "one_trip"
+ }
+}

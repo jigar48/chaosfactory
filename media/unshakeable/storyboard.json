@@ -1,0 +1,393 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "unshakeable",
+ "title": "Unshakeable",
+ "premise": "Boo gives three of his most frightening performances. Sir Meow yawns through all of them. Then a rubber duck squeaks.",
+ "category": "Animal-inspired comedy",
+ "structure": "expectation_reversal",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 14
+ },
+ "seed": 120,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "haunted_house",
+   "palette": 2,
+   "variant": 1
+  }
+ ],
+ "cast": [
+  {
+   "id": "sir_meow",
+   "character": "sir_meow",
+   "at": [
+    0.55,
+    0
+   ],
+   "facing": -15,
+   "expression": "unimpressed"
+  },
+  {
+   "id": "boo",
+   "character": "boo",
+   "at": "off_left",
+   "facing": 38,
+   "expression": "determined"
+  }
+ ],
+ "props": [
+  {
+   "id": "d",
+   "asset": "rubber_duck",
+   "at": [
+    -0.1,
+    -0.55,
+    0
+   ],
+   "hidden": true,
+   "scale": 1.5
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 2.3,
+   "camera": "static",
+   "focus": [
+    "sir_meow",
+    "boo"
+   ]
+  },
+  {
+   "start": 2.3,
+   "dur": 1,
+   "camera": "close_up",
+   "focus": [
+    "sir_meow"
+   ]
+  },
+  {
+   "start": 3.3,
+   "dur": 5.5,
+   "camera": "static",
+   "focus": [
+    "sir_meow",
+    "boo"
+   ]
+  },
+  {
+   "start": 8.8,
+   "dur": 2.4,
+   "camera": "static",
+   "focus": [
+    "sir_meow",
+    "boo",
+    "d"
+   ]
+  },
+  {
+   "start": 11.2,
+   "dur": 2.8,
+   "camera": "medium",
+   "focus": [
+    "boo",
+    "d"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "cross_arms"
+  },
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "boo",
+   "action": "dramatic_entrance",
+   "to": [
+    -0.55,
+    0
+   ],
+   "dur": 1
+  },
+  {
+   "t": 0.1,
+   "kind": "express",
+   "who": "boo",
+   "expression": "angry"
+  },
+  {
+   "t": 1.1,
+   "kind": "express",
+   "who": "boo",
+   "expression": "angry"
+  },
+  {
+   "t": 1.2,
+   "kind": "act",
+   "who": "boo",
+   "action": "cheer",
+   "dur": 1
+  },
+  {
+   "t": 2.3,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "camera"
+  },
+  {
+   "t": 2.3,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 3.2,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "boo"
+  },
+  {
+   "t": 3.3,
+   "kind": "act",
+   "who": "boo",
+   "action": "inflate",
+   "dur": 1
+  },
+  {
+   "t": 3.3,
+   "kind": "express",
+   "who": "boo",
+   "expression": "angry"
+  },
+  {
+   "t": 4.4,
+   "kind": "act",
+   "who": "boo",
+   "action": "rapid_vibration",
+   "dur": 0.9
+  },
+  {
+   "t": 4.6,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "stretch",
+   "dur": 1.2
+  },
+  {
+   "t": 4.6,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "sleepy"
+  },
+  {
+   "t": 5.8,
+   "kind": "act",
+   "who": "boo",
+   "action": "spin",
+   "dur": 0.8
+  },
+  {
+   "t": 6.6,
+   "kind": "act",
+   "who": "boo",
+   "action": "victory_pose",
+   "dur": 0.8
+  },
+  {
+   "t": 6.6,
+   "kind": "express",
+   "who": "boo",
+   "expression": "shocked"
+  },
+  {
+   "t": 6.6,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "sleep"
+  },
+  {
+   "t": 6.8,
+   "kind": "fx",
+   "fx": "zzz",
+   "at": "sir_meow"
+  },
+  {
+   "t": 7.6,
+   "kind": "act",
+   "who": "boo",
+   "action": "sigh"
+  },
+  {
+   "t": 7.6,
+   "kind": "express",
+   "who": "boo",
+   "expression": "disappointed"
+  },
+  {
+   "t": 8.6,
+   "kind": "show",
+   "id": "d"
+  },
+  {
+   "t": 8.6,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "appear"
+  },
+  {
+   "t": 9.3,
+   "kind": "sfx",
+   "sound": "squeak",
+   "gain": 0.9
+  },
+  {
+   "t": 9.3,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "squash"
+  },
+  {
+   "t": 9.5,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 9.5,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "shocked"
+  },
+  {
+   "t": 9.5,
+   "kind": "fx",
+   "fx": "surprise_lines",
+   "at": "sir_meow"
+  },
+  {
+   "t": 9.5,
+   "kind": "sfx",
+   "sound": "surprise",
+   "gain": 0.7
+  },
+  {
+   "t": 9.6,
+   "kind": "look",
+   "who": "boo",
+   "at": "sir_meow"
+  },
+  {
+   "t": 10,
+   "kind": "express",
+   "who": "boo",
+   "expression": "surprised"
+  },
+  {
+   "t": 10.4,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "sprint",
+   "to": "off_right",
+   "dur": 0.8
+  },
+  {
+   "t": 10.4,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    0.55,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 10.9,
+   "kind": "look",
+   "who": "boo",
+   "at": "d"
+  },
+  {
+   "t": 11.3,
+   "kind": "act",
+   "who": "boo",
+   "action": "pick_up",
+   "prop": "d",
+   "hand": "both",
+   "dur": 1
+  },
+  {
+   "t": 11.5,
+   "kind": "express",
+   "who": "boo",
+   "expression": "adoring"
+  },
+  {
+   "t": 12.4,
+   "kind": "fx",
+   "fx": "hearts",
+   "at": "boo"
+  },
+  {
+   "t": 12.4,
+   "kind": "look",
+   "who": "boo",
+   "at": "camera"
+  },
+  {
+   "t": 12.5,
+   "kind": "express",
+   "who": "boo",
+   "expression": "smug"
+  },
+  {
+   "t": 13,
+   "kind": "sfx",
+   "sound": "squeak",
+   "gain": 0.7
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 3.2,
+   "name": "setup"
+  },
+  {
+   "t": 5.8,
+   "name": "escalation"
+  },
+  {
+   "t": 8.7,
+   "name": "silence"
+  },
+  {
+   "t": 9.3,
+   "name": "punchline"
+  },
+  {
+   "t": 11.3,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "sneaky"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "unshakeable"
+ }
+}

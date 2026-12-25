@@ -1,0 +1,408 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "the-box-instead",
+ "title": "The Perfect Gift",
+ "premise": "Bobo spends everything on the perfect present for Sir Meow. Sir Meow has found something far better: the box it came in.",
+ "category": "Animal-inspired comedy",
+ "structure": "expectation_reversal",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13
+ },
+ "seed": 105,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "workshop",
+   "palette": 2,
+   "variant": 2
+  }
+ ],
+ "cast": [
+  {
+   "id": "bobo",
+   "character": "bobo",
+   "at": [
+    -1,
+    0
+   ],
+   "facing": 38,
+   "expression": "excited"
+  },
+  {
+   "id": "sir_meow",
+   "character": "sir_meow",
+   "at": [
+    0.78,
+    0.05
+   ],
+   "facing": -30,
+   "expression": "unimpressed"
+  }
+ ],
+ "props": [
+  {
+   "id": "bx",
+   "asset": "box_big",
+   "at": [
+    0,
+    -0.05
+   ],
+   "scale": 0.82,
+   "hidden": true
+  },
+  {
+   "id": "gf",
+   "asset": "gift_big",
+   "at": [
+    0,
+    -0.05
+   ],
+   "scale": 1.25
+  },
+  {
+   "id": "obj",
+   "asset": "armchair",
+   "at": [
+    0,
+    0.1,
+    0
+   ],
+   "hidden": true,
+   "scale": 0.95
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 4,
+   "camera": "static",
+   "focus": [
+    "bobo",
+    "sir_meow",
+    "gf"
+   ]
+  },
+  {
+   "start": 4,
+   "dur": 1.4,
+   "camera": "reveal",
+   "focus": [
+    "obj",
+    "bx"
+   ]
+  },
+  {
+   "start": 5.4,
+   "dur": 1.9,
+   "camera": "medium",
+   "focus": [
+    "sir_meow",
+    "bobo"
+   ]
+  },
+  {
+   "start": 7.3,
+   "dur": 1.7,
+   "camera": "close_up",
+   "focus": [
+    "sir_meow"
+   ]
+  },
+  {
+   "start": 9,
+   "dur": 1.9,
+   "camera": "static",
+   "focus": [
+    "sir_meow",
+    "bobo",
+    "bx"
+   ]
+  },
+  {
+   "start": 10.9,
+   "dur": 2.1,
+   "camera": "close_up",
+   "focus": [
+    "sir_meow"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "cross_arms"
+  },
+  {
+   "t": 0.2,
+   "kind": "act",
+   "who": "bobo",
+   "action": "plead",
+   "dur": 1.4
+  },
+  {
+   "t": 1.7,
+   "kind": "act",
+   "who": "bobo",
+   "action": "point",
+   "target": "gf",
+   "dur": 1
+  },
+  {
+   "t": 1.7,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "gf"
+  },
+  {
+   "t": 2,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "suspicious"
+  },
+  {
+   "t": 2.6,
+   "kind": "sfx",
+   "sound": "drumroll",
+   "gain": 0.5
+  },
+  {
+   "t": 3.6,
+   "kind": "fx",
+   "fx": "magic",
+   "at": [
+    0,
+    -0.1,
+    0.2
+   ]
+  },
+  {
+   "t": 3.7,
+   "kind": "hide",
+   "id": "gf"
+  },
+  {
+   "t": 3.7,
+   "kind": "show",
+   "id": "bx"
+  },
+  {
+   "t": 3.75,
+   "kind": "show",
+   "id": "obj"
+  },
+  {
+   "t": 3.75,
+   "kind": "prop",
+   "prop": "obj",
+   "motion": "launch",
+   "to": [
+    -0.05,
+    0.1,
+    0.55
+   ],
+   "dur": 0.5
+  },
+  {
+   "t": 4.2,
+   "kind": "sfx",
+   "sound": "celebrate",
+   "gain": 0.7
+  },
+  {
+   "t": 4.3,
+   "kind": "prop",
+   "prop": "obj",
+   "motion": "hover",
+   "to": [
+    -0.05,
+    0.1,
+    0.55
+   ],
+   "dur": 2.6
+  },
+  {
+   "t": 4.3,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "obj"
+  },
+  {
+   "t": 5.4,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "proud"
+  },
+  {
+   "t": 5.4,
+   "kind": "act",
+   "who": "bobo",
+   "action": "punchline_pose"
+  },
+  {
+   "t": 5.5,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "bx"
+  },
+  {
+   "t": 5.6,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "curious"
+  },
+  {
+   "t": 6.9,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "proud_walk",
+   "to": [
+    0.72,
+    -0.05
+   ],
+   "dur": 0.5
+  },
+  {
+   "t": 7.4,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "inspect",
+   "target": "bx",
+   "dur": 1.3
+  },
+  {
+   "t": 7.5,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "suspicious"
+  },
+  {
+   "t": 7.5,
+   "kind": "prop",
+   "prop": "obj",
+   "motion": "drop",
+   "to": [
+    -0.62,
+    0.55,
+    0
+   ]
+  },
+  {
+   "t": 8.4,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "adoring"
+  },
+  {
+   "t": 9,
+   "kind": "place",
+   "id": "sir_meow",
+   "at": [
+    0,
+    0.02,
+    0.34
+   ],
+   "facing": 0
+  },
+  {
+   "t": 9,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "sit"
+  },
+  {
+   "t": 9,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "smug"
+  },
+  {
+   "t": 9,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "camera"
+  },
+  {
+   "t": 9.1,
+   "kind": "fx",
+   "fx": "hearts",
+   "at": "sir_meow"
+  },
+  {
+   "t": 9.2,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "shocked"
+  },
+  {
+   "t": 9.4,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "shocked"
+  },
+  {
+   "t": 9.6,
+   "kind": "act",
+   "who": "bobo",
+   "action": "fall_backward"
+  },
+  {
+   "t": 11,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "proud"
+  },
+  {
+   "t": 11.6,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "sleep"
+  },
+  {
+   "t": 11.6,
+   "kind": "fx",
+   "fx": "zzz",
+   "at": "sir_meow"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 2.8,
+   "name": "setup"
+  },
+  {
+   "t": 5.4,
+   "name": "escalation"
+  },
+  {
+   "t": 7.3,
+   "name": "silence"
+  },
+  {
+   "t": 9,
+   "name": "punchline"
+  },
+  {
+   "t": 10.6,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "grand"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "the_box_instead"
+ }
+}

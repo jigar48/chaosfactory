@@ -1,0 +1,668 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "after-you",
+ "title": "No, After You",
+ "premise": "One burger left, two extremely polite people. Mr. Waddle insists. Zuzu insists harder. Sir Meow does not insist.",
+ "category": "Food comedy",
+ "structure": "character_contrast",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13
+ },
+ "seed": 115,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "restaurant",
+   "palette": 0,
+   "variant": 1
+  }
+ ],
+ "cast": [
+  {
+   "id": "mr_waddle",
+   "character": "mr_waddle",
+   "at": [
+    -0.98,
+    0
+   ],
+   "facing": 38,
+   "expression": "happy"
+  },
+  {
+   "id": "zuzu",
+   "character": "zuzu",
+   "at": [
+    0.98,
+    0
+   ],
+   "facing": -38,
+   "expression": "happy"
+  },
+  {
+   "id": "sir_meow",
+   "character": "sir_meow",
+   "at": [
+    0,
+    2.2
+   ],
+   "facing": 0,
+   "expression": "sleepy",
+   "hidden": true
+  }
+ ],
+ "props": [
+  {
+   "id": "tb",
+   "asset": "table",
+   "at": [
+    0,
+    -0.05
+   ],
+   "scale": 0.78
+  },
+  {
+   "id": "p",
+   "asset": "plate",
+   "on": "tb",
+   "scale": 1.1
+  },
+  {
+   "id": "o",
+   "asset": "burger",
+   "on": "tb",
+   "scale": 1.5
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 4.7,
+   "camera": "static",
+   "focus": [
+    "mr_waddle",
+    "zuzu"
+   ]
+  },
+  {
+   "start": 4.7,
+   "dur": 1.8,
+   "camera": "close_up",
+   "focus": [
+    "o"
+   ],
+   "zoom": 0.75
+  },
+  {
+   "start": 6.5,
+   "dur": 3.1,
+   "camera": "static",
+   "focus": [
+    "mr_waddle",
+    "zuzu"
+   ]
+  },
+  {
+   "start": 9.6,
+   "dur": 1.6,
+   "camera": "medium",
+   "focus": [
+    "mr_waddle",
+    "zuzu",
+    "sir_meow"
+   ]
+  },
+  {
+   "start": 11.2,
+   "dur": 1.8,
+   "camera": "close_up",
+   "focus": [
+    "sir_meow"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "o"
+  },
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "o"
+  },
+  {
+   "t": 0.2,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "offer_object",
+   "target": "o",
+   "dur": 0.8
+  },
+  {
+   "t": 0.5,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "slide",
+   "to": [
+    0.24,
+    -0.05,
+    0.44120000000000004
+   ],
+   "dur": 0.4
+  },
+  {
+   "t": 0.5,
+   "kind": "prop",
+   "prop": "p",
+   "motion": "slide",
+   "to": [
+    0.24,
+    -0.05,
+    0.4212
+   ],
+   "dur": 0.4
+  },
+  {
+   "t": 0.5,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 1.4,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "refuse_object",
+   "target": "mr_waddle",
+   "dur": 0.9
+  },
+  {
+   "t": 1.9,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "slide",
+   "to": [
+    -0.24,
+    -0.05,
+    0.44120000000000004
+   ],
+   "dur": 0.4
+  },
+  {
+   "t": 1.9,
+   "kind": "prop",
+   "prop": "p",
+   "motion": "slide",
+   "to": [
+    -0.24,
+    -0.05,
+    0.4212
+   ],
+   "dur": 0.4
+  },
+  {
+   "t": 1.9,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 2.8,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "bow",
+   "dur": 1
+  },
+  {
+   "t": 3.2,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "slide",
+   "to": [
+    0.24,
+    -0.05,
+    0.44120000000000004
+   ],
+   "dur": 0.3
+  },
+  {
+   "t": 3.2,
+   "kind": "prop",
+   "prop": "p",
+   "motion": "slide",
+   "to": [
+    0.24,
+    -0.05,
+    0.4212
+   ],
+   "dur": 0.3
+  },
+  {
+   "t": 3.2,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 3.7,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "bow",
+   "dur": 0.9
+  },
+  {
+   "t": 4.1,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "slide",
+   "to": [
+    -0.24,
+    -0.05,
+    0.44120000000000004
+   ],
+   "dur": 0.25
+  },
+  {
+   "t": 4.1,
+   "kind": "prop",
+   "prop": "p",
+   "motion": "slide",
+   "to": [
+    -0.24,
+    -0.05,
+    0.4212
+   ],
+   "dur": 0.25
+  },
+  {
+   "t": 4.1,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 4.8,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "slide",
+   "to": [
+    0.24,
+    -0.05,
+    0.44120000000000004
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 4.8,
+   "kind": "prop",
+   "prop": "p",
+   "motion": "slide",
+   "to": [
+    0.24,
+    -0.05,
+    0.4212
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 4.8,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 5.08,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "slide",
+   "to": [
+    -0.24,
+    -0.05,
+    0.44120000000000004
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 5.08,
+   "kind": "prop",
+   "prop": "p",
+   "motion": "slide",
+   "to": [
+    -0.24,
+    -0.05,
+    0.4212
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 5.08,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 5.359999999999999,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "slide",
+   "to": [
+    0.24,
+    -0.05,
+    0.44120000000000004
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 5.359999999999999,
+   "kind": "prop",
+   "prop": "p",
+   "motion": "slide",
+   "to": [
+    0.24,
+    -0.05,
+    0.4212
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 5.359999999999999,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 5.64,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "slide",
+   "to": [
+    -0.24,
+    -0.05,
+    0.44120000000000004
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 5.64,
+   "kind": "prop",
+   "prop": "p",
+   "motion": "slide",
+   "to": [
+    -0.24,
+    -0.05,
+    0.4212
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 5.64,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 5.92,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "slide",
+   "to": [
+    0.24,
+    -0.05,
+    0.44120000000000004
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 5.92,
+   "kind": "prop",
+   "prop": "p",
+   "motion": "slide",
+   "to": [
+    0.24,
+    -0.05,
+    0.4212
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 5.92,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 6.2,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "slide",
+   "to": [
+    -0.24,
+    -0.05,
+    0.44120000000000004
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 6.2,
+   "kind": "prop",
+   "prop": "p",
+   "motion": "slide",
+   "to": [
+    -0.24,
+    -0.05,
+    0.4212
+   ],
+   "dur": 0.22
+  },
+  {
+   "t": 6.2,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.3
+  },
+  {
+   "t": 6.4,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "frustrated"
+  },
+  {
+   "t": 6.4,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "frustrated"
+  },
+  {
+   "t": 6.5,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "argue",
+   "target": "zuzu",
+   "dur": 1.6
+  },
+  {
+   "t": 6.5,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "zuzu"
+  },
+  {
+   "t": 6.5,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "mr_waddle"
+  },
+  {
+   "t": 6.6,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "argue",
+   "target": "mr_waddle",
+   "dur": 1.6
+  },
+  {
+   "t": 7.7,
+   "kind": "show",
+   "id": "sir_meow"
+  },
+  {
+   "t": 7.7,
+   "kind": "place",
+   "id": "sir_meow",
+   "at": [
+    0,
+    0.78
+   ],
+   "facing": 0
+  },
+  {
+   "t": 7.7,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "smug"
+  },
+  {
+   "t": 8.3,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "fly",
+   "to": [
+    0.02,
+    0.4,
+    0.85
+   ],
+   "dur": 0.5,
+   "height": 0.2
+  },
+  {
+   "t": 8.8,
+   "kind": "attach",
+   "prop": "o",
+   "who": "sir_meow",
+   "hand": "R"
+  },
+  {
+   "t": 8.9,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "eat",
+   "prop": "o",
+   "dur": 1.7
+  },
+  {
+   "t": 8.9,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "happy"
+  },
+  {
+   "t": 9.4,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "sir_meow"
+  },
+  {
+   "t": 9.4,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "sir_meow"
+  },
+  {
+   "t": 9.5,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "shocked"
+  },
+  {
+   "t": 9.5,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "shocked"
+  },
+  {
+   "t": 9.5,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "freeze",
+   "dur": 2
+  },
+  {
+   "t": 9.5,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "freeze",
+   "dur": 2
+  },
+  {
+   "t": 10.6,
+   "kind": "hide",
+   "id": "o"
+  },
+  {
+   "t": 10.6,
+   "kind": "sfx",
+   "sound": "gulp",
+   "gain": 0.7
+  },
+  {
+   "t": 11.1,
+   "kind": "express",
+   "who": "sir_meow",
+   "expression": "smug"
+  },
+  {
+   "t": 11.1,
+   "kind": "look",
+   "who": "sir_meow",
+   "at": "camera"
+  },
+  {
+   "t": 11.6,
+   "kind": "act",
+   "who": "sir_meow",
+   "action": "nod"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 2.8,
+   "name": "setup"
+  },
+  {
+   "t": 4.7,
+   "name": "escalation"
+  },
+  {
+   "t": 8,
+   "name": "silence"
+  },
+  {
+   "t": 8.8,
+   "name": "punchline"
+  },
+  {
+   "t": 11,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "after_you"
+ }
+}

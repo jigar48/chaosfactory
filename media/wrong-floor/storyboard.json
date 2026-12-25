@@ -1,0 +1,471 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "wrong-floor",
+ "title": "Wrong Floor",
+ "premise": "All Mr. Waddle wants is a quiet lift. The doors keep opening on a party. Eventually the lift makes the decision.",
+ "category": "Workplace comedy",
+ "structure": "rule_of_three",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 14.5
+ },
+ "seed": 119,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "office",
+   "palette": 1,
+   "variant": 3
+  }
+ ],
+ "cast": [
+  {
+   "id": "mr_waddle",
+   "character": "mr_waddle",
+   "at": [
+    -0.72,
+    -0.2
+   ],
+   "facing": 38,
+   "expression": "neutral"
+  },
+  {
+   "id": "zuzu",
+   "character": "zuzu",
+   "at": [
+    0.18,
+    1.04
+   ],
+   "facing": 0,
+   "expression": "happy",
+   "hidden": true
+  },
+  {
+   "id": "potato_pete",
+   "character": "potato_pete",
+   "at": [
+    0.7,
+    1.04
+   ],
+   "facing": 0,
+   "expression": "happy",
+   "hidden": true
+  }
+ ],
+ "props": [
+  {
+   "id": "d",
+   "asset": "lift_door",
+   "at": [
+    0.42,
+    0.42
+   ],
+   "scale": 0.84
+  },
+  {
+   "id": "bc",
+   "asset": "briefcase",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "heldBy": "mr_waddle",
+   "hand": "L",
+   "scale": 0.85
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 3.5,
+   "camera": "static",
+   "focus": [
+    "mr_waddle",
+    "d"
+   ],
+   "zoom": 1.12
+  },
+  {
+   "start": 3.5,
+   "dur": 1.1,
+   "camera": "close_up",
+   "focus": [
+    "mr_waddle"
+   ]
+  },
+  {
+   "start": 4.6,
+   "dur": 7.5,
+   "camera": "static",
+   "focus": [
+    "mr_waddle",
+    "d"
+   ],
+   "zoom": 1.12
+  },
+  {
+   "start": 12.1,
+   "dur": 2.4,
+   "camera": "static",
+   "focus": [
+    "d",
+    "mr_waddle",
+    "zuzu",
+    "potato_pete"
+   ],
+   "zoom": 1.15
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "d"
+  },
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "foot_tap",
+   "dur": 1.2
+  },
+  {
+   "t": 1.3,
+   "kind": "sfx",
+   "sound": "bell_ring",
+   "gain": 0.5
+  },
+  {
+   "t": 1.3,
+   "kind": "show",
+   "id": "zuzu"
+  },
+  {
+   "t": 1.3,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "dance",
+   "dur": 2.2
+  },
+  {
+   "t": 1.4,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "open"
+  },
+  {
+   "t": 1.5,
+   "kind": "sfx",
+   "sound": "celebrate",
+   "gain": 0.4
+  },
+  {
+   "t": 1.7,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "surprised"
+  },
+  {
+   "t": 1.7,
+   "kind": "fx",
+   "fx": "notes",
+   "at": "zuzu"
+  },
+  {
+   "t": 3,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "close"
+  },
+  {
+   "t": 3.5,
+   "kind": "hide",
+   "id": "zuzu"
+  },
+  {
+   "t": 3.5,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 3.5,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "camera"
+  },
+  {
+   "t": 4.6,
+   "kind": "look",
+   "who": "mr_waddle",
+   "at": "d"
+  },
+  {
+   "t": 4.8,
+   "kind": "sfx",
+   "sound": "bell_ring",
+   "gain": 0.5
+  },
+  {
+   "t": 4.8,
+   "kind": "show",
+   "id": "zuzu"
+  },
+  {
+   "t": 4.8,
+   "kind": "show",
+   "id": "potato_pete"
+  },
+  {
+   "t": 4.8,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "dance",
+   "dur": 2.4
+  },
+  {
+   "t": 4.8,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "cheer",
+   "dur": 2.4
+  },
+  {
+   "t": 4.9,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "open"
+  },
+  {
+   "t": 5,
+   "kind": "sfx",
+   "sound": "celebrate",
+   "gain": 0.55
+  },
+  {
+   "t": 5.1,
+   "kind": "fx",
+   "fx": "confetti",
+   "at": [
+    0.42,
+    0.7,
+    0
+   ],
+   "amount": 0.7
+  },
+  {
+   "t": 5.2,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 6.7,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "close"
+  },
+  {
+   "t": 7.2,
+   "kind": "hide",
+   "id": "zuzu"
+  },
+  {
+   "t": 7.2,
+   "kind": "hide",
+   "id": "potato_pete"
+  },
+  {
+   "t": 7.2,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "facepalm",
+   "dur": 1.3
+  },
+  {
+   "t": 8.6,
+   "kind": "sfx",
+   "sound": "bell_ring",
+   "gain": 0.5
+  },
+  {
+   "t": 8.7,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "open"
+  },
+  {
+   "t": 8.9,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "suspicious"
+  },
+  {
+   "t": 9,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "look_around",
+   "dur": 1
+  },
+  {
+   "t": 10,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "happy"
+  },
+  {
+   "t": 10,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "walk",
+   "to": [
+    0.42,
+    0.35
+   ],
+   "dur": 0.7
+  },
+  {
+   "t": 10.75,
+   "kind": "place",
+   "id": "mr_waddle",
+   "at": [
+    0.42,
+    1
+   ],
+   "facing": 0
+  },
+  {
+   "t": 10.8,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "sigh",
+   "dur": 0.8
+  },
+  {
+   "t": 11.2,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "close"
+  },
+  {
+   "t": 11.7,
+   "kind": "show",
+   "id": "mr_waddle"
+  },
+  {
+   "t": 12,
+   "kind": "show",
+   "id": "zuzu"
+  },
+  {
+   "t": 12,
+   "kind": "show",
+   "id": "potato_pete"
+  },
+  {
+   "t": 12,
+   "kind": "place",
+   "id": "zuzu",
+   "at": [
+    -0.02,
+    1.02
+   ],
+   "facing": 0
+  },
+  {
+   "t": 12,
+   "kind": "place",
+   "id": "potato_pete",
+   "at": [
+    0.86,
+    1.02
+   ],
+   "facing": 0
+  },
+  {
+   "t": 12.05,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "dance",
+   "dur": 2.4
+  },
+  {
+   "t": 12.05,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "dance",
+   "dur": 2.4
+  },
+  {
+   "t": 12.05,
+   "kind": "act",
+   "who": "mr_waddle",
+   "action": "dance",
+   "dur": 2.4
+  },
+  {
+   "t": 12.05,
+   "kind": "express",
+   "who": "mr_waddle",
+   "expression": "excited"
+  },
+  {
+   "t": 12.1,
+   "kind": "sfx",
+   "sound": "bell_ring",
+   "gain": 0.5
+  },
+  {
+   "t": 12.2,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "open"
+  },
+  {
+   "t": 12.4,
+   "kind": "fx",
+   "fx": "confetti",
+   "at": [
+    0.42,
+    0.4,
+    0
+   ]
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 3.5,
+   "name": "setup"
+  },
+  {
+   "t": 7.2,
+   "name": "escalation"
+  },
+  {
+   "t": 8.7,
+   "name": "silence"
+  },
+  {
+   "t": 12.1,
+   "name": "punchline"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "wrong_floor"
+ }
+}

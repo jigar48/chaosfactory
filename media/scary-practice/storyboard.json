@@ -1,0 +1,366 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "scary-practice",
+ "title": "Boo vs. Toaster",
+ "premise": "Boo practises being terrifying on the least scary thing in the kitchen. The toaster has been practising too.",
+ "category": "Silent visual comedy",
+ "structure": "role_reversal",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13
+ },
+ "seed": 106,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "kitchen",
+   "palette": 2,
+   "variant": 1
+  }
+ ],
+ "cast": [
+  {
+   "id": "boo",
+   "character": "boo",
+   "at": [
+    -0.55,
+    0
+   ],
+   "facing": 30,
+   "expression": "determined"
+  }
+ ],
+ "props": [
+  {
+   "id": "tb",
+   "asset": "small_table",
+   "at": [
+    0.62,
+    0.05
+   ]
+  },
+  {
+   "id": "t",
+   "asset": "toaster",
+   "on": "tb",
+   "scale": 1.25
+  },
+  {
+   "id": "fl",
+   "asset": "flower",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "hidden": true,
+   "scale": 1.2
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 2.4,
+   "camera": "medium",
+   "focus": [
+    "boo",
+    "t"
+   ]
+  },
+  {
+   "start": 2.4,
+   "dur": 0.9,
+   "camera": "close_up",
+   "focus": [
+    "t"
+   ]
+  },
+  {
+   "start": 3.3,
+   "dur": 0.9,
+   "camera": "close_up",
+   "focus": [
+    "boo"
+   ]
+  },
+  {
+   "start": 4.2,
+   "dur": 2.8,
+   "camera": "low_angle",
+   "focus": [
+    "boo",
+    "t"
+   ]
+  },
+  {
+   "start": 7,
+   "dur": 1,
+   "camera": "sudden_zoom",
+   "focus": [
+    "boo"
+   ]
+  },
+  {
+   "start": 8,
+   "dur": 1.9,
+   "camera": "static",
+   "focus": [
+    "boo",
+    "t"
+   ]
+  },
+  {
+   "start": 9.9,
+   "dur": 3.1,
+   "camera": "medium",
+   "focus": [
+    "boo",
+    "t"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "boo",
+   "at": "t"
+  },
+  {
+   "t": 0.2,
+   "kind": "act",
+   "who": "boo",
+   "action": "anticipation"
+  },
+  {
+   "t": 1.1,
+   "kind": "act",
+   "who": "boo",
+   "action": "cheer",
+   "dur": 1.2
+  },
+  {
+   "t": 1.1,
+   "kind": "express",
+   "who": "boo",
+   "expression": "angry"
+  },
+  {
+   "t": 1.1,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 3.3,
+   "kind": "express",
+   "who": "boo",
+   "expression": "confused"
+  },
+  {
+   "t": 3.3,
+   "kind": "act",
+   "who": "boo",
+   "action": "anticipation"
+  },
+  {
+   "t": 4.2,
+   "kind": "act",
+   "who": "boo",
+   "action": "dance",
+   "dur": 1.3
+  },
+  {
+   "t": 4.2,
+   "kind": "express",
+   "who": "boo",
+   "expression": "angry"
+  },
+  {
+   "t": 5.6,
+   "kind": "act",
+   "who": "boo",
+   "action": "victory_pose"
+  },
+  {
+   "t": 5.6,
+   "kind": "express",
+   "who": "boo",
+   "expression": "smug"
+  },
+  {
+   "t": 5.6,
+   "kind": "look",
+   "who": "boo",
+   "at": "camera"
+  },
+  {
+   "t": 6.9,
+   "kind": "prop",
+   "prop": "t",
+   "motion": "open",
+   "dur": 0.1
+  },
+  {
+   "t": 6.9,
+   "kind": "sfx",
+   "sound": "toaster",
+   "gain": 1
+  },
+  {
+   "t": 6.9,
+   "kind": "fx",
+   "fx": "surprise_lines",
+   "at": "t"
+  },
+  {
+   "t": 7,
+   "kind": "act",
+   "who": "boo",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 7,
+   "kind": "express",
+   "who": "boo",
+   "expression": "shocked"
+  },
+  {
+   "t": 7.1,
+   "kind": "fx",
+   "fx": "surprise_lines",
+   "at": "boo"
+  },
+  {
+   "t": 8,
+   "kind": "act",
+   "who": "boo",
+   "action": "sprint",
+   "to": [
+    -1,
+    0.35
+   ],
+   "dur": 0.5
+  },
+  {
+   "t": 8.4,
+   "kind": "prop",
+   "prop": "t",
+   "motion": "close"
+  },
+  {
+   "t": 8.6,
+   "kind": "act",
+   "who": "boo",
+   "action": "hide_face",
+   "dur": 1.2
+  },
+  {
+   "t": 9.8,
+   "kind": "attach",
+   "prop": "fl",
+   "who": "boo",
+   "hand": "R"
+  },
+  {
+   "t": 9.8,
+   "kind": "act",
+   "who": "boo",
+   "action": "tiptoe",
+   "to": [
+    -0.35,
+    0
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 9.8,
+   "kind": "express",
+   "who": "boo",
+   "expression": "nervous"
+  },
+  {
+   "t": 11,
+   "kind": "act",
+   "who": "boo",
+   "action": "offer_object",
+   "prop": "fl",
+   "target": "t"
+  },
+  {
+   "t": 11,
+   "kind": "look",
+   "who": "boo",
+   "at": "t"
+  },
+  {
+   "t": 11,
+   "kind": "express",
+   "who": "boo",
+   "expression": "happy"
+  },
+  {
+   "t": 12,
+   "kind": "prop",
+   "prop": "t",
+   "motion": "open",
+   "dur": 0.1
+  },
+  {
+   "t": 12,
+   "kind": "sfx",
+   "sound": "toaster",
+   "gain": 0.7
+  },
+  {
+   "t": 12.05,
+   "kind": "act",
+   "who": "boo",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 12.1,
+   "kind": "fx",
+   "fx": "hearts",
+   "at": "t"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 2.4,
+   "name": "silence"
+  },
+  {
+   "t": 4.1,
+   "name": "escalation"
+  },
+  {
+   "t": 6.4,
+   "name": "silence"
+  },
+  {
+   "t": 6.9,
+   "name": "punchline"
+  },
+  {
+   "t": 9.8,
+   "name": "callback"
+  }
+ ],
+ "music": {
+  "mood": "sneaky"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "scary_practice"
+ }
+}

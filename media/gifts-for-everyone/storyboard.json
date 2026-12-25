@@ -1,0 +1,462 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "gifts-for-everyone",
+ "title": "Gifts for Everyone",
+ "premise": "Zuzu learns that you bring gifts to a wedding. No one said who for, so the chair is having the best day of its life.",
+ "category": "Social misunderstandings",
+ "structure": "escalating_misunderstanding",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13
+ },
+ "seed": 113,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "wedding_venue",
+   "palette": 1,
+   "variant": 1
+  }
+ ],
+ "cast": [
+  {
+   "id": "zuzu",
+   "character": "zuzu",
+   "at": [
+    -1.1,
+    -0.1
+   ],
+   "facing": 38,
+   "expression": "excited"
+  },
+  {
+   "id": "captain_crumb",
+   "character": "captain_crumb",
+   "at": "off_left",
+   "facing": 38,
+   "expression": "confused"
+  },
+  {
+   "id": "boo",
+   "character": "boo",
+   "at": "off_right",
+   "facing": -38,
+   "expression": "confused"
+  }
+ ],
+ "props": [
+  {
+   "id": "o",
+   "asset": "chair",
+   "at": [
+    0.45,
+    0.2
+   ],
+   "scale": 1.15
+  },
+  {
+   "id": "g1",
+   "asset": "gift",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "heldBy": "zuzu",
+   "hand": "both"
+  },
+  {
+   "id": "g2",
+   "asset": "gift_big",
+   "at": [
+    -3,
+    0,
+    0
+   ],
+   "hidden": true
+  },
+  {
+   "id": "g3",
+   "asset": "gift",
+   "at": [
+    3,
+    0,
+    0
+   ],
+   "hidden": true
+  },
+  {
+   "id": "ht",
+   "asset": "party_hat",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "hidden": true,
+   "scale": 1.1
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 3.7,
+   "camera": "static",
+   "focus": [
+    "zuzu",
+    "o"
+   ]
+  },
+  {
+   "start": 3.7,
+   "dur": 1.2,
+   "camera": "close_up",
+   "focus": [
+    "zuzu"
+   ]
+  },
+  {
+   "start": 4.9,
+   "dur": 6.1,
+   "camera": "static",
+   "focus": [
+    "zuzu",
+    "captain_crumb",
+    "boo",
+    "o"
+   ]
+  },
+  {
+   "start": 11,
+   "dur": 2,
+   "camera": "close_up",
+   "focus": [
+    "o"
+   ],
+   "zoom": 0.82
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "carry",
+   "prop": "g1",
+   "to": [
+    -0.3,
+    0
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "zuzu",
+   "at": "o"
+  },
+  {
+   "t": 1.3,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "bow"
+  },
+  {
+   "t": 2.6,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "put_down",
+   "prop": "g1",
+   "to": [
+    0.45,
+    0.12,
+    0.3795
+   ],
+   "dur": 0.9
+  },
+  {
+   "t": 2.6,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "happy"
+  },
+  {
+   "t": 3.4,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "o"
+  },
+  {
+   "t": 3.7,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "clap",
+   "dur": 1.1
+  },
+  {
+   "t": 3.7,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "adoring"
+  },
+  {
+   "t": 4.9,
+   "kind": "place",
+   "id": "zuzu",
+   "at": [
+    -0.35,
+    0.55
+   ],
+   "facing": 30
+  },
+  {
+   "t": 4.9,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "walk",
+   "to": [
+    -0.95,
+    -0.1
+   ],
+   "dur": 0.9
+  },
+  {
+   "t": 5,
+   "kind": "act",
+   "who": "boo",
+   "action": "walk",
+   "to": [
+    1.25,
+    -0.1
+   ],
+   "dur": 0.9
+  },
+  {
+   "t": 5,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "o"
+  },
+  {
+   "t": 5,
+   "kind": "look",
+   "who": "boo",
+   "at": "o"
+  },
+  {
+   "t": 6,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "scratch_head",
+   "dur": 1.1
+  },
+  {
+   "t": 6,
+   "kind": "fx",
+   "fx": "confusion",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 7,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "boo"
+  },
+  {
+   "t": 7,
+   "kind": "act",
+   "who": "boo",
+   "action": "shrug"
+  },
+  {
+   "t": 7.4,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "happy"
+  },
+  {
+   "t": 7.4,
+   "kind": "express",
+   "who": "boo",
+   "expression": "happy"
+  },
+  {
+   "t": 8.2,
+   "kind": "show",
+   "id": "ht"
+  },
+  {
+   "t": 8.2,
+   "kind": "prop",
+   "prop": "ht",
+   "motion": "drop",
+   "to": [
+    0.45,
+    0.4,
+    0.85
+   ],
+   "dur": 0.5
+  },
+  {
+   "t": 8.4,
+   "kind": "show",
+   "id": "g2"
+  },
+  {
+   "t": 8.4,
+   "kind": "place",
+   "id": "g2",
+   "at": [
+    -0.15,
+    -0.6,
+    1.6
+   ]
+  },
+  {
+   "t": 8.4,
+   "kind": "prop",
+   "prop": "g2",
+   "motion": "drop",
+   "to": [
+    -0.12,
+    -0.55,
+    0
+   ],
+   "dur": 0.7
+  },
+  {
+   "t": 8.4,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.4
+  },
+  {
+   "t": 8.7,
+   "kind": "show",
+   "id": "g3"
+  },
+  {
+   "t": 8.7,
+   "kind": "place",
+   "id": "g3",
+   "at": [
+    0.98,
+    -0.5,
+    1.6
+   ]
+  },
+  {
+   "t": 8.7,
+   "kind": "prop",
+   "prop": "g3",
+   "motion": "drop",
+   "to": [
+    0.95,
+    -0.55,
+    0
+   ],
+   "dur": 0.7
+  },
+  {
+   "t": 9.5,
+   "kind": "fx",
+   "fx": "confetti",
+   "at": "o"
+  },
+  {
+   "t": 9.5,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "cheer",
+   "dur": 2.8
+  },
+  {
+   "t": 9.5,
+   "kind": "act",
+   "who": "boo",
+   "action": "cheer",
+   "dur": 2.8
+  },
+  {
+   "t": 9.5,
+   "kind": "act",
+   "who": "zuzu",
+   "action": "dance",
+   "dur": 2.8
+  },
+  {
+   "t": 9.5,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "excited"
+  },
+  {
+   "t": 9.5,
+   "kind": "express",
+   "who": "boo",
+   "expression": "excited"
+  },
+  {
+   "t": 9.5,
+   "kind": "express",
+   "who": "zuzu",
+   "expression": "excited"
+  },
+  {
+   "t": 11.3,
+   "kind": "prop",
+   "prop": "o",
+   "motion": "wobble"
+  },
+  {
+   "t": 11.4,
+   "kind": "fx",
+   "fx": "hearts",
+   "at": "o"
+  },
+  {
+   "t": 11.4,
+   "kind": "sfx",
+   "sound": "squeak",
+   "gain": 0.5
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 3.6,
+   "name": "setup"
+  },
+  {
+   "t": 4.9,
+   "name": "escalation"
+  },
+  {
+   "t": 8.2,
+   "name": "reveal"
+  },
+  {
+   "t": 9.4,
+   "name": "punchline"
+  },
+  {
+   "t": 11.3,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "gifts_for_everyone"
+ }
+}

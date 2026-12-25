@@ -1,0 +1,384 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "runaway-invention",
+ "title": "The Alarm You Cannot Ignore",
+ "premise": "Potato Pete invents an alarm clock nobody can ignore. It has legs. It has opinions. It is also very tired.",
+ "category": "Unexpected inventions",
+ "structure": "object_rebellion",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 12.5
+ },
+ "seed": 103,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "bedroom",
+   "palette": 2,
+   "variant": 2
+  }
+ ],
+ "cast": [
+  {
+   "id": "potato_pete",
+   "character": "potato_pete",
+   "at": [
+    -0.6,
+    0
+   ],
+   "facing": 30,
+   "expression": "proud"
+  }
+ ],
+ "props": [
+  {
+   "id": "bed",
+   "asset": "bed",
+   "at": [
+    1,
+    0.75
+   ],
+   "rot": 0,
+   "scale": 0.72
+  },
+  {
+   "id": "ck",
+   "asset": "alarm_clock_legs",
+   "at": [
+    0.25,
+    -0.1,
+    0
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 1.9,
+   "camera": "medium",
+   "focus": [
+    "potato_pete",
+    "ck"
+   ]
+  },
+  {
+   "start": 1.9,
+   "dur": 1.2,
+   "camera": "sudden_zoom",
+   "focus": [
+    "ck"
+   ]
+  },
+  {
+   "start": 3.1,
+   "dur": 1,
+   "camera": "static",
+   "focus": [
+    "potato_pete",
+    "ck"
+   ]
+  },
+  {
+   "start": 4.1,
+   "dur": 4.7,
+   "camera": "static",
+   "focus": [
+    "potato_pete",
+    "bed"
+   ],
+   "zoom": 0.95
+  },
+  {
+   "start": 8.8,
+   "dur": 1.2,
+   "camera": "close_up",
+   "focus": [
+    "potato_pete"
+   ]
+  },
+  {
+   "start": 10,
+   "dur": 2.5,
+   "camera": "static",
+   "focus": [
+    "potato_pete",
+    "bed",
+    "ck"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "proud"
+  },
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "punchline_pose"
+  },
+  {
+   "t": 0.2,
+   "kind": "look",
+   "who": "potato_pete",
+   "at": "camera"
+  },
+  {
+   "t": 0.4,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "ck"
+  },
+  {
+   "t": 2.1,
+   "kind": "prop",
+   "prop": "ck",
+   "motion": "shake",
+   "dur": 1.1,
+   "amount": 2
+  },
+  {
+   "t": 2.1,
+   "kind": "sfx",
+   "sound": "alarm",
+   "gain": 0.8
+  },
+  {
+   "t": 2.2,
+   "kind": "fx",
+   "fx": "surprise_lines",
+   "at": "ck"
+  },
+  {
+   "t": 3,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "nervous"
+  },
+  {
+   "t": 3,
+   "kind": "look",
+   "who": "potato_pete",
+   "at": "ck"
+  },
+  {
+   "t": 3.1,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "avoid",
+   "target": "ck"
+  },
+  {
+   "t": 4,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "scared"
+  },
+  {
+   "t": 4.1,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "sprint",
+   "to": [
+    2.4,
+    0
+   ],
+   "dur": 1
+  },
+  {
+   "t": 4.35,
+   "kind": "prop",
+   "prop": "ck",
+   "motion": "hop",
+   "to": [
+    2.6,
+    0,
+    0
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 4.5,
+   "kind": "sfx",
+   "sound": "alarm",
+   "gain": 0.6
+  },
+  {
+   "t": 5.2,
+   "kind": "place",
+   "id": "potato_pete",
+   "at": [
+    2.1,
+    -0.45
+   ],
+   "facing": -50
+  },
+  {
+   "t": 5.25,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "sprint",
+   "to": [
+    -2.3,
+    -0.45
+   ],
+   "dur": 2
+  },
+  {
+   "t": 5.5,
+   "kind": "prop",
+   "prop": "ck",
+   "motion": "slide",
+   "to": [
+    2.4,
+    -0.5,
+    0
+   ],
+   "dur": 0.05
+  },
+  {
+   "t": 5.6,
+   "kind": "prop",
+   "prop": "ck",
+   "motion": "hop",
+   "to": [
+    -2.4,
+    -0.5,
+    0
+   ],
+   "dur": 2
+  },
+  {
+   "t": 5.9,
+   "kind": "sfx",
+   "sound": "alarm",
+   "gain": 0.6
+  },
+  {
+   "t": 7.5,
+   "kind": "place",
+   "id": "potato_pete",
+   "at": [
+    -1.9,
+    0
+   ],
+   "facing": 50
+  },
+  {
+   "t": 7.5,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "frustrated"
+  },
+  {
+   "t": 7.55,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "stumble_walk",
+   "to": [
+    -0.75,
+    0
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 8.9,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "sigh"
+  },
+  {
+   "t": 8.9,
+   "kind": "prop",
+   "prop": "ck",
+   "motion": "slide",
+   "to": [
+    1,
+    0.82,
+    0.36
+   ],
+   "dur": 0.1
+  },
+  {
+   "t": 9,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "sleepy"
+  },
+  {
+   "t": 9.4,
+   "kind": "prop",
+   "prop": "ck",
+   "motion": "topple",
+   "amount": 0.92,
+   "dur": 0.2
+  },
+  {
+   "t": 9.6,
+   "kind": "look",
+   "who": "potato_pete",
+   "at": "bed"
+  },
+  {
+   "t": 10.2,
+   "kind": "fx",
+   "fx": "zzz",
+   "at": "ck"
+  },
+  {
+   "t": 10.5,
+   "kind": "express",
+   "who": "potato_pete",
+   "expression": "unimpressed"
+  },
+  {
+   "t": 10.6,
+   "kind": "act",
+   "who": "potato_pete",
+   "action": "cross_arms"
+  },
+  {
+   "t": 11.2,
+   "kind": "look",
+   "who": "potato_pete",
+   "at": "camera"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 1.9,
+   "name": "setup"
+  },
+  {
+   "t": 3.9,
+   "name": "escalation"
+  },
+  {
+   "t": 8.8,
+   "name": "silence"
+  },
+  {
+   "t": 10,
+   "name": "punchline"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "runaway_invention"
+ }
+}

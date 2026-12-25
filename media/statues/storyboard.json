@@ -1,0 +1,434 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "statues",
+ "title": "Definitely a Statue",
+ "premise": "Madam Tick guards a ice cream. Every time Madam Tick turns round, the same suspicious statue is slightly closer.",
+ "category": "Character rivalry",
+ "structure": "dramatic_irony",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 14
+ },
+ "seed": 118,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "amusement_park",
+   "palette": 1,
+   "variant": 2
+  }
+ ],
+ "cast": [
+  {
+   "id": "madam_tick",
+   "character": "madam_tick",
+   "at": [
+    0.72,
+    0.1
+   ],
+   "facing": 20,
+   "expression": "determined"
+  },
+  {
+   "id": "noodle",
+   "character": "noodle",
+   "at": [
+    -1.18,
+    -0.05
+   ],
+   "facing": 38,
+   "expression": "suspicious"
+  }
+ ],
+ "props": [
+  {
+   "id": "tb",
+   "asset": "small_table",
+   "at": [
+    0.12,
+    0.35
+   ],
+   "scale": 0.85
+  },
+  {
+   "id": "o",
+   "asset": "ice_cream",
+   "on": "tb",
+   "scale": 1.5
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 5.6,
+   "camera": "static",
+   "focus": [
+    "madam_tick",
+    "noodle",
+    "o"
+   ]
+  },
+  {
+   "start": 5.6,
+   "dur": 1.4,
+   "camera": "close_up",
+   "focus": [
+    "madam_tick"
+   ]
+  },
+  {
+   "start": 7,
+   "dur": 2,
+   "camera": "static",
+   "focus": [
+    "madam_tick",
+    "noodle",
+    "o"
+   ]
+  },
+  {
+   "start": 9,
+   "dur": 3.1,
+   "camera": "medium",
+   "focus": [
+    "madam_tick",
+    "noodle"
+   ]
+  },
+  {
+   "start": 12.1,
+   "dur": 1.9,
+   "camera": "close_up",
+   "focus": [
+    "noodle"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "cross_arms"
+  },
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "noodle",
+   "at": "o"
+  },
+  {
+   "t": 0.8,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "sudden_turn",
+   "face": 60
+  },
+  {
+   "t": 0.8,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "right"
+  },
+  {
+   "t": 1.1,
+   "kind": "act",
+   "who": "noodle",
+   "action": "tiptoe",
+   "to": [
+    -0.85,
+    -0.02
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 2.35,
+   "kind": "act",
+   "who": "noodle",
+   "action": "punchline_pose",
+   "dur": 1.2
+  },
+  {
+   "t": 2.35,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "surprised"
+  },
+  {
+   "t": 2.35,
+   "kind": "look",
+   "who": "noodle",
+   "at": "camera"
+  },
+  {
+   "t": 2.4,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "sudden_turn",
+   "face": -38
+  },
+  {
+   "t": 2.4,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "noodle"
+  },
+  {
+   "t": 2.4,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "suspicious"
+  },
+  {
+   "t": 2.4,
+   "kind": "sfx",
+   "sound": "surprise",
+   "gain": 0.5
+  },
+  {
+   "t": 3.7,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "sudden_turn",
+   "face": 60
+  },
+  {
+   "t": 3.7,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "right"
+  },
+  {
+   "t": 4,
+   "kind": "act",
+   "who": "noodle",
+   "action": "tiptoe",
+   "to": [
+    -0.52,
+    0
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 4,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "suspicious"
+  },
+  {
+   "t": 4,
+   "kind": "look",
+   "who": "noodle",
+   "at": "o"
+  },
+  {
+   "t": 5.15,
+   "kind": "act",
+   "who": "noodle",
+   "action": "victory_pose",
+   "dur": 1.3
+  },
+  {
+   "t": 5.15,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "laughing"
+  },
+  {
+   "t": 5.15,
+   "kind": "look",
+   "who": "noodle",
+   "at": "camera"
+  },
+  {
+   "t": 5.2,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "sudden_turn",
+   "face": -38
+  },
+  {
+   "t": 5.2,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "noodle"
+  },
+  {
+   "t": 5.6,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "suspicious"
+  },
+  {
+   "t": 5.7,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "inspect",
+   "target": "noodle",
+   "dur": 1.2
+  },
+  {
+   "t": 7,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "sudden_turn",
+   "face": 60
+  },
+  {
+   "t": 7,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "right"
+  },
+  {
+   "t": 7.3,
+   "kind": "act",
+   "who": "noodle",
+   "action": "pick_up",
+   "prop": "o",
+   "hand": "R",
+   "dur": 0.9
+  },
+  {
+   "t": 7.3,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "smug"
+  },
+  {
+   "t": 8.45,
+   "kind": "act",
+   "who": "noodle",
+   "action": "punchline_pose",
+   "dur": 2
+  },
+  {
+   "t": 8.45,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "surprised"
+  },
+  {
+   "t": 8.45,
+   "kind": "look",
+   "who": "noodle",
+   "at": "camera"
+  },
+  {
+   "t": 8.5,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "sudden_turn",
+   "face": -38
+  },
+  {
+   "t": 8.5,
+   "kind": "look",
+   "who": "madam_tick",
+   "at": "noodle"
+  },
+  {
+   "t": 9.2,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "confused"
+  },
+  {
+   "t": 9.2,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "scratch_head",
+   "dur": 1.2
+  },
+  {
+   "t": 9.2,
+   "kind": "fx",
+   "fx": "confusion",
+   "at": "madam_tick"
+  },
+  {
+   "t": 10.7,
+   "kind": "express",
+   "who": "madam_tick",
+   "expression": "happy"
+  },
+  {
+   "t": 10.7,
+   "kind": "act",
+   "who": "madam_tick",
+   "action": "clap",
+   "dur": 1.3
+  },
+  {
+   "t": 10.8,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "noodle"
+  },
+  {
+   "t": 12.1,
+   "kind": "act",
+   "who": "noodle",
+   "action": "fourth_wall_stare",
+   "dur": 1
+  },
+  {
+   "t": 12.1,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "smug"
+  },
+  {
+   "t": 12.1,
+   "kind": "look",
+   "who": "noodle",
+   "at": "camera"
+  },
+  {
+   "t": 12.9,
+   "kind": "act",
+   "who": "noodle",
+   "action": "eat",
+   "prop": "o",
+   "dur": 1.1
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 2.3,
+   "name": "setup"
+  },
+  {
+   "t": 5.1,
+   "name": "escalation"
+  },
+  {
+   "t": 8.4,
+   "name": "silence"
+  },
+  {
+   "t": 10.7,
+   "name": "punchline"
+  },
+  {
+   "t": 12.1,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "sneaky"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "statues"
+ }
+}

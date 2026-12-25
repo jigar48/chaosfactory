@@ -1,0 +1,496 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "balloon-rescue",
+ "title": "The Rescue",
+ "premise": "A balloon carries Captain Crumb away. Bobo has a rescue plan with one spring in it.",
+ "category": "Harmless slapstick",
+ "structure": "false_victory",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 13
+ },
+ "seed": 116,
+ "loop": false,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "park",
+   "palette": 0,
+   "variant": 2
+  }
+ ],
+ "cast": [
+  {
+   "id": "captain_crumb",
+   "character": "captain_crumb",
+   "at": [
+    -0.25,
+    0
+   ],
+   "facing": 10,
+   "expression": "happy"
+  },
+  {
+   "id": "bobo",
+   "character": "bobo",
+   "at": [
+    1.02,
+    -0.05
+   ],
+   "facing": -38,
+   "expression": "happy"
+  }
+ ],
+ "props": [
+  {
+   "id": "b",
+   "asset": "balloon",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "heldBy": "captain_crumb",
+   "hand": "R",
+   "scale": 1.35
+  },
+  {
+   "id": "t",
+   "asset": "trampoline",
+   "at": [
+    -3,
+    0,
+    0
+   ],
+   "scale": 0.82,
+   "hidden": true
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 3.6,
+   "camera": "static",
+   "focus": [
+    "captain_crumb",
+    "bobo",
+    "b"
+   ]
+  },
+  {
+   "start": 3.6,
+   "dur": 1.2,
+   "camera": "close_up",
+   "focus": [
+    "captain_crumb"
+   ]
+  },
+  {
+   "start": 4.8,
+   "dur": 5.3,
+   "camera": "static",
+   "focus": [
+    "captain_crumb",
+    "bobo",
+    "t"
+   ],
+   "zoom": 1.02
+  },
+  {
+   "start": 10.1,
+   "dur": 1.9,
+   "camera": "close_up",
+   "focus": [
+    "bobo"
+   ]
+  },
+  {
+   "start": 12,
+   "dur": 1,
+   "camera": "static",
+   "focus": [
+    "bobo",
+    "t"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "captain_crumb",
+   "action": "dance",
+   "dur": 1.2
+  },
+  {
+   "t": 1.2,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "b"
+  },
+  {
+   "t": 1.3,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "confused"
+  },
+  {
+   "t": 1.4,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -0.25,
+    0,
+    1.1
+   ],
+   "facing": 10,
+   "dur": 2.2
+  },
+  {
+   "t": 1.5,
+   "kind": "sfx",
+   "sound": "inflate",
+   "gain": 0.3
+  },
+  {
+   "t": 1.6,
+   "kind": "look",
+   "who": "bobo",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 2,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "shocked"
+  },
+  {
+   "t": 2,
+   "kind": "act",
+   "who": "bobo",
+   "action": "jump_surprise"
+  },
+  {
+   "t": 2.3,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "scared"
+  },
+  {
+   "t": 3.6,
+   "kind": "look",
+   "who": "captain_crumb",
+   "at": "down"
+  },
+  {
+   "t": 3.7,
+   "kind": "fx",
+   "fx": "sweat",
+   "at": "captain_crumb"
+  },
+  {
+   "t": 4.8,
+   "kind": "show",
+   "id": "t"
+  },
+  {
+   "t": 4.8,
+   "kind": "prop",
+   "prop": "t",
+   "motion": "slide",
+   "to": [
+    -0.25,
+    0,
+    0
+   ],
+   "dur": 0.01
+  },
+  {
+   "t": 4.8,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    -0.25,
+    -0.2,
+    0
+   ]
+  },
+  {
+   "t": 4.8,
+   "kind": "sfx",
+   "sound": "reveal",
+   "gain": 0.7
+  },
+  {
+   "t": 4.82,
+   "kind": "prop",
+   "prop": "t",
+   "motion": "appear"
+  },
+  {
+   "t": 4.9,
+   "kind": "act",
+   "who": "bobo",
+   "action": "punchline_pose"
+  },
+  {
+   "t": 4.9,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "proud"
+  },
+  {
+   "t": 6.2,
+   "kind": "act",
+   "who": "bobo",
+   "action": "point",
+   "target": "b",
+   "dur": 1
+  },
+  {
+   "t": 7,
+   "kind": "detach",
+   "prop": "b"
+  },
+  {
+   "t": 7,
+   "kind": "prop",
+   "prop": "b",
+   "motion": "pop"
+  },
+  {
+   "t": 7,
+   "kind": "fx",
+   "fx": "impact",
+   "at": "b",
+   "amount": 0.6
+  },
+  {
+   "t": 7.1,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -0.25,
+    0,
+    0.28
+   ],
+   "facing": 10,
+   "dur": 0.35
+  },
+  {
+   "t": 7.1,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "shocked"
+  },
+  {
+   "t": 7.45,
+   "kind": "sfx",
+   "sound": "spring",
+   "gain": 0.8
+  },
+  {
+   "t": 7.45,
+   "kind": "prop",
+   "prop": "t",
+   "motion": "squash"
+  },
+  {
+   "t": 7.5,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -0.25,
+    0,
+    0.75
+   ],
+   "facing": 10,
+   "dur": 0.35
+  },
+  {
+   "t": 7.9,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -0.25,
+    0,
+    0.28
+   ],
+   "facing": 10,
+   "dur": 0.3
+  },
+  {
+   "t": 8,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "excited"
+  },
+  {
+   "t": 8,
+   "kind": "act",
+   "who": "bobo",
+   "action": "cheer",
+   "dur": 1.2
+  },
+  {
+   "t": 8.2,
+   "kind": "sfx",
+   "sound": "spring",
+   "gain": 0.6
+  },
+  {
+   "t": 8.2,
+   "kind": "prop",
+   "prop": "t",
+   "motion": "squash"
+  },
+  {
+   "t": 8.2,
+   "kind": "fx",
+   "fx": "confetti",
+   "at": [
+    0.6,
+    0,
+    0
+   ],
+   "amount": 0.6
+  },
+  {
+   "t": 9.1,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -0.25,
+    0,
+    3.9
+   ],
+   "facing": 10,
+   "dur": 0.7
+  },
+  {
+   "t": 9.1,
+   "kind": "sfx",
+   "sound": "spring",
+   "gain": 1
+  },
+  {
+   "t": 9.1,
+   "kind": "prop",
+   "prop": "t",
+   "motion": "squash"
+  },
+  {
+   "t": 9.1,
+   "kind": "express",
+   "who": "captain_crumb",
+   "expression": "shocked"
+  },
+  {
+   "t": 9.2,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 9.3,
+   "kind": "look",
+   "who": "bobo",
+   "at": "up"
+  },
+  {
+   "t": 9.4,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "surprised"
+  },
+  {
+   "t": 10.4,
+   "kind": "sfx",
+   "sound": "slip",
+   "gain": 0.35
+  },
+  {
+   "t": 10.5,
+   "kind": "look",
+   "who": "bobo",
+   "at": "camera"
+  },
+  {
+   "t": 10.6,
+   "kind": "express",
+   "who": "bobo",
+   "expression": "nervous"
+  },
+  {
+   "t": 10.9,
+   "kind": "act",
+   "who": "bobo",
+   "action": "shrug"
+  },
+  {
+   "t": 12.15,
+   "kind": "place",
+   "id": "captain_crumb",
+   "at": [
+    -0.25,
+    0,
+    0.28
+   ],
+   "facing": 10,
+   "dur": 0.3
+  },
+  {
+   "t": 12.45,
+   "kind": "sfx",
+   "sound": "spring",
+   "gain": 0.6
+  },
+  {
+   "t": 12.45,
+   "kind": "prop",
+   "prop": "t",
+   "motion": "squash"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 1.4,
+   "name": "setup"
+  },
+  {
+   "t": 4.8,
+   "name": "escalation"
+  },
+  {
+   "t": 6.7,
+   "name": "silence"
+  },
+  {
+   "t": 7,
+   "name": "reveal"
+  },
+  {
+   "t": 9,
+   "name": "punchline"
+  },
+  {
+   "t": 10.9,
+   "name": "reaction"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "balloon_rescue"
+ }
+}

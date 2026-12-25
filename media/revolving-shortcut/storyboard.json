@@ -1,0 +1,301 @@
+{
+ "schemaVersion": "1.1.0",
+ "id": "revolving-shortcut",
+ "title": "The Shortcut",
+ "premise": "Noodle finds a shortcut through a revolving door and exits at top speed, exactly where the trip began.",
+ "category": "Loop-based comedy",
+ "structure": "seamless_loop",
+ "audience": "everyone",
+ "format": {
+  "aspect": "4:5",
+  "fps": 24,
+  "step": 2,
+  "duration": 8
+ },
+ "seed": 109,
+ "loop": true,
+ "scenes": [
+  {
+   "start": 0,
+   "environment": "city_street",
+   "palette": 1,
+   "variant": 1
+  }
+ ],
+ "cast": [
+  {
+   "id": "noodle",
+   "character": "noodle",
+   "at": [
+    -1.05,
+    -0.55
+   ],
+   "facing": 38,
+   "expression": "determined"
+  }
+ ],
+ "props": [
+  {
+   "id": "d",
+   "asset": "revolving_door",
+   "at": [
+    0.35,
+    0.75
+   ],
+   "scale": 0.92
+  },
+  {
+   "id": "sg",
+   "asset": "sign_arrow",
+   "at": [
+    -1.3,
+    0.8
+   ],
+   "scale": 1.15
+  }
+ ],
+ "shots": [
+  {
+   "start": 0,
+   "dur": 8,
+   "camera": "static",
+   "focus": [
+    "noodle",
+    "d"
+   ],
+   "zoom": 0.98
+  }
+ ],
+ "events": [
+  {
+   "t": 0,
+   "kind": "look",
+   "who": "noodle",
+   "at": "d"
+  },
+  {
+   "t": 0.1,
+   "kind": "act",
+   "who": "noodle",
+   "action": "anticipation",
+   "dur": 0.7
+  },
+  {
+   "t": 0.9,
+   "kind": "act",
+   "who": "noodle",
+   "action": "sprint",
+   "to": [
+    0.35,
+    0.1
+   ],
+   "dur": 0.7
+  },
+  {
+   "t": 0.95,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    -1.05,
+    -0.55,
+    0
+   ]
+  },
+  {
+   "t": 1.55,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "run",
+   "part": "spin",
+   "amount": 0.9
+  },
+  {
+   "t": 1.6,
+   "kind": "place",
+   "id": "noodle",
+   "at": [
+    0.35,
+    0.72
+   ],
+   "facing": 40
+  },
+  {
+   "t": 1.6,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 1.65,
+   "kind": "act",
+   "who": "noodle",
+   "action": "spin_out",
+   "dur": 1.5
+  },
+  {
+   "t": 1.7,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "surprised"
+  },
+  {
+   "t": 3.1,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "run",
+   "part": "spin",
+   "amount": 2
+  },
+  {
+   "t": 3.1,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "scared"
+  },
+  {
+   "t": 3.15,
+   "kind": "act",
+   "who": "noodle",
+   "action": "spin_out",
+   "dur": 1.7
+  },
+  {
+   "t": 3.2,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 3.6,
+   "kind": "fx",
+   "fx": "sweat",
+   "at": "noodle"
+  },
+  {
+   "t": 3.9,
+   "kind": "sfx",
+   "sound": "whoosh",
+   "gain": 0.7
+  },
+  {
+   "t": 4.85,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "run",
+   "part": "spin",
+   "amount": 0.5
+  },
+  {
+   "t": 4.85,
+   "kind": "place",
+   "id": "noodle",
+   "at": [
+    0.3,
+    0
+   ],
+   "facing": -40
+  },
+  {
+   "t": 4.9,
+   "kind": "act",
+   "who": "noodle",
+   "action": "stumble_walk",
+   "to": [
+    -1.05,
+    -0.55
+   ],
+   "dur": 1.1
+  },
+  {
+   "t": 5,
+   "kind": "fx",
+   "fx": "dust",
+   "at": [
+    0.3,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 5,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "confused"
+  },
+  {
+   "t": 5.9,
+   "kind": "prop",
+   "prop": "d",
+   "motion": "stop"
+  },
+  {
+   "t": 6.1,
+   "kind": "act",
+   "who": "noodle",
+   "action": "head_shake",
+   "dur": 0.7
+  },
+  {
+   "t": 6.3,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "happy"
+  },
+  {
+   "t": 6.3,
+   "kind": "fx",
+   "fx": "sparkle",
+   "at": "noodle"
+  },
+  {
+   "t": 6.8,
+   "kind": "act",
+   "who": "noodle",
+   "action": "nod",
+   "dur": 0.7,
+   "face": 38
+  },
+  {
+   "t": 6.9,
+   "kind": "look",
+   "who": "noodle",
+   "at": "d"
+  },
+  {
+   "t": 7,
+   "kind": "express",
+   "who": "noodle",
+   "expression": "determined"
+  }
+ ],
+ "beats": [
+  {
+   "t": 0,
+   "name": "hook"
+  },
+  {
+   "t": 1.6,
+   "name": "setup"
+  },
+  {
+   "t": 3.1,
+   "name": "escalation"
+  },
+  {
+   "t": 4.8,
+   "name": "punchline"
+  },
+  {
+   "t": 7.4,
+   "name": "loop"
+  }
+ ],
+ "music": {
+  "mood": "bouncy"
+ },
+ "subtitles": false,
+ "meta": {
+  "mode": "deterministic",
+  "blueprint": "revolving_shortcut"
+ }
+}
