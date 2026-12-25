@@ -1,5 +1,6 @@
 import os, sys, tempfile, pathlib, pytest
 ROOT = pathlib.Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT/'apps/api')); os.environ['CF_VAR'] = tempfile.mkdtemp(prefix='cf-test-'); os.environ.pop('CF_DATABASE_URL', None)
+if os.environ.get('CF_TEST_DATABASE_URL'): os.environ['CF_DATABASE_URL'] = os.environ['CF_TEST_DATABASE_URL']  # an empty throwaway database: every test clears all tables
 @pytest.fixture(scope='session')
 def app():
     from chaosfactory import db; db.migrate(); from chaosfactory.app import app; return app

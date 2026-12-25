@@ -13,6 +13,12 @@ jobs:
       - run: npm run test:core
   api:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17-alpine
+        env: { POSTGRES_USER: chaos, POSTGRES_DB: chaos, POSTGRES_PASSWORD: test }
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U chaos" --health-interval 5s --health-retries 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -23,6 +29,8 @@ jobs:
       - run: pip install -r apps/api/requirements-worker.txt pytest httpx
       - run: for k in characters props environments; do python engine/blender/build_assets.py $k; done
       - run: python -m pytest -q tests/api
+      - run: python -m pytest -q tests/api --ignore tests/api/test_pipeline.py
+        env: { CF_TEST_DATABASE_URL: "postgresql+psycopg://chaos:test@127.0.0.1/chaos" }
   web:
     runs-on: ubuntu-latest
     steps:
@@ -31,3 +39,9 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci
       - run: npm run build
+  containers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tests/containers.py
