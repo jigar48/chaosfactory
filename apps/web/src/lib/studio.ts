@@ -1,0 +1,17 @@
+import { create } from 'zustand'; import type { Storyboard, Issue, Ev } from '@core/types.ts'; import { validate } from '@core/validate.ts';
+export type Sel = { k: 'episode' } | { k: 'event' | 'shot' | 'cast' | 'prop' | 'beat'; i: number };
+export interface Local { id: string; title: string; at: number; sb: Storyboard }
+const KEY = 'cf:projects'; const read = (): Local[] => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
+export const projects = { list: () => read().sort((a, b) => b.at - a.at), save(p: Local) { try { localStorage.setItem(KEY, JSON.stringify([p, ...read().filter(x => x.id !== p.id)].slice(0, 60))); return true; } catch { return false; } }, drop(id: string) { localStorage.setItem(KEY, JSON.stringify(read().filter(x => x.id !== id))); } };
+const nid = () => Math.random().toString(36).slice(2, 10);
+interface S { id: string; sb: Storyboard | null; past: Storyboard[]; future: Storyboard[]; sel: Sel; issues: Issue[]; ok: boolean; saved: 'saved' | 'saving' | 'failed'; advanced: boolean; open(sb: Storyboard, id?: string): void; edit(f: (s: Storyboard) => void, tag?: string): void; undo(): void; redo(): void; select(s: Sel): void; mode(a: boolean): void }
+let last = { tag: '', at: 0 }, timer: any = 0; const check = (sb: Storyboard) => { const v = validate(sb); return { issues: v.issues, ok: v.ok }; };
+export const useStudio = create<S>((set, get) => { const keep = () => { set({ saved: 'saving' }); clearTimeout(timer); timer = setTimeout(() => { const { id, sb } = get(); if (sb) set({ saved: projects.save({ id, title: sb.title, at: Date.now(), sb }) ? 'saved' : 'failed' }); }, 500); };
+  return { id: '', sb: null, past: [], future: [], sel: { k: 'episode' }, issues: [], ok: true, saved: 'saved', advanced: true,
+    open(sb, id) { set({ id: id || nid(), sb: structuredClone(sb), past: [], future: [], sel: { k: 'episode' }, ...check(sb) }); keep(); },
+    /** Edits that share a tag within a second (dragging, typing) collapse into one undo step. */
+    edit(f, tag = '') { const { sb, past } = get(); if (!sb) return; const n = structuredClone(sb); f(n); const same = tag && tag === last.tag && Date.now() - last.at < 1000; last = { tag, at: Date.now() }; set({ sb: n, past: same ? past : [...past.slice(-99), sb], future: [], ...check(n) }); keep(); },
+    undo() { const { past, future, sb } = get(); if (!past.length || !sb) return; const p = past[past.length - 1]; last.tag = ''; set({ sb: p, past: past.slice(0, -1), future: [sb, ...future], sel: { k: 'episode' }, ...check(p) }); keep(); },
+    redo() { const { past, future, sb } = get(); if (!future.length || !sb) return; last.tag = ''; set({ sb: future[0], past: [...past, sb], future: future.slice(1), sel: { k: 'episode' }, ...check(future[0]) }); keep(); }, select(sel) { set({ sel }); }, mode(advanced) { set({ advanced }); } }; });
+export const evLabel = (e: Ev) => { const n = (s: string) => s.replace(/_/g, ' '); return e.kind === 'act' ? n(e.action) : e.kind === 'express' ? n(e.expression) : e.kind === 'fx' ? n(e.fx) : e.kind === 'sfx' ? n(e.sound) : e.kind === 'prop' ? `${n(e.prop)}: ${n(e.motion)}` : e.kind === 'say' ? `“${e.text}”` : e.kind === 'look' ? 'look' : e.kind === 'place' ? `move ${n(e.id)}` : e.kind === 'show' || e.kind === 'hide' ? `${e.kind} ${n(e.id)}` : `${e.kind} ${n((e as any).prop)}`; };
+export const HAND = 'cf:open'; export const handoff = (sb: Storyboard) => sessionStorage.setItem(HAND, JSON.stringify(sb));

@@ -1,0 +1,5 @@
+'use client';
+import { useEffect, useState } from 'react'; import type { Storyboard } from '@core/types.ts'; import { Player } from '@/lib/player';
+/** Compiles a storyboard into a player, keeping the playhead when the storyboard is edited. */
+export function usePlayer(sb: Storyboard | null) { const [p, set] = useState<Player | null>(null); const [error, setError] = useState(''); useEffect(() => { if (!sb) { set(null); return; } let n: Player; try { n = new Player(sb); setError(''); } catch (e) { setError((e as Error).message); return; } set(o => { if (o && o.sb.id === sb.id) { n.t = Math.min(o.t, n.plan.duration - .01); n.muted = o.muted; } o?.close(); return n; }); }, [sb]); useEffect(() => () => p?.close(), []); /* eslint-disable-line */ return { player: p, error }; }
+export function useClock(p: Player | null) { const [, tick] = useState(0); useEffect(() => { if (!p) return; const off = p.on(() => tick(x => x + 1)); let id = 0; const go = () => { if (p.playing) tick(x => x + 1); id = window.setTimeout(go, 66); }; go(); return () => { off(); clearTimeout(id); }; }, [p]); return p?.t ?? 0; }

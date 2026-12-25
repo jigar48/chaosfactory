@@ -1,0 +1,23 @@
+[
+ {
+  "id": "eye-on-it",
+  "title": "Keep an Eye on It",
+  "premise": "Mr. Waddle asks Bobo to keep an eye on the cake. Bobo never blinks. Nobody mentioned the cake itself.",
+  "category": "Office comedy",
+  "structure": "literal_interpretation",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "mr_waddle",
+   "bobo",
+   "sir_meow"
+  ],
+  "environment": "office",
+  "width": 720,
+  "height": 900,
+  "bytes": 3532155,
+  "group": "intro",
+  "order": 0
+ }
+]

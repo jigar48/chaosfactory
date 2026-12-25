@@ -15,6 +15,7 @@ export async function command(cmd: string, a: string[], read: (p: string) => any
     case 'launch': return launchSet().map(x => { const v = validate(x.storyboard), p = v.ok ? compile(v.storyboard) : null; return { ...x, ok: v.ok, issues: [...v.issues, ...(p?.issues ?? [])], critique: v.ok ? critique(v.storyboard) : null, fingerprint: v.ok ? fingerprint(v.storyboard) : null }; });
     case 'direct': return direct(read(a[0]));
     case 'critique': { const v = validate(read(a[0])); return v.ok ? { ok: true, critique: critique(v.storyboard), fingerprint: fingerprint(v.storyboard) } : v; }
+    case 'sheet': { const { fromSheet } = await import('./comedy/beatsheet.ts'), r = read(a[0]); try { const v = validate(fromSheet(r.sheet, { seed: r.seed ?? 1, id: r.id, aspect: r.aspect, mode: 'authored' })); return v.ok ? { ok: true, storyboard: v.storyboard, issues: v.issues, critique: critique(v.storyboard) } : v; } catch (e) { return { ok: false, issues: [{ level: 'error', path: 'sheet', message: (e as Error).message }] }; } }
     case 'live': { const m = await import('./comedy/providers.ts'); return m.generateLive(read(a[0])); }
     case 'providers': { const m = await import('./comedy/providers.ts'); return m.availability(); }
     default: throw new Error(`unknown command: ${cmd}`);

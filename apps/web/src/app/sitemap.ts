@@ -1,0 +1,1 @@
+import type { MetadataRoute } from 'next'; import { EPISODES, SITE } from '@/lib/site'; export const dynamic = 'force-static'; export default function sitemap(): MetadataRoute.Sitemap { return ['', '/watch', '/characters', '/collections', '/create', '/studio', '/about', ...EPISODES.map(e => `/watch/${e.id}`)].map(p => ({ url: `${SITE}${p}/` })); }

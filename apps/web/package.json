@@ -1,0 +1,9 @@
+{
+  "name": "@chaosfactory/web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "node scripts/prepare.mjs && next dev", "build": "node scripts/prepare.mjs && next build", "start": "npx serve out" },
+  "dependencies": { "@react-three/drei": "^10", "@react-three/fiber": "^9", "next": "^16", "react": "^19", "react-dom": "^19", "three": "^0.180", "zustand": "^5" },
+  "devDependencies": { "@types/node": "^22", "@types/react": "^19", "@types/react-dom": "^19", "@types/three": "^0.180", "typescript": "^5.9" }
+}

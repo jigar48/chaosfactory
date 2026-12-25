@@ -49,7 +49,7 @@ def render(plan, frames, width, samples, on=lambda e: None, cancelled=lambda: Fa
 def produce(sb, out, quality='720p', work=None, stage=lambda s, p=None: None, cancelled=lambda: False, voices=None):
     """Returns the manifest. Safe to call again after a crash: finished frames are reused."""
     out, work = Path(out), Path(work or C.WORK/sb['id']); work.mkdir(parents=True, exist_ok=True); t0 = time.time()
-    stage('VALIDATING'); v = core('validate', sb)
+    stage('PREPARING'); v = core('validate', sb)
     if not v['ok']: raise ValueError('; '.join(f"{i['path']}: {i['message']}" for i in v['issues'] if i['level'] == 'error')[:600])
     sb = v['storyboard']; stage('ANIMATING'); (work/'storyboard.json').write_text(json.dumps(sb, ensure_ascii=False, indent=1))
     if voices is None and any(e['kind'] == 'say' for e in sb['events']):

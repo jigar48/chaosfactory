@@ -1,0 +1,6 @@
+import episodes from '@/content/episodes.json';
+export const BASE = process.env.NEXT_PUBLIC_BASE_PATH || ''; export const API = (process.env.NEXT_PUBLIC_API_URL || '').replace(/\/$/, ''); export const SITE = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'; export const REPO = 'https://github.com/jigar48/chaosfactory';
+export interface Episode { id: string; title: string; premise: string; category: string; structure: string; loop: boolean; duration: number; aspect: string; cast: string[]; environment: string; group: 'intro' | 'ensemble' | 'everyday' | 'loop'; width: number; height: number; bytes: number }
+export const EPISODES = episodes as unknown as Episode[]; export const media = (id: string, f: string) => `${BASE}/media/${id}/${f}`; export const asset = (p: string) => `${BASE}${p}`;
+export const GROUPS: Record<string, { title: string; blurb: string }> = { intro: { title: 'Meet the cast', blurb: 'One each. You will know them by the end of it.' }, ensemble: { title: 'Group efforts', blurb: 'More hands, more problems.' }, everyday: { title: 'You have done this', blurb: 'Five more minutes. One trip. Password must contain a feather.' }, loop: { title: 'Forever and ever', blurb: 'No beginning, no end, no lesson learned.' } };
+export const label = (s: string) => { const t = s.replace(/_/g, ' '); return t[0].toUpperCase() + t.slice(1); };

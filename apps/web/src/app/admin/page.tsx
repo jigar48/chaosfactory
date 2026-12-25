@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { Admin } from '@/components/Admin'; export const metadata: Metadata = { title: 'Production', robots: { index: false } }; export default function Page() { return <section className="band"><div className="in"><Admin /></div></section>; }

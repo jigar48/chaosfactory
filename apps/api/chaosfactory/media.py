@@ -46,7 +46,7 @@ def loop_report(frames):
     seam = d(g(f[-1]), g(f[0])); k = range(0, len(f)-1, max(1, len(f)//30)); near = [d(g(f[i]), g(f[i+1])) for i in k]; return dict(seam=round(seam, 3), typical=round(st.median(near), 3), max=round(max(near), 3), seamless=seam <= max(1.5, max(near)))
 FONT = C.ROOT/'assets/fonts'
 def font(sz, bold=True):
-    for p in (FONT/('Baloo2-ExtraBold.ttf' if bold else 'Baloo2-Medium.ttf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/System/Library/Fonts/Supplemental/Arial Bold.ttf'):
+    for p in (FONT/('Baloo2-ExtraBold.ttf' if bold else 'Baloo2-SemiBold.ttf'), '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', '/System/Library/Fonts/Supplemental/Arial Bold.ttf'):
         if Path(p).exists(): return ImageFont.truetype(str(p), sz)
     return ImageFont.load_default(sz)
 PRESETS = {  # platform: (aspect size, note)

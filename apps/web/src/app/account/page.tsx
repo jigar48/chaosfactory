@@ -1,0 +1,1 @@
+import type { Metadata } from 'next'; import { Account } from '@/components/Account'; export const metadata: Metadata = { title: 'Account' }; export default function Page() { return <section className="band"><div className="in"><Account /></div></section>; }

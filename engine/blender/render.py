@@ -55,7 +55,7 @@ class Stage:
         # render settings
         ar = {'9:16': 9/16, '16:9': 16/9, '1:1': 1, '4:5': .8}[p['aspect']]; W = width; H = round(W/ar); r = sc.render
         r.engine = 'CYCLES'; r.resolution_x, r.resolution_y, r.resolution_percentage = W+W % 2, H+H % 2, 100; r.use_persistent_data = True; r.image_settings.file_format = 'PNG'; r.image_settings.compression = 15; r.threads_mode = 'AUTO'
-        c = sc.cycles; c.device = 'CPU'; c.samples = samples; c.use_adaptive_sampling = samples > 8; c.max_bounces = 3; c.diffuse_bounces = 2; c.glossy_bounces = 1; c.transmission_bounces = 1; c.transparent_max_bounces = 6; c.caustics_reflective = c.caustics_refractive = False
+        c = sc.cycles; c.device = 'CPU'; c.samples = samples; c.use_adaptive_sampling = samples > 8; c.max_bounces = 2; c.diffuse_bounces = 1; c.glossy_bounces = 1; c.transmission_bounces = 1; c.transparent_max_bounces = 6; c.caustics_reflective = c.caustics_refractive = False
         c.sample_clamp_indirect = 2; c.blur_glossy = 1; c.use_denoising = True; c.denoising_quality = 'BALANCED' if samples > 6 else 'FAST'; c.denoising_prefilter = 'FAST' if samples > 6 else 'NONE'; c.denoising_input_passes = 'RGB_ALBEDO_NORMAL'; c.seed = plan['seed'] % 9999
         if os.environ.get('CF_DEVICE') in ('METAL', 'CUDA', 'OPTIX'):
             pr = bpy.context.preferences.addons['cycles'].preferences; pr.compute_device_type = os.environ['CF_DEVICE']; pr.get_devices()
