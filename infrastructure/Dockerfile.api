@@ -1,4 +1,8 @@
 FROM node:22-bookworm-slim AS node
+WORKDIR /n
+COPY package.json package-lock.json ./
+COPY apps/web/package.json apps/web/
+RUN npm ci --omit=dev --workspaces=false --include-workspace-root
 FROM python:3.13-slim-bookworm
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 RUN apt-get update && apt-get install -y --no-install-recommends ffmpeg libstdc++6 && rm -rf /var/lib/apt/lists/* && useradd -m -u 10001 cf
@@ -6,6 +10,7 @@ WORKDIR /srv
 COPY apps/api/requirements.txt apps/api/
 RUN pip install --no-cache-dir -r apps/api/requirements.txt
 COPY package.json ./
+COPY --from=node /n/node_modules node_modules
 COPY engine engine
 COPY assets/fonts assets/fonts
 COPY apps/api apps/api

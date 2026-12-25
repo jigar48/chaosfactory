@@ -96,7 +96,7 @@ class Stage:
         h = hashlib.sha1(repr(extra).encode()); p = s.p
         for c in p['characters']: h.update(json.dumps([c['visible'][f], c['frames'][f], c['morphs'][f]]).encode())
         for o in p['props']: i = f-o['first']; h.update(json.dumps([o['asset'], o['frames'][i] if 0 <= i < len(o['frames']) else None, [j[i] if 0 <= i < len(j) else 0 for j in o['joints'].values()]]).encode())
-        c = p['camera'][f]; h.update(json.dumps([c[k] for k in ('pos', 'target', 'fov', 'focus', 'dof')]).encode()); h.update(json.dumps(next(x for x in p['scenes'] if x['from'] <= f < x['to'])['environment']).encode()); return h.hexdigest()[:20]
+        c = p['camera'][f]; h.update(json.dumps([c[k] for k in ('pos', 'target', 'fov', 'focus', 'dof')]).encode()); x = next(x for x in p['scenes'] if x['from'] <= f < x['to']); h.update(json.dumps([x[k] for k in ('environment', 'light', 'sky', 'palette')], sort_keys=True).encode()); return h.hexdigest()[:20]
 
 def valid(path):
     try:

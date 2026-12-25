@@ -18,6 +18,6 @@
 
 **Queue rules.** One database update claims a job. Workers renew a lease; a lost lease returns the job to the queue. Three attempts with growing pauses. The same request twice is one job. Lower priority numbers run first.
 
-**Daily production.** Each round: 20 ideas, critic, originality, rotation of situations, storyboard, 16-frame animatic check, render, verify, wait for review. Stops at the target, the render-minute budget, or three times the target in failures. Reports: `var/reports/daily-*.md` and `weekly-*.md`.
+**Daily production.** Each round: 20 ideas, critic, originality, rotation of situations, storyboard, 16-frame animatic check, render, verify, wait for review. Stops at the target, the render-minute budget, three times the target in failures, or six rounds without a usable idea. Reports: `var/reports/daily-*.md` and `weekly-*.md`.
 
 **Exports.** `python -m chaosfactory export <episode> youtube_shorts instagram_reels` writes a video and a zip with cover, caption text, tags, captions and a checklist. Nothing is posted automatically.

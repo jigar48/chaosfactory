@@ -2,7 +2,7 @@
 import datetime as dt, hashlib, hmac, os, re, secrets, threading, time
 from fastapi import Depends, HTTPException, Request
 from sqlalchemy import select, func
-from .db import tx, now, User, Session, Job, Project
+from .db import tx, now, User, Session, Job, JobEvent, Project
 COOKIE = 'cf_session'; EMAIL = re.compile(r'^[^@\s]{1,64}@[^@\s]{1,180}\.[^@\s.]{2,}$')
 # Entitlements only. There is no billing integration and no price attached to any tier.
 TIERS = {'free': dict(projects=20, renders_per_day=5, active_jobs=2, max_seconds=20, qualities=['draft', '480p', '720p'], live=False), 'creator': dict(projects=200, renders_per_day=30, active_jobs=4, max_seconds=60, qualities=['draft', '480p', '720p', '1080p'], live=True), 'studio': dict(projects=2000, renders_per_day=200, active_jobs=10, max_seconds=60, qualities=['draft', '480p', '720p', '1080p', '4k'], live=True)}
@@ -49,10 +49,16 @@ def hit(name, who, n, per):
 def limit(name, n, per): 
     def d(r: Request): hit(name, r.client.host if r.client else '?', n, per)
     return d
-def quota(s, u, quality, seconds):
+BUSY = Job.state.notin_(('COMPLETED', 'FAILED', 'CANCELLED', 'WAITING_FOR_REVIEW'))
+def quota(s, u, quality, seconds, kind='render'):
     T = TIERS.get(u.tier, TIERS['free'])
     if u.role == 'admin': return
+    day = now()-dt.timedelta(days=1); mine = lambda *w: s.scalar(select(func.count(Job.id)).where(Job.user_id == u.id, Job.kind == kind, *w)); again = s.scalar(select(func.count(JobEvent.id)).join(Job, JobEvent.job_id == Job.id).where(Job.user_id == u.id, Job.kind == kind, JobEvent.note == 'submitted again', JobEvent.at > day))
+    if kind == 'export':
+        if mine(BUSY) >= 9: raise HTTPException(429, 'Wait for one of your exports to finish first.')
+        if mine(Job.created > day)+again >= 40: raise HTTPException(429, 'You have used all of today\'s exports.')
+        return
     if quality not in T['qualities']: raise HTTPException(403, f'{quality} is not included in the {u.tier} tier.')
     if seconds > T['max_seconds']: raise HTTPException(403, f"Your tier renders scenes of up to {T['max_seconds']} seconds.")
-    if s.scalar(select(func.count(Job.id)).where(Job.user_id == u.id, Job.state.notin_(('COMPLETED', 'FAILED', 'CANCELLED', 'WAITING_FOR_REVIEW')))) >= T['active_jobs']: raise HTTPException(429, 'Wait for one of your renders to finish first.')
-    if s.scalar(select(func.count(Job.id)).where(Job.user_id == u.id, Job.created > now()-dt.timedelta(days=1))) >= T['renders_per_day']: raise HTTPException(429, 'You have used all of today\'s renders.')
+    if mine(BUSY) >= T['active_jobs']: raise HTTPException(429, 'Wait for one of your renders to finish first.')
+    if mine(Job.created > day)+again >= T['renders_per_day']: raise HTTPException(429, 'You have used all of today\'s renders.')

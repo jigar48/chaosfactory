@@ -1,6 +1,6 @@
 # Security report
 
-Self-review by the builder of this code, with automated tests. **No outside party has tested it.**
+Self-review by the builder of this code, then a second review by a separate AI reviewer (docs/AUDIT.md), with automated tests. **No outside party has tested it.**
 
 ## What is protected, and how
 
@@ -28,6 +28,10 @@ Self-review by the builder of this code, with automated tests. **No outside part
 | High | Anonymous visitors could start unlimited engine processes at the same time |
 | Medium | The AI writer process received the session secret and database address |
 | Medium | Login attempts were limited per address only |
+| High | An account deletion could stop the render worker |
+| High | A public episode could reveal the id of a private one |
+| Medium | The daily producer passed server secrets to the AI writer |
+| Medium | The animatic check ran outside the renderer's isolation |
 | Low | A full rate limiter forgot everyone at once |
 | Low | A malformed length header caused a server error |
 

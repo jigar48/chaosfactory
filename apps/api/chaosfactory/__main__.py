@@ -41,11 +41,12 @@ def main():
         import secrets; from .core import core; from .pipeline import produce; r = core('direct', {k: v for k, v in dict(prompt=a.prompt, seed=a.seed if a.seed is not None else secrets.randbelow(2**31), count=20, character=a.character, environment=a.environment).items() if v is not None}); w = r['winner'] or sys.exit('no idea passed the critic'); sb = w['storyboard']; print(f"{sb['title']}: {sb['premise']}"); m = produce(sb, C.STORE/sb['id'], a.quality, stage=lambda x, p=None: print(f'\r{x} {p*100:.0f}%   ' if p else f'\n{x}', end='', flush=True)); from .worker import register; register(m, source='cli'); print('\n', C.STORE/sb['id'])
     elif a.c == 'produce-day':
         from . import producer, worker
-        with tx() as t: producer.configure(t, **{k: v for k, v in dict(target=a.target, quality=a.quality).items() if v})
-        while True:
-            r = producer.tick(day=a.day, force=True); print(json.dumps(r))
+        if a.target is not None and not 1 <= a.target <= 24: sys.exit('--target must be between 1 and 24.')
+        while True:  # --target and --quality apply to this run only; the saved daily settings stay as they are
+            r = producer.tick(day=a.day, force=True, target=a.target, quality=a.quality); print(json.dumps(r))
             if r['state'] == 'closed': break
-            if not worker.main(idle_exit=True): time.sleep(5)  # a retry is waiting for its back-off
+            if not worker.main(idle_exit=True) and r['state'] != 'searching': worker.stop.wait(5)  # a retry is waiting for its back-off
+            if worker.stop.is_set(): print('stopped; run the same command to continue'); break
     elif a.c == 'export':
         from .worker import export; from types import SimpleNamespace as N
         for x in a.presets: print(json.dumps(export(N(payload=dict(preset=x), episode_id=a.episode))))

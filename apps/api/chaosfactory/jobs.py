@@ -52,8 +52,20 @@ def fail(worker, job_id, error, retry=True):
         j = s.get(Job, job_id)
         if not owned(j, worker): return
         j.error = str(error)[:500]; j.worker_id = None; j.lease = None
-        if retry and j.attempts < j.max_attempts: j.run_after = now()+dt.timedelta(seconds=min(300, 5*2**j.attempts)); log(s, j, 'RETRYING', j.error); log(s, j, 'QUEUED')
+        if j.cancel: log(s, j, 'CANCELLED'); j.finished = now()
+        elif retry and j.attempts < j.max_attempts: j.run_after = now()+dt.timedelta(seconds=min(300, 5*2**j.attempts)); log(s, j, 'RETRYING', j.error); log(s, j, 'QUEUED')
         else: log(s, j, 'FAILED', j.error); j.finished = now()
+def release(worker, job_id):
+    """Planned shutdown: hand the job back without using up an attempt. Finished frames are kept."""
+    with tx() as s:
+        j = s.get(Job, job_id)
+        if not owned(j, worker): return
+        j.worker_id = None; j.lease = None
+        if j.cancel: log(s, j, 'CANCELLED'); j.finished = now()
+        else: j.attempts = max(0, j.attempts-1); j.run_after = now(); log(s, j, 'RETRYING', 'worker is shutting down'); log(s, j, 'QUEUED')
+def forget(s, episode_id):
+    """The episode was deleted: stop its open jobs and free the keys of finished ones, so the same scene can be made again."""
+    for j in s.scalars(select(Job).where(Job.episode_id == episode_id)).all(): cancel(s, j); j.key = f'{j.key[:40]}:{j.id}'
 def finish(worker, job_id, state='COMPLETED', result=None):
     with tx() as s:
         j = s.get(Job, job_id)

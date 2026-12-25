@@ -24,11 +24,15 @@ docker compose -f infrastructure/docker-compose.yml --env-file .env up --build -
 
 Put an HTTPS proxy in front of port 8000. Build the site with `NEXT_PUBLIC_API_URL` set to that address. Site and API must share a registrable domain, because the session cookie is `SameSite=Lax`. Migrations run when a process starts.
 
-Create an administrator: `docker compose exec api python -m chaosfactory admin you@example.com`.
+Create an administrator: 
+
+```bash
+docker compose -f infrastructure/docker-compose.yml --env-file .env exec api python -m chaosfactory admin you@example.com
+```
 
 **Scale:** add workers, not API processes. The rate limiter counts per API process; use a shared limiter in the proxy if you run several.
 
-Set `FORWARDED_ALLOW_IPS` on the API to the proxy's address so that per-visitor limits work.
+Set `FORWARDED_ALLOW_IPS` in `.env` to the proxy's address so that per-visitor limits work.
 
 **Health:** `/api/health` (process), `/api/ready` (database, core, assets, FFmpeg, disk). An API container without the 3D library reports `assets: false`; that check matters on workers.
 

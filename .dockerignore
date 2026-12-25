@@ -3,6 +3,7 @@ node_modules
 **/node_modules
 var
 assets/build
-apps/web
+apps/web/*
+!apps/web/package.json
 .env
 **/__pycache__

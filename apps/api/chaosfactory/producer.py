@@ -3,10 +3,11 @@ Persistent and restart-safe: each day has one Run row, and every episode is an i
 import datetime as dt, json, logging, threading, time, zlib
 from sqlalchemy import select, func
 from . import config as C, jobs
-from .core import core
+from .core import core, provider_env
 from .db import tx, now, setting, put_setting, Run, Idea, Job, Episode, Feedback, FINAL
 log = logging.getLogger('cf.producer')
-DEFAULT = dict(enabled=False, paused=False, target=3, candidates=20, quality='720p', animatic=True, review=True, max_render_minutes=240, max_active=3, similarity=.8, provider='deterministic', live_token_budget=0, hour=6, retention_days=0)
+DEFAULT = dict(enabled=False, paused=False, target=3, candidates=20, quality='720p', animatic=True, review=True, max_render_minutes=240, max_active=3, similarity=.8, provider='deterministic', live_token_budget=0, hour=6)
+DRY = 6  # rounds without a usable idea before the day is closed
 def cfg(s): return setting(s, 'production', DEFAULT)
 def configure(s, **k):
     c = cfg(s)
@@ -15,12 +16,18 @@ def configure(s, **k):
         c[a] = type(DEFAULT[a])(v)
     if not 1 <= c['target'] <= 24 or not 5 <= c['candidates'] <= 40 or c['quality'] not in C.QUALITY or not .3 <= c['similarity'] <= 1 or not 0 <= c['hour'] <= 23: raise ValueError('setting out of range')
     put_setting(s, 'production', c); return c
-def history(s): return [f for f in s.scalars(select(Episode.fingerprint)) if f]+[i for i in s.scalars(select(Idea.fingerprint).where(Idea.decision == 'selected'))]
+def history(s):
+    """Oldest first, one entry per episode: the originality check only measures closeness to recent work."""
+    L = {}
+    for q in (select(Episode.fingerprint).order_by(Episode.created), select(Idea.fingerprint).join(Run, Idea.run_id == Run.id).where(Idea.decision == 'selected').order_by(Run.created)):
+        for f in s.scalars(q):
+            if f: L.setdefault(f['id'], f)
+    return list(L.values())
 def spent_minutes(s, run): return sum((j.result or {}).get('seconds', 0) for j in s.scalars(select(Job).where(Job.run_id == run.id)))/60
-def tick(day=None, force=False):
+def tick(day=None, force=False, **over_settings):
     """Advance today's run by one step. Safe to call as often as you like, from any number of processes."""
     with tx() as s:
-        c = cfg(s)
+        c = cfg(s) | {k: v for k, v in over_settings.items() if v}
         if not force and (not c['enabled'] or c['paused']): return dict(state='paused' if c['paused'] else 'disabled')
         t = dt.datetime.now()
         if not force and day is None and t.hour < c['hour']: return dict(state='waiting', until=f"{c['hour']:02}:00")
@@ -28,19 +35,18 @@ def tick(day=None, force=False):
         if not run:
             run = Run(day=day, target=c['target']); s.add(run); s.flush()
         if run.state == 'CLOSED': return dict(state='closed', day=day, **run.stats)
-        js = s.scalars(select(Job).where(Job.run_id == run.id)).all(); good = [j for j in js if j.state in ('COMPLETED', 'WAITING_FOR_REVIEW')]; live = [j for j in js if j.state not in FINAL and j.state != 'WAITING_FOR_REVIEW']; bad = [j for j in js if j.state in ('FAILED', 'CANCELLED')]; mins = spent_minutes(s, run); hist = history(s); rid = run.id; run.target = c['target']
-        need = run.target-len(good)-len(live); over = mins >= c['max_render_minutes']; giving_up = len(bad) >= run.target*3
-        if (len(good) >= run.target or over or giving_up) and not live:
-            run.state = 'CLOSED'; run.closed = now(); run.stats = dict(produced=len(good), failed=len(bad), renderMinutes=round(mins, 1), stoppedBy='budget' if over and len(good) < run.target else 'failures' if giving_up else 'target'); out = dict(state='closed', day=day, **run.stats)
+        js = s.scalars(select(Job).where(Job.run_id == run.id)).all(); good = [j for j in js if j.state in ('COMPLETED', 'WAITING_FOR_REVIEW')]; live = [j for j in js if j.state not in FINAL and j.state != 'WAITING_FOR_REVIEW']; bad = [j for j in js if j.state in ('FAILED', 'CANCELLED')]; mins = spent_minutes(s, run); hist = history(s); rid = run.id; run.target = c['target']; st = dict(run.stats or {}); dry = st.get('dry', 0); rounds = st.get('rounds', 0); live_left = c['live_token_budget']-st.get('liveTokens', 0)
+        need = run.target-len(good)-len(live); over = mins >= c['max_render_minutes']; giving_up = len(bad) >= run.target*3; no_ideas = dry >= DRY
+        if (len(good) >= run.target or over or giving_up or no_ideas) and not live:
+            run.state = 'CLOSED'; run.closed = now(); run.stats = dict(produced=len(good), failed=len(bad), renderMinutes=round(mins, 1), stoppedBy='target' if len(good) >= run.target else 'budget' if over else 'failures' if giving_up else 'ideas'); out = dict(state='closed', day=day, **run.stats)
         else: out = None
     if out: report(day); return out
     slots = min(need, c['max_active']-len(live))
-    if slots <= 0 or over: return dict(state='working', day=day, done=len(good), active=len(live))
-    seed = zlib.crc32(f'{day}:{len(js)}:{len(hist)}'.encode()); req = dict(seed=seed, count=c['candidates'], history=hist, threshold=c['similarity']); r = core('direct', req, timeout=300); mode = 'deterministic'
-    if c['provider'] != 'deterministic' and c['live_token_budget'] > 0:
-        import os
+    if slots <= 0 or over or no_ideas or giving_up: return dict(state='working', day=day, done=len(good), active=len(live))
+    seed = zlib.crc32(f'{day}:{len(js)}:{rounds}:{len(hist)}'.encode()); req = dict(seed=seed, count=c['candidates'], history=hist, threshold=c['similarity']); r = core('direct', req, timeout=300); mode = 'deterministic'; tokens = 0
+    if c['provider'] != 'deterministic' and live_left > 0:
         try:
-            l = core('live', dict(provider=c['provider'], prompt='A fresh everyday situation that goes wrong in a way nobody expects.', seed=seed, count=2, tokenBudget=c['live_token_budget'], history=hist), timeout=400, env={k: v for k, v in os.environ.items() if k.startswith('CF_')})
+            l = core('live', dict(provider=c['provider'], prompt='A fresh everyday situation that goes wrong in a way nobody expects.', seed=seed, count=2, tokenBudget=live_left, history=hist), timeout=400, env=provider_env()); tokens = sum(l['usage'][k] for k in ('input', 'output'))
             if l.get('winner'): r['candidates'] = l['candidates']+r['candidates']; mode = 'live'
         except Exception as e: log.warning('live provider unavailable, using the built-in engine: %s', e)
     picked = 0; used = []
@@ -56,7 +62,8 @@ def tick(day=None, force=False):
         if not picked and not live:  # nothing original enough: relax repetition, never quality
             x = next((x for x in r['candidates'] if x['critique']['pass'] and x['originality']['accepted']), None)
             if x: jobs.submit(s, x['storyboard']['id'], dict(storyboard=x['storyboard'], quality=c['quality'], animatic=c['animatic'], review=c['review'], source='daily'), priority=7, run_id=rid); picked = 1
-    return dict(state='queued', day=day, queued=picked, considered=len(r['candidates']), mode=mode)
+        run = s.get(Run, rid); run.stats = dict(rounds=rounds+1, dry=0 if picked else dry+1, liveTokens=st.get('liveTokens', 0)+tokens)
+    return dict(state='queued' if picked else 'searching', day=day, queued=picked, considered=len(r['candidates']), mode=mode)
 def report(day, days=1):
     """Daily (days=1) or weekly (days=7) report. Uses real rows only; missing data is reported as missing."""
     end = dt.date.fromisoformat(day); span = [(end-dt.timedelta(d)).isoformat() for d in range(days)]

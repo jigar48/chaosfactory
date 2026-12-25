@@ -4,6 +4,16 @@ x-app: &app
     CF_DATABASE_URL: postgresql+psycopg://chaos:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db/chaos
     CF_SECRET: ${CF_SECRET:?set CF_SECRET to 32 or more random characters}
     CF_CORS: ${CF_CORS:-http://localhost:3000}
+    FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-127.0.0.1}
+    CF_ANTHROPIC_API_KEY: ${CF_ANTHROPIC_API_KEY:-}
+    CF_ANTHROPIC_MODEL: ${CF_ANTHROPIC_MODEL:-}
+    CF_OPENAI_API_KEY: ${CF_OPENAI_API_KEY:-}
+    CF_OPENAI_URL: ${CF_OPENAI_URL:-}
+    CF_OPENAI_MODEL: ${CF_OPENAI_MODEL:-}
+    CF_OLLAMA_URL: ${CF_OLLAMA_URL:-}
+    CF_OLLAMA_MODEL: ${CF_OLLAMA_MODEL:-}
+    CF_MLX_URL: ${CF_MLX_URL:-}
+    CF_MLX_MODEL: ${CF_MLX_MODEL:-}
   volumes: [data:/data]
   restart: unless-stopped
   security_opt: ["no-new-privileges:true"]

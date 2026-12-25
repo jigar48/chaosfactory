@@ -71,8 +71,8 @@ class Patch(B): visibility: Literal['private', 'review', 'public']
 class Prod(B): enabled: Optional[bool] = None; paused: Optional[bool] = None; target: Optional[int] = None; candidates: Optional[int] = None; quality: Optional[str] = None; animatic: Optional[bool] = None; review: Optional[bool] = None; max_render_minutes: Optional[int] = None; max_active: Optional[int] = None; similarity: Optional[float] = None; provider: Optional[Literal['deterministic', 'anthropic', 'openai', 'ollama', 'mlx']] = None; live_token_budget: Optional[int] = Field(None, ge=0, le=2_000_000); hour: Optional[int] = None
 def me(u): return dict(id=u.id, email=u.email, name=u.name, role=u.role, tier=u.tier, limits=auth.TIERS.get(u.tier))
 def jview(j): return dict(id=j.id, kind=j.kind, episode=j.episode_id, state=j.state, progress=j.progress, attempts=j.attempts, error=j.error, quality=j.payload.get('quality'), preset=j.payload.get('preset'), title=(j.payload.get('storyboard') or {}).get('title'), created=j.created, finished=j.finished, result=j.result)
-def eview(e, full=False):
-    m = e.manifest; b = f'/api/media/{e.id}'; d = dict(id=e.id, title=e.title, premise=m['premise'], category=e.category, structure=m['structure'], loop=m['loop'], duration=m['duration'], aspect=m['aspect'], cast=m['cast'], environment=m['environment'], visibility=e.visibility, source=e.source, video=f'{b}/video.mp4', poster=f'{b}/poster.jpg', thumb=f'{b}/thumb.jpg', created=e.created); return d | (dict(manifest=m, exports=e.exports) if full else {})
+def eview(e, full=False, owner=True):
+    m = e.manifest; b = f'/api/media/{e.id}'; d = dict(id=e.id, title=e.title, premise=m['premise'], category=e.category, structure=m['structure'], loop=m['loop'], duration=m['duration'], aspect=m['aspect'], cast=m['cast'], environment=m['environment'], visibility=e.visibility, source=e.source, video=f'{b}/video.mp4', poster=f'{b}/poster.jpg', thumb=f'{b}/thumb.jpg', created=e.created); return d | (dict(manifest=m if owner else {k: v for k, v in m.items() if k != 'visualNearest'}, exports=e.exports) if full else {})
 def can(e, u): return e and (e.visibility == 'public' or u and (u.role == 'admin' or e.user_id == u.id))
 def ensure_episode(s, eid, u):
     e = s.get(Episode, eid) if SLUG.match(eid) else None
@@ -129,7 +129,7 @@ def delete_me(b: Login, x: Response, u=Depends(auth.user)):
 def _screen(*t):
     f = screen(*t)
     if f: raise HTTPException(422, f"This idea was not accepted ({', '.join(f)}). Try a situation with the ChaosFactory cast.")
-def _history(s, u): return [f for f in s.scalars(select(Episode.fingerprint).where((Episode.visibility == 'public') | (Episode.user_id == (u.id if u else '-'))).limit(400)) if f]
+def _history(s, u): return [f for f in s.scalars(select(Episode.fingerprint).where((Episode.visibility == 'public') | (Episode.user_id == (u.id if u else '-'))).order_by(Episode.created.desc()).limit(400)) if f][::-1]
 @app.post('/api/generate', dependencies=[Depends(auth.limit('generate', 20, 60))])
 def generate(b: Gen, u=Depends(auth.current)):
     _screen(b.prompt); seed = b.seed if b.seed is not None else secrets.randbelow(2**31-1)
@@ -180,9 +180,10 @@ def drop(pid: str, u=Depends(auth.user)):
 def render(b: RenderIn, r: Request, u=Depends(auth.user)):
     sb = b.storyboard.plain(); _screen(sb['title'], sb['premise'], *[e.get('text', '') for e in sb['events']]); v = core('validate', sb)
     if not v['ok']: raise HTTPException(422, {'message': 'The storyboard has problems.', 'issues': v['issues']})
-    h = jobs.key(sb, u.id, b.quality); eid = f"{sb['id'][:60]}-{h[:8]}"
+    h = jobs.key(sb, u.id, b.quality); eid = f"{sb['id'][:60]}-{h[:16]}"
     with tx() as s:
-        if not s.scalar(select(Job).where(Job.key == h)): auth.quota(s, u, b.quality, sb['format']['duration'])
+        old = s.scalar(select(Job).where(Job.key == h))
+        if not old or old.state in ('FAILED', 'CANCELLED'): auth.quota(s, u, b.quality, sb['format']['duration'])
         j, new = jobs.submit(s, eid, dict(storyboard=v['storyboard'] | {'id': eid}, quality=b.quality), u.id, 3 if b.quality == 'draft' else 5, idem=h); return jview(j) | dict(created_new=new)
 @app.get('/api/jobs')
 def myjobs(u=Depends(auth.user), limit: int = Query(30, ge=1, le=100)):
@@ -205,7 +206,7 @@ def again(jid: str, u=Depends(auth.user)):
     with tx() as s:
         j = _job(s, jid, u)
         if j.state not in ('FAILED', 'CANCELLED'): raise HTTPException(409, 'Only failed or cancelled renders can be retried.')
-        auth.quota(s, u, j.payload.get('quality', 'draft'), 1); jobs.submit(s, j.episode_id, j.payload, idem=j.key); return jview(j)
+        auth.quota(s, u, j.payload.get('quality', 'draft'), 1, j.kind); jobs.submit(s, j.episode_id, j.payload, idem=j.key); return jview(j)
 @app.get('/api/jobs/{jid}/events')
 async def events(jid: str, r: Request, u=Depends(auth.user)):
     with tx() as s: _job(s, jid, u)
@@ -229,7 +230,7 @@ def episodes(q: str = Query('', max_length=80), character: Optional[str] = None,
 @app.get('/api/episodes/{eid}')
 def episode(eid: str, u=Depends(auth.current)):
     with tx() as s:
-        e = ensure_episode(s, eid, u); n, a = s.execute(select(func.count(Feedback.id), func.avg(Feedback.laugh)).where(Feedback.episode_id == eid)).one(); return eview(e, True) | dict(feedback=dict(votes=n, meanLaugh=round(a, 2) if n else None))
+        e = ensure_episode(s, eid, u); n, a = s.execute(select(func.count(Feedback.id), func.avg(Feedback.laugh)).where(Feedback.episode_id == eid)).one(); return eview(e, True, bool(u and (u.role == 'admin' or e.user_id == u.id))) | dict(feedback=dict(votes=n, meanLaugh=round(a, 2) if n else None))
 @app.get('/api/media/{eid}/{name}')
 def media(eid: str, name: str, u=Depends(auth.current)):
     with tx() as s: e = ensure_episode(s, eid, u); ex = e.exports or {}
@@ -250,14 +251,16 @@ def remove(eid: str, u=Depends(auth.user)):
     with tx() as s:
         e = ensure_episode(s, eid, u)
         if not (e.user_id == u.id or u.role == 'admin'): raise HTTPException(404, 'That episode does not exist.')
-        s.delete(e); audit(s, u.id, 'episode_deleted', eid)
+        jobs.forget(s, eid); s.delete(e); audit(s, u.id, 'episode_deleted', eid)
     shutil.rmtree(C.STORE/eid, ignore_errors=True)
-@app.post('/api/episodes/{eid}/export/{preset}', status_code=202)
+@app.post('/api/episodes/{eid}/export/{preset}', status_code=202, dependencies=[Depends(auth.limit('export', 20, 60))])
 def export(eid: str, preset: str, u=Depends(auth.user)):
     if preset not in PRESETS: raise HTTPException(404, 'Unknown platform preset.')
     with tx() as s:
         e = ensure_episode(s, eid, u)
         if not (e.user_id == u.id or u.role == 'admin'): raise HTTPException(403, 'You can only export your own episodes.')
+        old = s.scalar(select(Job).where(Job.key == jobs.key(dict(preset=preset), u.id, eid)))
+        if not old or old.state in ('FAILED', 'CANCELLED'): auth.quota(s, u, '', 0, 'export')
         j, _ = jobs.submit(s, eid, dict(preset=preset), u.id, 4, kind='export'); return jview(j)
 def voter(r, u): return u.id if u else hashlib.sha256(f"{C.SECRET}|{now().date()}|{r.client.host if r.client else ''}|{r.headers.get('user-agent', '')[:120]}".encode()).hexdigest()[:40]
 @app.post('/api/episodes/{eid}/feedback', dependencies=[Depends(auth.limit('feedback', 30, 60))])

@@ -16,11 +16,11 @@ def _no_net():  # network namespace on Linux when permitted; documented fallback
     try: return ['unshare', '-rn'] if subprocess.run(['unshare', '-rn', 'true'], capture_output=True).returncode == 0 else []
     except OSError: return []
 _NN = None
-def render(plan, frames, width, samples, on=lambda e: None, cancelled=lambda: False):
+def render(plan, frames, width, samples, on=lambda e: None, cancelled=lambda: False, only=None):
     global _NN
     if _NN is None: _NN = _no_net()
     if shutil.disk_usage(C.VAR).free < C.MIN_FREE_MB << 20: raise RenderError('not enough free disk space')
-    script = str(C.ROOT/'engine/blender/render.py'); tail = [str(plan), str(frames), '--width', str(width), '--samples', str(samples)]
+    script = str(C.ROOT/'engine/blender/render.py'); tail = [str(plan), str(frames), '--width', str(width), '--samples', str(samples)]+(['--frames', ','.join(map(str, only))] if only else [])
     cmd = [*_NN, *([C.BLENDER, '-b', '--python-exit-code', '1', '-P', script, '--'] if C.BLENDER else [python_with_bpy(), script]), *tail]
     env = {k: os.environ[k] for k in ('PATH', 'LANG', 'CF_DEVICE') if k in os.environ} | {'HOME': str(frames), 'PYTHONNOUSERSITE': '1'}
     p = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=env, preexec_fn=_limits, cwd=C.ROOT); t0 = last = time.time(); buf = b''; info = {}

@@ -16,7 +16,7 @@
   "environment": "office",
   "width": 720,
   "height": 900,
-  "bytes": 3532155,
+  "bytes": 3531673,
   "group": "intro",
   "order": 0
  },
@@ -37,7 +37,7 @@
   "environment": "office",
   "width": 720,
   "height": 900,
-  "bytes": 3897118,
+  "bytes": 3897037,
   "group": "intro",
   "order": 1
  },
@@ -56,7 +56,7 @@
   "environment": "bedroom",
   "width": 720,
   "height": 900,
-  "bytes": 2802194,
+  "bytes": 2803257,
   "group": "intro",
   "order": 2
  },
@@ -77,7 +77,7 @@
   "environment": "alien_planet",
   "width": 720,
   "height": 900,
-  "bytes": 2577504,
+  "bytes": 2577908,
   "group": "intro",
   "order": 3
  },
@@ -97,7 +97,7 @@
   "environment": "workshop",
   "width": 720,
   "height": 900,
-  "bytes": 3235053,
+  "bytes": 3234940,
   "group": "intro",
   "order": 4
  },
@@ -116,7 +116,7 @@
   "environment": "kitchen",
   "width": 720,
   "height": 900,
-  "bytes": 3413629,
+  "bytes": 3413128,
   "group": "intro",
   "order": 5
  },
@@ -136,7 +136,7 @@
   "environment": "living_room",
   "width": 720,
   "height": 900,
-  "bytes": 3839396,
+  "bytes": 3840053,
   "group": "intro",
   "order": 6
  },
@@ -156,7 +156,7 @@
   "environment": "laboratory",
   "width": 720,
   "height": 900,
-  "bytes": 3807560,
+  "bytes": 3806421,
   "group": "intro",
   "order": 7
  },
@@ -175,7 +175,7 @@
   "environment": "city_street",
   "width": 720,
   "height": 900,
-  "bytes": 2105920,
+  "bytes": 2105975,
   "group": "intro",
   "order": 8
  },
@@ -196,7 +196,7 @@
   "environment": "classroom",
   "width": 720,
   "height": 900,
-  "bytes": 4066972,
+  "bytes": 4067221,
   "group": "intro",
   "order": 9
  },
@@ -216,7 +216,7 @@
   "environment": "supermarket",
   "width": 720,
   "height": 900,
-  "bytes": 4909813,
+  "bytes": 4909827,
   "group": "ensemble",
   "order": 10
  },
@@ -237,8 +237,90 @@
   "environment": "office",
   "width": 720,
   "height": 900,
-  "bytes": 4087445,
+  "bytes": 4089709,
   "group": "ensemble",
   "order": 11
+ },
+ {
+  "id": "gifts-for-everyone",
+  "title": "Gifts for Everyone",
+  "premise": "Zuzu learns that you bring gifts to a wedding. No one said who for, so the chair is having the best day of its life.",
+  "category": "Social misunderstandings",
+  "structure": "escalating_misunderstanding",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "zuzu",
+   "captain_crumb",
+   "boo"
+  ],
+  "environment": "wedding_venue",
+  "width": 720,
+  "height": 900,
+  "bytes": 2949560,
+  "group": "ensemble",
+  "order": 12
+ },
+ {
+  "id": "push-or-pull",
+  "title": "Push",
+  "premise": "Captain Crumb takes on a door with heroic force. Boo tries the handle.",
+  "category": "Relatable everyday comedy",
+  "structure": "overconfidence",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "captain_crumb",
+   "boo"
+  ],
+  "environment": "haunted_house",
+  "width": 720,
+  "height": 900,
+  "bytes": 2589638,
+  "group": "ensemble",
+  "order": 13
+ },
+ {
+  "id": "after-you",
+  "title": "No, After You",
+  "premise": "One burger left, two extremely polite people. Mr. Waddle insists. Zuzu insists harder. Sir Meow does not insist.",
+  "category": "Food comedy",
+  "structure": "character_contrast",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "mr_waddle",
+   "zuzu",
+   "sir_meow"
+  ],
+  "environment": "restaurant",
+  "width": 720,
+  "height": 900,
+  "bytes": 2913603,
+  "group": "ensemble",
+  "order": 14
+ },
+ {
+  "id": "balloon-rescue",
+  "title": "The Rescue",
+  "premise": "A balloon carries Captain Crumb away. Bobo has a rescue plan with one spring in it.",
+  "category": "Harmless slapstick",
+  "structure": "false_victory",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "captain_crumb",
+   "bobo"
+  ],
+  "environment": "park",
+  "width": 720,
+  "height": 900,
+  "bytes": 2786873,
+  "group": "ensemble",
+  "order": 15
  }
 ]
