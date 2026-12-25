@@ -40,5 +40,24 @@
   "bytes": 3897118,
   "group": "intro",
   "order": 1
+ },
+ {
+  "id": "runaway-invention",
+  "title": "The Alarm You Cannot Ignore",
+  "premise": "Potato Pete invents an alarm clock nobody can ignore. It has legs. It has opinions. It is also very tired.",
+  "category": "Unexpected inventions",
+  "structure": "object_rebellion",
+  "loop": false,
+  "duration": 12.5,
+  "aspect": "4:5",
+  "cast": [
+   "potato_pete"
+  ],
+  "environment": "bedroom",
+  "width": 720,
+  "height": 900,
+  "bytes": 2802194,
+  "group": "intro",
+  "order": 2
  }
 ]
