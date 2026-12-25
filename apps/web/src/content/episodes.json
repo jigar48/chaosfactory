@@ -80,5 +80,165 @@
   "bytes": 2577504,
   "group": "intro",
   "order": 3
+ },
+ {
+  "id": "the-box-instead",
+  "title": "The Perfect Gift",
+  "premise": "Bobo spends everything on the perfect present for Sir Meow. Sir Meow has found something far better: the box it came in.",
+  "category": "Animal-inspired comedy",
+  "structure": "expectation_reversal",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "bobo",
+   "sir_meow"
+  ],
+  "environment": "workshop",
+  "width": 720,
+  "height": 900,
+  "bytes": 3235053,
+  "group": "intro",
+  "order": 4
+ },
+ {
+  "id": "scary-practice",
+  "title": "Boo vs. Toaster",
+  "premise": "Boo practises being terrifying on the least scary thing in the kitchen. The toaster has been practising too.",
+  "category": "Silent visual comedy",
+  "structure": "role_reversal",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "boo"
+  ],
+  "environment": "kitchen",
+  "width": 720,
+  "height": 900,
+  "bytes": 3413629,
+  "group": "intro",
+  "order": 5
+ },
+ {
+  "id": "epic-reveal",
+  "title": "The Summit",
+  "premise": "Captain Crumb conquers a deadly peak. The camera pulls back. It is a stool. Getting down is the hard part.",
+  "category": "Absurd comedy",
+  "structure": "visual_contradiction",
+  "loop": false,
+  "duration": 13,
+  "aspect": "4:5",
+  "cast": [
+   "captain_crumb",
+   "boo"
+  ],
+  "environment": "living_room",
+  "width": 720,
+  "height": 900,
+  "bytes": 3839396,
+  "group": "intro",
+  "order": 6
+ },
+ {
+  "id": "overengineered",
+  "title": "The Optimal Breakfast",
+  "premise": "Professor Puddle builds a machine to calculate the perfect moment to eat a toast. Captain Crumb has an alternative method.",
+  "category": "Science comedy",
+  "structure": "unnecessary_complexity",
+  "loop": false,
+  "duration": 13.5,
+  "aspect": "4:5",
+  "cast": [
+   "professor_puddle",
+   "captain_crumb"
+  ],
+  "environment": "laboratory",
+  "width": 720,
+  "height": 900,
+  "bytes": 3807560,
+  "group": "intro",
+  "order": 7
+ },
+ {
+  "id": "revolving-shortcut",
+  "title": "The Shortcut",
+  "premise": "Noodle finds a shortcut through a revolving door and exits at top speed, exactly where the trip began.",
+  "category": "Loop-based comedy",
+  "structure": "seamless_loop",
+  "loop": true,
+  "duration": 8,
+  "aspect": "4:5",
+  "cast": [
+   "noodle"
+  ],
+  "environment": "city_street",
+  "width": 720,
+  "height": 900,
+  "bytes": 2105920,
+  "group": "intro",
+  "order": 8
+ },
+ {
+  "id": "scheduled-surprise",
+  "title": "Surprise, 3:00 Sharp",
+  "premise": "Madam Tick has scheduled her own surprise party for three o'clock sharp. It is 3:01.",
+  "category": "Relatable everyday comedy",
+  "structure": "delayed_reaction",
+  "loop": false,
+  "duration": 14,
+  "aspect": "4:5",
+  "cast": [
+   "madam_tick",
+   "noodle",
+   "boo"
+  ],
+  "environment": "classroom",
+  "width": 720,
+  "height": 900,
+  "bytes": 4066972,
+  "group": "intro",
+  "order": 9
+ },
+ {
+  "id": "door-knows",
+  "title": "The Door Knows",
+  "premise": "Bobo tries to catch an automatic door off guard. The door is always one step ahead, right up to the moment Bobo trusts it.",
+  "category": "Technology comedy",
+  "structure": "rule_of_three",
+  "loop": false,
+  "duration": 15,
+  "aspect": "4:5",
+  "cast": [
+   "bobo",
+   "madam_tick"
+  ],
+  "environment": "supermarket",
+  "width": 720,
+  "height": 900,
+  "bytes": 4909813,
+  "group": "ensemble",
+  "order": 10
+ },
+ {
+  "id": "accidental-genius",
+  "title": "Employee of the Month",
+  "premise": "Bobo works furiously. Sir Meow naps on the keyboard and produces the best report in company history.",
+  "category": "Office comedy",
+  "structure": "unexpected_competence",
+  "loop": false,
+  "duration": 14,
+  "aspect": "4:5",
+  "cast": [
+   "bobo",
+   "sir_meow",
+   "mr_waddle"
+  ],
+  "environment": "office",
+  "width": 720,
+  "height": 900,
+  "bytes": 4087445,
+  "group": "ensemble",
+  "order": 11
  }
 ]

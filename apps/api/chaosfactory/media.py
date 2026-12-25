@@ -12,9 +12,14 @@ FF = [C.FFMPEG, '-hide_banner', '-loglevel', 'error', '-y', '-nostdin']
 def encoder():  # VideoToolbox only when explicitly requested (macOS)
     import os
     return ['-c:v', 'h264_videotoolbox', '-b:v', '9M'] if os.environ.get('CF_H264') == 'videotoolbox' else ['-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-profile:v', 'high']
-def encode(frames, wav, out, rate, fps, loop=False):
-    norm = 'loudnorm=I=-16:TP=-1.5:LRA=11' if not loop else 'volume=1.0'
+def loudness(p): return float(re.findall(r'I:\s+(-?[\d.]+) LUFS', run([C.FFMPEG, '-hide_banner', '-nostdin', '-i', p, '-vn', '-af', 'ebur128', '-f', 'null', '-']).stderr)[-1])
+def mix(wav, target=-16):
+    """One fixed gain for the whole file, so loops stay seamless and comic pauses stay quiet. The limiter leaves room for AAC overshoot."""
+    return f'volume={max(-20, min(20, target-loudness(wav))):.2f}dB,alimiter=limit=0.7:level=false:latency=true:attack=2:release=60'
+def encode(frames, wav, out, rate, fps):
+    norm = mix(wav)
     run([*FF, '-framerate', rate, '-i', Path(frames)/'%05d.png', '-i', wav, '-map', '0:v', '-map', '1:a', *encoder(), '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-r', fps, '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-af', norm, '-movflags', '+faststart', '-shortest', out])
+def remix(video, wav, out): run([*FF, '-i', video, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000', '-af', mix(wav), '-movflags', '+faststart', '-shortest', out])
 def webm(src, out): run([*FF, '-i', src, '-c:v', 'libvpx-vp9', '-crf', '33', '-b:v', '0', '-row-mt', '1', '-cpu-used', '4', '-c:a', 'libopus', '-b:a', '96k', out])
 def gif(src, out, w=360): run([*FF, '-t', '6', '-i', src, '-vf', f'fps=12,scale={int(w)}:-2,split[a][b];[a]palettegen=max_colors=128[p];[b][p]paletteuse=dither=bayer', out])
 def probe(p): return json.loads(run([C.FFPROBE, '-v', 'error', '-show_streams', '-show_format', '-of', 'json', p]).stdout)
