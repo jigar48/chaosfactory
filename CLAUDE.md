@@ -20,4 +20,4 @@ Read PROGRESS.md first. Never restart finished work.
 - Site: `npm run build` (static files in `apps/web/out`)
 
 ## Commits
-Do not put personal data, secrets or AI model names in pushed files (a provider's default model setting is the one exception).
+Do not put personal data, secrets or AI model names in pushed files.

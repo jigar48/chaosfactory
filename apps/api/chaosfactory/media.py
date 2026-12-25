@@ -50,7 +50,7 @@ def font(sz, bold=True):
         if Path(p).exists(): return ImageFont.truetype(str(p), sz)
     return ImageFont.load_default(sz)
 PRESETS = {  # platform: (aspect size, note)
-    'youtube_shorts': (1080, 1920), 'instagram_reels': (1080, 1920), 'tiktok': (1080, 1920), 'instagram_feed': (1080, 1350), 'square': (1080, 1080), 'youtube': (1920, 1080), 'linkedin': (1080, 1350), 'x': (1080, 1350)}
+    'youtube_shorts': (1080, 1920), 'facebook_reels': (1080, 1920), 'instagram_reels': (1080, 1920), 'tiktok': (1080, 1920), 'instagram_feed': (1080, 1350), 'square': (1080, 1080), 'youtube': (1920, 1080), 'linkedin': (1080, 1350), 'x': (1080, 1350)}
 INK, CREAM, HOT, SUN, TEAL = '#1B1430', '#FFF4DF', '#FF4F3A', '#FFC93C', '#12B5A6'
 def card(size, box, title):
     W, H = size; im = Image.new('RGBA', size, INK); d = ImageDraw.Draw(im); x, y, w, h = box
