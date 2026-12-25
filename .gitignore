@@ -1,0 +1,13 @@
+node_modules/
+.next/
+out/
+__pycache__/
+*.pyc
+.venv/
+var/
+assets/build/
+apps/web/public/media/
+apps/web/public/models/
+*.blend1
+.env
+.pytest_cache/
