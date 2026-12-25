@@ -4,14 +4,14 @@ export const SCHEMA_VERSION = '1.1.0';
 export type Place = string | [number, number] | V3;            // anchor, entity id, or coordinates
 export type Facing = number | string;                           // degrees, 'camera'|'left'|'right'|'back', or entity id
 export interface CastMember { id: string; character: string; at: Place; facing?: Facing; expression?: string; scale?: number; hidden?: boolean }
-export interface PropRef { id: string; asset: string; at?: Place; on?: string; rot?: number; scale?: number; hidden?: boolean; heldBy?: string; hand?: 'L' | 'R' | 'both' | 'over' }
+export interface PropRef { id: string; asset: string; at?: Place; on?: string; rot?: number; scale?: number; hidden?: boolean; heldBy?: string; hand?: 'L' | 'R' | 'both' | 'over' | 'head' }
 export interface Scene { start: number; environment: string; lighting?: string; palette?: number; variant?: number }
 export interface Shot { start: number; dur: number; camera: string; focus: string[]; zoom?: number; azimuth?: number; track?: boolean; dof?: boolean }
 export type Ev =
   | { t: number; kind: 'act'; who: string; action: string; dur?: number; to?: Place; target?: string; prop?: string; hand?: 'L' | 'R' | 'both' | 'over'; amp?: number; face?: Facing }
   | { t: number; kind: 'express'; who: string; expression: string; intensity?: number }
   | { t: number; kind: 'look'; who: string; at: string | V3 }
-  | { t: number; kind: 'place'; id: string; at: Place; facing?: Facing }
+  | { t: number; kind: 'place'; id: string; at: Place; facing?: Facing; dur?: number }
   | { t: number; kind: 'show' | 'hide'; id: string }
   | { t: number; kind: 'attach'; prop: string; who: string; hand?: 'L' | 'R' | 'both' | 'over' | 'head' }
   | { t: number; kind: 'detach'; prop: string }

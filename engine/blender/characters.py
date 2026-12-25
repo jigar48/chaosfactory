@@ -63,7 +63,7 @@ class Rig:
                 v, f = lathe([(max(rr*math.sin(a), .0005), rr*math.cos(a)) for a in [ang*(1-i/6) for i in range(7)]], 22); return v, f
             m.add(cap(.74, r*1.012), mat(iris, .25), (x, y, z), (90, 0, 0), w='pupil'+S)
             m.add(cap(.47, r*1.03), mat('#120A18', .15), (x, y, z), (90, 0, 0), w='pupil'+S)
-            m.add(sphere(r*.17, 10, 8), mat('#FFFFFF', .2, emit=.6), (x+r*.24, y-r*.94, z+r*.32), w='pupil'+S)
+            m.add(sphere(r*.17, 12, 8), mat('#FFFFFF', .2, emit=.6), (x+r*.24, y-r*.945, z+r*.32), scale=(1, .32, 1), w='pupil'+S)
             shell = lathe([(max(r*1.07*math.cos(a), .001), r*1.07*math.sin(a)) for a in [math.pi/2*i/8 for i in range(9)]], 24)
             m.add(shell, lid, (x, y, z), (-64, 0, 0), w='lidU'+S); m.add(shell, lid, (x, y, z), (-135+90, 0, 0), scale=(1, 1, 1), w='lidD'+S, fn=lambda p: (p[0], p[1], p[2])) if False else None
             m.add(shell, lid, (x, y, z), (180+64, 0, 0), w='lidD'+S)
@@ -76,18 +76,18 @@ class Rig:
         if nose: nose(s)
         s.mouth(mouth_dark)
     def mouth(s, dark):
-        c = s.c; W, Z = c['mouth']['w'], c['mouth']['z']; n = 21; U = [-1+2*i/(n-1) for i in range(n)]
+        c = s.c; W, Z = c['mouth']['w'], c['mouth']['z']; DN = min(W*1.05, c['mouth'].get('drop', 9)); n = 21; U = [-1+2*i/(n-1) for i in range(n)]
         def shape(smile=0, frown=0, open=0, wide=0, narrow=0, smirk=0):
             out = []; k = W*(1+.3*wide-.5*narrow)
             def cen(u): return W*(.55*smile*(u*u-.35)-.5*frown*(u*u-.35)+.45*smirk*(max(u, 0)**1.5-.12))
             def put(u, z, off): x = k*u; zz = Z+z; out.append((x, s.fy(x*.98, zz)-off, zz))
             for row in range(5):       # lips + cavity
                 for u in U:
-                    q = math.sqrt(max(0, 1-u*u)); th = .014+.012*q; up = cen(u)+th+open*W*.28*q; lo = cen(u)-th-open*W*1.05*q**.8
+                    q = math.sqrt(max(0, 1-u*u)); th = .014+.012*q; up = cen(u)+th+open*W*.28*q; lo = cen(u)-th-open*DN*q**.8
                     put(u, up+(lo-up)*row/4, .008+.004*math.sin(math.pi*row/4))
             for row in range(4):       # tongue
                 for u in U:
-                    q = math.sqrt(max(0, 1-u*u)); lo = cen(u*.6)-open*W*1.0; hgt = open*W*.5*q
+                    q = math.sqrt(max(0, 1-u*u)); lo = cen(u*.6)-open*DN*.95; hgt = open*W*.5*q
                     out_z = lo+open*W*.05+hgt*row/3*1.0; x = k*u*.6; zz = Z+out_z; out.append((x, s.fy(x, zz)-(.016 if open else -.03), zz))
             for row in range(3):       # teeth
                 for u in U:
@@ -119,6 +119,13 @@ class Rig:
         for pb in arm.pose.bones: pb.rotation_mode = 'QUATERNION'
         return arm, [arm, sk, s.mouth_ob]
 
+def spl(P, k=5):  # Catmull-Rom through points
+    Q = [P[0], *P, P[-1]]; out = []
+    for i in range(1, len(Q)-2):
+        for j in range(k):
+            t = j/k; out.append(tuple(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(3*b-a-3*c+d)*t**3) for a, b, c, d in zip(*Q[i-1:i+3])))
+    return out+[P[-1]]
+
 def bobo():
     s = Rig('bobo'); m = s.m; O, T, C = mat('#FF6B1A', .38), mat('#1FA7A0', .4), mat('#FFE9CC', .45); G = mat('#4B5563', .4, .6)
     m.add(box(.5, .4, .36, .1, 3), O, (0, 0, .27), w='body'); m.add(box(.3, .03, .17, .014), C, (0, -.2, .36), w='body')
@@ -140,7 +147,6 @@ def mr_waddle():
     def nose(s): y = s.fy(0, .78); s.m.add(sphere(1, 18, 10), Or, (0, y-.03, .775), scale=(.075, .1, .042), w='head')
     R = mat('#E23E3E', .55); y = s.fy(0, .58)
     m.add(box(.1, .06, .06, .022), R, (0, y-.012, .555), w='spine'); m.add(extrude([(-.03, 0), (.03, 0), (.062, -.2), (0, -.27), (-.062, -.2)], .035, .2), R, (0, y-.032, .56), (-6, 0, 0), w='spine')
-    m.add(torus(.3, .026, 32, 8), W, (0, -.02, .61), scale=(1.03, 1.03, 1), w='spine')
     for i in range(3): m.add(tube([(.0, 0, 0), (.02*(i-1), .03, .06), (.05*(i-1), .02, .1)], .016, 8, taper=lambda t: 1-.7*t), N, (0, 0, 1.09), w='head')
     s.limbs(N, N, Or, Or, ar=.06, hr=.07, fs=(.105, .16, .05), lr=.045, fingers=False); s.face(W, brow='#1B2542', iris='#2B4C9B', nose=nose, blush='#F6B7A8'); return s
 
@@ -225,7 +231,7 @@ def noodle():
     for z in (.42, .55): m.add(torus(.148, .012, 28, 6), mat('#E0B53A', .5), (0, 0, z), w=s.w)
     m.add(lathe([(.178, 0), (.19, .012), (.19, .05), (.178, .062)], 30), T, (0, 0, 1.475), scale=(.86, .86, 1), w='head')
     s.bone('extra', 'head', (0, 0, 1.52))
-    for i, (x, h) in enumerate(((-.07, .12), (0, .2), (.07, .14))): m.add(tube([(x*.7, 0, 1.5), (x, 0, 1.5+h*.6), (x+.05, -.02, 1.5+h), (x+.1, -.03, 1.5+h*.85), (x+.08, -.03, 1.5+h*.62)], .024, 8), Y, w='extra')
+    for i, (x, h) in enumerate(((-.07, .12), (0, .2), (.07, .14))): m.add(tube(spl([(x*.7, 0, 1.5), (x, 0, 1.5+h*.6), (x+.05, -.02, 1.5+h), (x+.1, -.03, 1.5+h*.85), (x+.08, -.03, 1.5+h*.62)], 6), .024, 12), Y, w='extra')
     s.limbs(Y, Y, Y, K, ar=.034, hr=.058, lr=.042, fs=(.075, .15, .075)); s.face(mat('#E6BD45', .5), brow='#9A6B12', iris='#1E6E8C', blush='#FFB08A', embed=.45); return s
 
 def madam_tick():
