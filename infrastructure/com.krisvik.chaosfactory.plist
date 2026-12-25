@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- Written by infrastructure/install-launchd.sh, which fills in the paths. -->
+<plist version="1.0"><dict>
+  <key>Label</key><string>com.krisvik.chaosfactory</string>
+  <key>ProgramArguments</key><array><string>__PYTHON__</string><string>-m</string><string>chaosfactory</string><string>all</string></array>
+  <key>WorkingDirectory</key><string>__ROOT__/apps/api</string>
+  <key>EnvironmentVariables</key><dict><key>PATH</key><string>/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin</string><key>CF_DEVICE</key><string>METAL</string></dict>
+  <key>RunAtLoad</key><true/><key>KeepAlive</key><true/>
+  <key>ProcessType</key><string>Background</string><key>Nice</key><integer>10</integer>
+  <key>StandardOutPath</key><string>__ROOT__/var/launchd.log</string><key>StandardErrorPath</key><string>__ROOT__/var/launchd.log</string>
+</dict></plist>

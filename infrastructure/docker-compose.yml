@@ -1,0 +1,33 @@
+# docker compose -f infrastructure/docker-compose.yml --env-file .env up --build
+x-app: &app
+  environment: &env
+    CF_DATABASE_URL: postgresql+psycopg://chaos:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@db/chaos
+    CF_SECRET: ${CF_SECRET:?set CF_SECRET to 32 or more random characters}
+    CF_CORS: ${CF_CORS:-http://localhost:3000}
+  volumes: [data:/data]
+  restart: unless-stopped
+  security_opt: ["no-new-privileges:true"]
+  cap_drop: [ALL]
+  depends_on: { db: { condition: service_healthy } }
+services:
+  db:
+    image: postgres:17-alpine
+    environment: { POSTGRES_USER: chaos, POSTGRES_DB: chaos, POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}" }
+    volumes: [pg:/var/lib/postgresql/data]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U chaos"], interval: 5s, retries: 10 }
+    restart: unless-stopped
+  api:
+    <<: *app
+    build: { context: .., dockerfile: infrastructure/Dockerfile.api }
+    ports: ["127.0.0.1:8000:8000"]
+  producer:
+    <<: *app
+    build: { context: .., dockerfile: infrastructure/Dockerfile.api }
+    command: ["python", "-m", "chaosfactory", "producer"]
+    healthcheck: { disable: true }
+  worker:
+    <<: *app
+    build: { context: .., dockerfile: infrastructure/Dockerfile.worker }
+    cpus: ${CF_WORKER_CPUS:-4}
+    mem_limit: ${CF_WORKER_MEMORY:-6g}
+volumes: { data: {}, pg: {} }

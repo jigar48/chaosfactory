@@ -1,0 +1,10 @@
+# systemd user unit for Linux. Copy to ~/.config/systemd/user/, adjust the path, then: systemctl --user enable --now chaosfactory
+[Unit]
+Description=ChaosFactory daily production
+[Service]
+WorkingDirectory=%h/chaosfactory/apps/api
+ExecStart=%h/chaosfactory/.venv/bin/python -m chaosfactory all
+Restart=always
+Nice=10
+[Install]
+WantedBy=default.target

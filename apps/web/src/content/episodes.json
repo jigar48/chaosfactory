@@ -19,5 +19,26 @@
   "bytes": 3532155,
   "group": "intro",
   "order": 0
+ },
+ {
+  "id": "emergency-meeting",
+  "title": "Emergency Meeting",
+  "premise": "The last biscuit is missing. Mr. Waddle convenes a very long emergency meeting. The biscuit turns up somewhere awkward.",
+  "category": "Workplace comedy",
+  "structure": "unnecessary_complexity",
+  "loop": false,
+  "duration": 14,
+  "aspect": "4:5",
+  "cast": [
+   "mr_waddle",
+   "bobo",
+   "sir_meow"
+  ],
+  "environment": "office",
+  "width": 720,
+  "height": 900,
+  "bytes": 3897118,
+  "group": "intro",
+  "order": 1
  }
 ]

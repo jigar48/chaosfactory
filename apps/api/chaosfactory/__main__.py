@@ -14,6 +14,7 @@ def main():
     s.add_parser('producer'); a = s.add_parser('all'); a.add_argument('--port', type=int, default=8000); s.add_parser('migrate'); s.add_parser('status')
     a = s.add_parser('import', help='add finished episode folders to the library'); a.add_argument('--public', action='store_true')
     a = s.add_parser('admin', help='create an administrator'); a.add_argument('email')
+    a = s.add_parser('reset-password', help='set a new password and end every session'); a.add_argument('email')
     a = s.add_parser('episode', help='write and render one new episode'); a.add_argument('--prompt', default=''); a.add_argument('--seed', type=int); a.add_argument('--quality', default='720p', choices=C.QUALITY); a.add_argument('--character'); a.add_argument('--environment')
     a = s.add_parser('produce-day', help='run one production day to the end and exit'); a.add_argument('--target', type=int); a.add_argument('--quality', choices=C.QUALITY); a.add_argument('--day')
     a = s.add_parser('export'); a.add_argument('episode'); a.add_argument('presets', nargs='+'); a = s.add_parser('report'); a.add_argument('day'); a.add_argument('--weekly', action='store_true')
@@ -31,6 +32,11 @@ def main():
     elif a.c == 'admin':
         from .auth import create_user; pw = os.environ.get('CF_ADMIN_PASSWORD') or getpass.getpass('Password (10+ characters): ')
         with tx() as t: create_user(t, a.email, pw, 'Admin', 'admin', 'studio'); print('administrator created')
+    elif a.c == 'reset-password':
+        from sqlalchemy import select, delete; from .db import User, Session; from .auth import hash_pw; pw = os.environ.get('CF_NEW_PASSWORD') or getpass.getpass('New password (10+ characters): ')
+        if len(pw) < 10: sys.exit('Use at least 10 characters.')
+        with tx() as t:
+            u = t.scalar(select(User).where(User.email == a.email.strip().lower())) or sys.exit('No such account.'); u.password = hash_pw(pw); t.execute(delete(Session).where(Session.user_id == u.id)); print('password changed')
     elif a.c == 'episode':
         import secrets; from .core import core; from .pipeline import produce; r = core('direct', {k: v for k, v in dict(prompt=a.prompt, seed=a.seed if a.seed is not None else secrets.randbelow(2**31), count=20, character=a.character, environment=a.environment).items() if v is not None}); w = r['winner'] or sys.exit('no idea passed the critic'); sb = w['storyboard']; print(f"{sb['title']}: {sb['premise']}"); m = produce(sb, C.STORE/sb['id'], a.quality, stage=lambda x, p=None: print(f'\r{x} {p*100:.0f}%   ' if p else f'\n{x}', end='', flush=True)); from .worker import register; register(m, source='cli'); print('\n', C.STORE/sb['id'])
     elif a.c == 'produce-day':

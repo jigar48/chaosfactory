@@ -1,0 +1,3 @@
+-r requirements.txt
+bpy==5.1.2
+numpy

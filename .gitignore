@@ -11,3 +11,4 @@ apps/web/public/models/
 *.blend1
 .env
 .pytest_cache/
+test-results/

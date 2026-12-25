@@ -1,0 +1,8 @@
+.git
+node_modules
+**/node_modules
+var
+assets/build
+apps/web
+.env
+**/__pycache__

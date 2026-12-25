@@ -27,7 +27,7 @@ def execute(j, wid):
     threading.Thread(target=hb, daemon=True).start(); last = [0.]
     def st(state, p=None):
         if p is None or p in (0, 1) or time.time()-last[0] > 1: last[0] = time.time(); jobs.stage(wid, j.id, state, p)
-    stopping = lambda: flag.is_set() or stop.is_set(); work = C.WORK/j.id; work.mkdir(parents=True, exist_ok=True); sb = j.payload['storyboard']; q = j.payload.get('quality', '720p')
+    stopping = lambda: flag.is_set() or stop.is_set(); work = C.WORK/j.id; work.mkdir(parents=True, exist_ok=True); sb = j.payload.get('storyboard'); q = j.payload.get('quality', '720p')
     try:
         if j.kind == 'export': res = export(j)
         else:

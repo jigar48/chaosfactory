@@ -60,7 +60,7 @@ def card(size, box, title):
         while sz > 48 and (max(d.textlength(l, font=font(sz)) for l in lines) > W-120 or len(lines)*sz*.95 > y-90): sz -= 4
         ty = max(40, (y-52-len(lines)*sz*.95)/2)
         for l in lines: d.text((W/2, ty), l, font=font(sz), fill=CREAM, anchor='ma'); ty += sz*.95
-        d.text((W/2, y+h+58), 'CHAOSFACTORY', font=font(58), fill=SUN, anchor='ma'); d.text((W/2, y+h+128), 'by KrisVik', font=font(34, False), fill=CREAM, anchor='ma')
+        d.text((W/2, y+h+58), 'CHAOSFACTORY', font=font(58), fill=SUN, anchor='ma'); d.text((W/2, y+h+128), 'by Krisvik', font=font(34, False), fill=CREAM, anchor='ma')
     elif W > H*1.3:
         lines = textwrap.wrap(title, 11); d.text((W-(W-x-w)/2, H*.86), 'CHAOSFACTORY', font=font(40), fill=SUN, anchor='mm'); sz = 78; ty = H/2-len(lines)*sz/2
         for l in lines: d.text((x/2, ty), l, font=font(sz), fill=CREAM, anchor='ma'); ty += sz
